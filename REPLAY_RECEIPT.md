@@ -53,8 +53,9 @@ pinned wheels with `--only-binary=:all:`, `sha256sum -c --strict SHA256SUMS`, th
   line, including every label, threshold and enclosure end point, was identical on both architectures.
 - The workflow therefore pins CPython 3.13.5, the interpreter of the reference outputs, and `README.md` and
   `ENVIRONMENT.md` state the fact.
-- On a commit equal to the released tree except that this receipt and `RESEARCH_GATES.json` were not yet added (so
-  the two checksum files differ), the same steps with CPython 3.13.5 (`python:3.13.5-slim`, Debian 12) passed on
+- On a commit that differed from the released tree only in that this receipt and `RESEARCH_GATES.json` were not yet
+  added (so the two checksum files differ) and that the workflow file gave the same install command on one line, the
+  same steps with CPython 3.13.5 (`python:3.13.5-slim`, Debian 12) passed on
   Linux arm64 (246 s) and on x86-64 under emulation (511 s): `sha256sum -c --strict` reported every line OK,
   `files compared: 52   mismatching lines: 0   missing files: 0` and `RUN (quick): PASS`. `./run.sh quick` with
   CPython 3.13.5 on macOS, on a fresh export of the same commit, passed as well (223 s).

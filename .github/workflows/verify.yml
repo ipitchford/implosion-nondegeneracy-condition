@@ -20,7 +20,8 @@ jobs:
           # and the comparison is exact.
           python-version: "3.13.5"
       - name: Dependencies (the pinned versions of requirements.txt, binary wheels only)
-        run: python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
       - name: Digests of every shipped file
         run: sha256sum -c --strict SHA256SUMS
       - name: Quick replay on a clean export (run.sh quick, compared with expected/quick)
