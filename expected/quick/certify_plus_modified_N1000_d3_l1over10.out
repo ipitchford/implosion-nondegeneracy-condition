@@ -1,0 +1,24 @@
+=== second critical speed r_+ : d = 3, l = 1/10   (exact coefficients in Q(sqrt 10); linear part exactly diag(0, lam))
+  r_+ = 2.154430785102  P2 = (sigma2, w2) = (0.759746926648, 0.240253073352)  c+ = 0.796733912721  c- = -1.000000000000
+  exact agreement with the closed forms of the source paper: lam (F.11) True, c- = -1 True, c+ (F.11) True, d~20 (after (F.14)) True, e~20 (after (F.14)) True
+  exact agreement: beta = nu_infinity of (F.15) True, q = closed form True, Lambda/a = closed form True
+  lam = [-2.07420494148187 +/- 4.71e-15]   mu+ (F.12) = [4.68594438873585 +/- 2.22e-15]
+  MODIFIED FIELD: D20 is replaced by -D20; the constant certified below is K' of that field
+  D: D20=-5.892263124  D11=-15.15824555  D02=6.161584387  D30=7.755560329  D21=-10.19614335  D12=-8.206870296  D03=6.516580628
+  E: E20=9.302675409  E11=-14.51465238  E02=0.4763364054  E30=12.24443967  E21=-5.266680986  E12=-14.92547056  E03=5.813902854
+  q = [2.84073333651497 +/- 2.94e-15]   beta = [1.13487521448711 +/- 1.92e-15]   A3/D20 = [10.22157229 +/- 3.63e-9]   c_2 = [4.484935516 +/- 2.84e-10]
+  N = 1000  L = 249  prec = 1024   t_N = [0.11916290579583544304 +/- 6.15e-22]   max_{L<i<=N} u_i <= 0.119162905796   rel. radius of c_N: 3.03e-303
+  (H1) |c_i| <= U w_i for L < i <= N               VERIFIED   [max u_i <= 0.119162905796, U = 0.119844328002]
+  (H2) |delta_N| <= Ddelta U w_(N-2)               VERIFIED   [|delta_N|/(U w_(N-2)) = 18.83439139, Ddelta = 45.89002611]
+  (H3) kappa Ddelta + C <= Ddelta                  VERIFIED   [kappa = 0.00360133, C = 45.72476091 = |gamma| 32.119304 + sigma/|lam| 13.605457 + eps_NL/|lam| 1.16e-230]
+  (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U        VERIFIED   [u_N = 0.119162905796, eta = Ddelta/(q^2 (N-1+beta)) = 0.0056858945]
+  proved: |K - t_N| <= Ddelta U/(q^2 (N-1+beta)) = 0.00068142221   (rho := Ddelta/q^2 = 5.6866614; relative: 0.005718)
+  K in [0.118481483589860, 0.119844328001811]
+  (H0'),(H2'),(H5) VERIFIED   [g = (gamma + A_4/(lam q))/q^2 = 2.335399549, C2 = 1369.5965]
+  proved (Theorem 2): |K (1 - g/(N-1+beta)) - t_N| <= 4.3790492e-6
+  K in [0.119437422952614725, 0.119446202181279659]   (second order; relative half-width 3.68e-5)
+  ZERO EXCLUDED: sign(K) = +1
+  K' in [+1.18481483586e-01, +1.19844328006e-01]
+  K' in [+1.19437422952e-01, +1.19446202182e-01]   (second order)
+  time: series 0.3 s, total 0.9 s
+RESULT: CERTIFIED

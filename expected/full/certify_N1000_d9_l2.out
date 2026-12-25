@@ -1,0 +1,23 @@
+=== d = 9, l = 2   (exact coefficients in Q(sqrt 9); linear part exactly diag(0, lam))
+  r* = 2.200000000000  P2 = (sigma2, w2) = (0.600000000000, 0.400000000000)  c+ = 2.000000000000  c- = -0.461538461538
+  exact agreement with the closed forms of the source paper: lam (F.3) True, mu+ (F.4) True, c+ = l True, c- (F.6) True
+  lam = [-3.84000000000000 +/- 3e-19]   mu+ = -1.12500000000000
+  D: D20=-1.332692308  D11=-4.450000000  D02=16.57500000  D30=-1.594674556  D21=-5.653846154  D12=21.50000000  D03=19.50000000
+  E: E20=1.371745562  E11=-8.688461538  E02=-11.57500000  E30=1.659763314  E21=-5.511834320  E12=-13.73076923  E03=-0.5000000000
+  q = [0.347055288461538 +/- 4.62e-16]   beta = [0.365285508142651 +/- 2.3e-19]   A3/D20 = [2.389394460 +/- 2.94e-10]   c_2 = [0.3572254068 +/- 4.74e-12]
+  N = 1000  L = 249  prec = 1024   t_N = [0.0030234162574014310410 +/- 3.39e-23]   max_{L<i<=N} u_i <= 0.00330314060685   rel. radius of c_N: 1.90e-303
+  (H1) |c_i| <= U w_i for L < i <= N               VERIFIED   [max u_i <= 0.00330314060685, U = 0.00330314060686]
+  (H2) |delta_N| <= Ddelta U w_(N-2)               VERIFIED   [|delta_N|/(U w_(N-2)) = 3.253170516, Ddelta = 3.603483015]
+  (H3) kappa Ddelta + C <= Ddelta                  VERIFIED   [kappa = 0.00689604, C = 3.578633255 = |gamma| 3.0639284 + sigma/|lam| 0.51470484 + eps_NL/|lam| 4.71e-236]
+  (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U        VERIFIED   [u_N = 0.00302341625740, eta = Ddelta/(q^2 (N-1+beta)) = 0.029936491]
+  proved: |K - t_N| <= Ddelta U/(q^2 (N-1+beta)) = 9.8884438e-5   (rho := Ddelta/q^2 = 29.917489; relative: 0.03271)
+  K in [0.00292453181985544, 0.00312230069494743]
+  factor -(mu+^2/(D20 E20)) q^3 = [0.0289399375694927 +/- 4.77e-17]   (mu+ = -1.12500000000000)
+  S_infinity in [8.46357682601765e-5, 9.03591872113966e-5]
+  (H0'),(H2'),(H5) VERIFIED   [g = (gamma + A_4/(lam q))/q^2 = -29.58320138, C2 = 13.892932]
+  proved (Theorem 2): |K (1 - g/(N-1+beta)) - t_N| <= 2.0152042e-6
+  K in [0.00293453301856061444, 0.00293844758198247291]   (second order; relative half-width 0.000667)
+  S_infinity in [8.49252023525328967e-5, 8.50384895740255162e-5]   (second order)
+  ZERO EXCLUDED: sign(K) = +1,  sign(S_infinity) = +1
+  time: series 0.3 s, total 0.6 s
+RESULT: CERTIFIED

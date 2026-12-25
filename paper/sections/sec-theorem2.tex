@@ -1,0 +1,91 @@
+% Section: Theorem 2 (second-order enclosure)
+\section{Theorem 2: a second-order enclosure}\label{sec:thm2}
+
+Theorem~\ref{thm:tail} bounds $t_n-t_{n-1}$ in absolute value, which costs a relative error of order $1/N$.
+The leading part of $\delta_n$ is $\gamma'c_{n-2}$ with a computed \emph{signed} constant $\gamma'$; removing
+it leaves a remainder of the size of $\omega_{n-3}$, and the tail can then be summed to second order.
+
+\emph{Additional hypotheses.} Besides (H0)--(H4):
+\begin{itemize}[leftmargin=3.2em]
+\item[(H0$'$)] $L\ge4$;
+\item[(H2$'$)] $|\delta_{N-1}|\le D_\delta\,U\omega_{N-3}$.
+\end{itemize}
+(Hypothesis (H0$'$) makes the condition $L\ge3$ of (H0) redundant.) Define
+\begin{gather*}
+\gamma':=\gamma+\frac{A_4}{\lambda q},\qquad g:=\frac{\gamma'}{q^2},\\
+C_2:=\Bigl|\frac{A_3}{D_{20}}\Bigr|D_\delta+\Bigl|\frac{A_4}{\lambda q}\Bigr|\frac{D_\delta}{|q|\,(N-3+\beta)}+\frac{|B_3-\beta A_4|}{|\lambda|}+\frac{\sum_{i=4}^{3L-1}\sigma'_i+\varepsilon'_{\mathrm{NL}}}{|\lambda|},\\
+\sigma'_i:=|q|^{3-i}\Bigl[\frac{|A_{i+1}|\,\tau_i}{P'_{i-1}}+\frac{|B_i|}{P'_i}\Bigr],\qquad P'_m:=\prod_{j=4}^{m}(N+1-j+\beta)\quad(P'_3=1),\\
+\varepsilon'_{\mathrm{NL}}:=\sum_{(b,e,\Pi)}\sum_j|\Pi_j|\;U^{b-1}\,\omega_{L+1}^{\,b-1}\,\frac{(\tau'^{(b)})^b}{b!}\,|q|^{3-s}\,\frac{\Gamma(N+1-s+\beta)}{\Gamma(N-2-b+\beta)},\\
+\tau'^{(b)}:=\max\Bigl(1,\frac{N+2}{N-2-b+\beta}\Bigr),
+\end{gather*}
+with $\tau_i$, $s$ and the index set of Lemmas~\ref{lem:linear} and~\ref{lem:remainder}.
+
+\begin{lemma}[second-order remainder]\label{lem:second}
+Assume \textup{(H0)}--\textup{(H4)}, \textup{(H0$'$)}, \textup{(H2$'$)}. For every $n>N$,
+\[
+\delta_n=\gamma'c_{n-2}+\varrho_n,\qquad|\varrho_n|\le C_2\,U\omega_{n-3}.
+\]
+\end{lemma}
+\begin{proof}
+In \eqref{eq:E} the term $i=3$ is $\frac1\lambda\alpha_3(n)c_{n-3}=\frac1\lambda\bigl(A_4(n-3)+B_3\bigr)c_{n-3}$.
+By the definition of $\delta_{n-2}$, $(n-3)c_{n-3}=(c_{n-2}-\delta_{n-2})/q-\beta c_{n-3}$. Substituting,
+\[
+\varrho_n=-\frac{A_3}{D_{20}}\delta_{n-1}-\frac{A_4}{\lambda q}\delta_{n-2}+\frac{B_3-\beta A_4}{\lambda}c_{n-3}+\frac1\lambda\sum_{i=4}^{3L-1}\alpha_i(n)c_{n-i}+\frac{\mathrm{NL}_n}{\lambda}.
+\]
+Theorem~\ref{thm:tail} gives $(\mathrm I_n)$ and (b). Term by term:
+\begin{itemize}
+\item $|\delta_{n-1}|\le D_\delta U\omega_{n-3}$ by (b), since $n-1\ge N$.
+\item $|\delta_{n-2}|\le D_\delta U\omega_{n-4}$ by (b) if $n-2\ge N$ and by (H2$'$) if $n-2=N-1$; and
+$\omega_{n-4}=\omega_{n-3}/\bigl(|q|(n-4+\beta)\bigr)\le\omega_{n-3}/\bigl(|q|(N-3+\beta)\bigr)$.
+\item $|c_{n-3}|\le U\omega_{n-3}$ by $(\mathrm I_n)$ (as $L<n-3<n$).
+\item For $4\le i\le3L-1$, exactly as in Lemma~\ref{lem:linear} but dividing by $\omega_{n-3}$:
+$\omega_{n-i}/\omega_{n-3}=|q|^{3-i}/\prod_{j=4}^{i}(n-j+\beta)$, so $|\alpha_i(n)c_{n-i}|\le\sigma'_iU\omega_{n-3}$
+(the products increase with $n$; the factor $(n-i)/(n-i+\beta)$ is at most $\tau_i$).
+\item For $\mathrm{NL}_n$, exactly as in Lemma~\ref{lem:remainder} up to the bound
+$|\Pi_j\varkappa(v^b)_k|\le|\Pi_j|U^b(n+1)^b/b!\cdot\omega_{L+1}^{\,b-1}\omega_{n-s}$; then
+$(n+1)^b\omega_{n-s}/\omega_{n-3}=|q|^{3-s}(n+1)^b\,\Gamma(n-s+\beta)/\Gamma(n-3+\beta)$. For $1\le i\le b$,
+$(n+1)/(n-3-i+\beta)=1+(4+i-\beta)/(n-3-i+\beta)$ is at most $1$ or decreasing in $n$, hence at most
+$\tau'^{(b)}$; so $(n+1)^b\le(\tau'^{(b)})^b\,\Gamma(n-3+\beta)/\Gamma(n-3-b+\beta)$. Since $L\ge4$, $s\ge b+3$ in
+every case ($b=2$: $s\ge L+1\ge5$; $b=3$: $s\ge2L+1\ge9$; $b=4$: $s=3L+2\ge14$), so
+$\Gamma(n-s+\beta)/\Gamma(n-3-b+\beta)=1/\prod_{i=b+4}^{s}(n-i+\beta)$ is non-increasing in $n$ and at most its
+value at $n=N+1$. Hence $|\mathrm{NL}_n|\le\varepsilon'_{\mathrm{NL}}U\omega_{n-3}$.
+\end{itemize}
+Adding the five bounds gives $|\varrho_n|\le C_2U\omega_{n-3}$.
+\end{proof}
+
+\begin{theorem}[second-order enclosure]\label{thm:second}
+Assume \textup{(H0)}--\textup{(H4)}, \textup{(H0$'$)}, \textup{(H2$'$)}. Then
+\[
+K\cdot\Bigl(1-\frac{g}{N-1+\beta}\Bigr)=t_N+R,\qquad|R|\le\bar R:=\Bigl(\frac{|g|\,D_\delta}{q^2}+\frac{C_2}{|q|^3}\Bigr)\frac{U}{2\,(N-1+\beta)(N-2+\beta)}.
+\]
+If moreover \textup{(H5)} $1-g/(N-1+\beta)\ne0$, then $K=(t_N+R)/\bigl(1-g/(N-1+\beta)\bigr)$ with $|R|\le\bar R$.
+\end{theorem}
+\begin{proof}
+Let $n>N$. Since $q^n\Gamma(n+\beta)=q^2(n-1+\beta)(n-2+\beta)\cdot q^{n-2}\Gamma(n-2+\beta)$, \eqref{eq:D} and
+Lemma~\ref{lem:second} give
+\[
+t_n-t_{n-1}=\frac{g\,t_{n-2}}{(n-1+\beta)(n-2+\beta)}+\tilde\varrho_n,\quad
+|\tilde\varrho_n|=\frac{|\varrho_n|}{\omega_n}\le\frac{C_2U}{|q|^3(n-1+\beta)(n-2+\beta)(n-3+\beta)}
+\]
+(by \eqref{eq:W} with $s=3$). For every $m\ge N-1$, $|t_m-K|\le D_\delta U/\bigl(q^2(m-1+\beta)\bigr)$: for
+$m\ge N$ this is Theorem~\ref{thm:tail}(d); for $m=N-1$,
+\begin{multline*}
+|t_{N-1}-K|\le|t_N-t_{N-1}|+|t_N-K|\\
+\le\frac{D_\delta U}{q^2}\Bigl[\frac{1}{(N-1+\beta)(N-2+\beta)}+\frac{1}{N-1+\beta}\Bigr]=\frac{D_\delta U}{q^2\,(N-2+\beta)},
+\end{multline*}
+the first term by \eqref{eq:D} and (H2). Now sum over $n>N$ (all series converge absolutely) and write
+$t_{n-2}=K+(t_{n-2}-K)$:
+\[
+K-t_N=gK\sum_{n>N}\frac{1}{(n-1+\beta)(n-2+\beta)}+g\sum_{n>N}\frac{t_{n-2}-K}{(n-1+\beta)(n-2+\beta)}+\sum_{n>N}\tilde\varrho_n .
+\]
+The first sum telescopes to $1/(N-1+\beta)$. The other two are bounded in absolute value by
+$\bigl(|g|D_\delta U/q^2+C_2U/|q|^3\bigr)\sum_{n>N}1/\bigl((n-3+\beta)(n-2+\beta)(n-1+\beta)\bigr)$, and with
+$x=n-3+\beta$, $\frac{1}{x(x+1)(x+2)}=\frac12\bigl[\frac{1}{x(x+1)}-\frac{1}{(x+1)(x+2)}\bigr]$, so that sum equals
+$1/\bigl(2(N-2+\beta)(N-1+\beta)\bigr)$.
+\end{proof}
+
+The enclosure of Theorem~\ref{thm:second} has relative width of order $1/N^2$ instead of $1/N$. Hypothesis
+(H5) is needed only for the quotient form. In the certificate the verdict (exit status) is decided by the
+Theorem~\ref{thm:tail} enclosure alone; the Theorem~\ref{thm:second} enclosure is reported in addition when
+(H0$'$), (H2$'$) and (H5) are verified, and the script stops with an error if the two enclosures are
+disjoint.

@@ -1,0 +1,49 @@
+% Section: limitations
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}[leftmargin=2em]
+\item \emph{Scope of the statements.} At $r^*$, the computer-assisted statements are the nine cases
+(Theorem~\ref{thm:nine}), the existence of zeros in two intervals
+(Theorem~\ref{thm:zeros}), and the signs of $K$ at the certified grid points
+(Section~\ref{sec:grid}). At grid points with $\nu_\infty>-2$, this also proves non-vanishing of the
+$S_\infty$ defined by Section~\ref{sec:reading}; at points with $\nu_\infty\le-2$, only $K\ne0$ is
+proved. At $r_+$, the pointwise conclusion $K>0$ at two points is conditional on condition~(v) and has
+one implementation (Theorem~\ref{thm:plustwo}). Uniqueness of the zeros, non-vanishing outside the nine cases
+and the certified grid points with $\nu_\infty>-2$, and any interval of non-vanishing are not proved.
+\item \emph{The second critical speed.} The certificate at $r_+$ was run at two points, both with $\ell<d$,
+and by one implementation (the second implementation is written for $r^*$); the numerical cross-check of
+Remark~\ref{rem:qneg} does not use Theorems~\ref{thm:tail} and~\ref{thm:second} but is not a proof.
+$K>0$ at those points rests on condition (v): Theorems~\ref{thm:tail} and~\ref{thm:second} are stated without a
+sign condition on $q$, but their proofs were not re-derived for $q<0$. The identification of these
+limits with $S_\infty^+$ of the source rests on conditions (i)--(iv), and the consequence for $\ell>d$
+(Corollary~\ref{cor:plus}) on all five; none of them is verified here.
+No certificate was run at a real $\ell>d$. With the literal reading of $|\mu_+|$, the limit is the
+different quantity $\Lambda'K'$ of Theorem~\ref{thm:relationplus}(f). The cited passages of the source do
+not specify how the absolute-value expressions are to be evaluated for $\ell<d$; the continued reading is
+adopted here because it follows the rational functions used in the source's stated holomorphic-continuation
+description (Section~\ref{sec:absval}).
+\item \emph{Which function.} $S_\infty$ is the function defined in Section~\ref{sec:source} with the
+coefficients of Section~\ref{sec:reading}. The certified values at $r^*$, and the values at $r_+$ obtained
+under condition~(v), differ from the printed table of the source, and nothing is certified for the other
+combinations of the printed formulas
+(Sections~\ref{sec:comparison} and~\ref{sec:pluscompare}). Only the arXiv version of the source was used.
+\item \emph{The source arguments.} Apart from the definitions and the algebra reproduced in
+Section~\ref{sec:source}, no step of the three source papers was examined. In particular the statements at
+finite distance from the limiting speed, such as (7.22), the holomorphic extension of Lemma~1.4, Theorem~1.2,
+and the description of the set $\mathcal O_d$ are taken as stated; Lemma~1.4\,(4) and Theorem~1.2 enter only
+the conditional Corollary~\ref{cor:plus} and the remark after it.
+\item \emph{Existence of $K$.} The limit $K$ is shown to exist only where the hypotheses of
+Theorem~\ref{thm:tail} are verified. The theorems are stated for cubic polynomial fields; other fields
+need other constants.
+\item \emph{Undecided grid points.} At $N=600$ no sign was certified at \GridUndecided\ of the \GridPoints\
+grid points. A larger $N$ decides more points at a higher cost; this was not pursued.
+\item \emph{Trusted components.} The arithmetic library, the computer algebra system, the interpreter and
+the scripts are trusted (Section~\ref{sec:trust}). The second implementation shares the arithmetic library
+with the first.
+\item \emph{Status of the checking.} The work is AI-assisted and was checked internally as described in
+Section~\ref{sec:assurance}; those checks are not independent human checks. The nine pointwise certificates
+at $r^*$ were reimplemented at the code level, while the zero, grid and $r_+$ certificates each have one
+implementation. The work is not peer reviewed and is not formalised in a proof assistant.
+\item \emph{Related work.} The works of Section~\ref{sec:related} are a selection from a search with
+limits; some were judged by title only.
+\end{itemize}

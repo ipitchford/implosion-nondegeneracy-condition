@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdfauthor={Anonymous},pdftitle={The non-vanishing condition S-infinity(d,l) not equal to 0 for smooth implosion profiles: a computer-assisted proof in nine cases, and two zeros}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{fact}[lemma]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\lstset{basicstyle=\ttfamily\scriptsize,breaklines=true,breakatwhitespace=true,columns=fullflexible,
+  keepspaces=true,frame=single,framesep=3pt,xleftmargin=4pt,xrightmargin=4pt,upquote=true}
+\allowdisplaybreaks
+\input{tables/numbers.tex}
+
+\title{The non-vanishing condition $S_\infty(d,\ell)\neq0$\\ for smooth implosion profiles:\\
+a computer-assisted proof in nine cases, and two zeros}
+\author{Anonymous}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Merle, Rapha\"el, Rodnianski and Szeftel constructed smooth self-similar implosion profiles for
+the compressible Euler equations for parameters in a stated admissible set and under the hypothesis that a
+number $S_\infty(d,\ell)$, the limit of an explicitly defined sequence, is not zero. The source supports this
+hypothesis at selected parameters by numerical computation, and the hypothesis also enters companion results
+on singularity formation for compressible fluids and for the defocusing nonlinear Schr\"odinger equation.
+For the reading of the source definitions specified in Sections~\ref{sec:reading}
+and~\ref{sec:comparison}, this paper gives a computer-assisted proof of
+$S_\infty(d,\ell)\neq0$ at nine parameter pairs with $\ell<d$, at the limiting speed $r^*$: the eight such
+pairs in the table of Appendix~I of the source paper and one additional pair. It also proves that
+$S_\infty(5,\cdot)$ and $S_\infty(7,\cdot)$ each have at least one zero in an explicit interval of length at
+most $10^{-12}$.
+
+The proof has three parts. Theorems~1 and~2 give explicit, checkable tail bounds for the leading constant
+$K$ in the factorial growth of the Taylor coefficients of the formal invariant curve of a planar cubic field
+at a saddle-node; Theorem~3 gives continuity of $K$ in a parameter; and Theorem~4 identifies the limit
+defining $S_\infty$ with an explicit positive multiple of $K$ whenever these limits exist, for the field and
+reading of the source definitions used here. For the nine pointwise certificates at $r^*$, the hypotheses of
+Theorems~1 and~2 are verified in ball arithmetic by two separately written implementations using the same
+arithmetic library. The continuity certificates for the two zero-containing intervals and the pointwise
+certificates at the second critical speed each have one implementation. The algebraic relations are checked
+by exact computer algebra.
+
+At the second critical speed $r_+$, the corresponding relation between the source sequence and $K$ is proved,
+under the stated continued reading, for $d\ge2$ and every real $\ell>0$ with $\ell\ne d$. For $\ell<d$, one
+of the two normalisations has a negative factor. Under condition~(v) of
+Theorem~\ref{thm:relationplus}, $K$ is certified positive at the two points
+$(d,\ell)=(2,0.1)$ and $(3,0.1)$ used by the source's continuation argument. Under all five conditions
+(i)--(v) of that theorem, none of which is verified here, this implies the non-vanishing condition for
+$d=2,3$ at every $\ell>d$ outside a discrete set. For $d=3$, this range corresponds to
+$1<\gamma_{\mathrm{ad}}<5/3$.
+
+At $r^*$, the certified values do not reproduce the values printed in the source paper. At $r_+$, the
+continued-reading values obtained under condition~(v) likewise do not reproduce the printed values. The paper
+specifies the definitions used and records where two printed formulas differ from them. Uniqueness of the
+zeros, non-vanishing at any specific $\ell>d$, conditions (i)--(v), and the remaining arguments of the source
+papers are not verified here. This work is AI-assisted, not peer reviewed, and not formalised in a proof
+assistant.
+\end{abstract}
+
+\input{sections/sec-intro}
+\input{sections/sec-setting}
+\input{sections/sec-theorem1}
+\input{sections/sec-theorem2}
+\input{sections/sec-theorem3}
+\input{sections/sec-source}
+\input{sections/sec-certificate}
+\input{sections/sec-results}
+\input{sections/sec-comparison}
+\input{sections/sec-plus}
+\input{sections/sec-related}
+\input{sections/sec-limits}
+\input{sections/sec-summary}
+
+\section*{Data and code availability}
+Version 0.1.0-candidate of the verification bundle that accompanies this paper is archived on Zenodo and held in a GitHub repository, at the two addresses below. Its script \texttt{run.sh full} replays every check and compares each output with the reference outputs.
+\begin{center}\small
+\href{https://doi.org/10.5281/zenodo.25627063}{doi:10.5281/zenodo.25627063}\\
+\url{https://github.com/ipitchford/implosion-nondegeneracy-condition}
+\end{center}
+
+\input{sections/sec-references}
+\end{document}

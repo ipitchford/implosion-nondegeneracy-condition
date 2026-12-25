@@ -1,0 +1,13 @@
+=== coefficients from zeroK_convergent.json
+  q = -1.00000000000000   beta = -3.00000000000000   A3/D20 = 0   c_2 = 1.000000000
+  N = 400  L = 99  prec = 1024   t_N = [3.9381503100135243363e-859 +/- 4.08e-879]   max_{L<i<=N} u_i <= 1.00839190309e-150   rel. radius of c_N: 0
+  (H1) |c_i| <= U w_i for L < i <= N               VERIFIED   [max u_i <= 1.00839190309e-150, U = 1.00839190309e-150]
+  (H2) |delta_N| <= Ddelta U w_(N-2)               VERIFIED   [|delta_N|/(U w_(N-2)) = 2.425189764e-701, Ddelta = 2.005076175]
+  (H3) kappa Ddelta + C <= Ddelta                  VERIFIED   [kappa = 0, C = 2.005076175 = |gamma| 2.0000000 + sigma/|lam| 0.0050761749 + eps_NL/|lam| 1.45e-244]
+  (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U        VERIFIED   [u_N = 3.93815031001e-859, eta = Ddelta/(q^2 (N-1+beta)) = 0.0050633237]
+  proved: |K - t_N| <= Ddelta U/(q^2 (N-1+beta)) = 5.1058146e-153   (rho := Ddelta/q^2 = 2.0050762; relative: 1.297e+706)
+  K in [-5.10581459563961e-153, 5.10581459563961e-153]
+  (H0'),(H2'),(H5) VERIFIED   [g = (gamma + A_4/(lam q))/q^2 = 2.000000000, C2 = 2.0050891]
+  proved (Theorem 2): |K (1 - g/(N-1+beta)) - t_N| <= 1.9389211e-155
+  K in [-1.94876336622831471e-155, 1.94876336622831471e-155]   (second order; relative half-width nan)
+RESULT: REFUSED -- all hypotheses verified, but the enclosure of K does not exclude zero

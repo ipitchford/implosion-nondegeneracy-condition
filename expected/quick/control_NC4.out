@@ -1,0 +1,4 @@
+=== coefficients from zeroK_polynomial.json
+  q = -1.00000000000000   beta = -2.00000000000000   A3/D20 = 0   c_2 = 1.000000000
+  N = 400  L = 99  prec = 1024   t_N = 0   max_{L<i<=N} u_i <= 0   rel. radius of c_N: nan
+RESULT: REFUSED -- U > 0 not verified: c_i = 0 (or unresolved) for all L < i <= N, so K = 0 cannot be excluded

@@ -1,0 +1,15 @@
+=== second critical speed r_+ : d = 2, l = 1/10   (exact coefficients in Q(sqrt 10); linear part exactly diag(0, lam))
+  r_+ = 1.577215392551  P2 = (sigma2, w2) = (0.759746926648, 0.240253073352)  c+ = 0.556480839369  c- = -1.000000000000
+  exact agreement with the closed forms of the source paper: lam (F.11) True, c- = -1 True, c+ (F.11) True, d~20 (after (F.14)) True, e~20 (after (F.14)) True
+  exact agreement: beta = nu_infinity of (F.15) True, q = closed form True, Lambda/a = closed form True
+  lam = [-1.79684939738889 +/- 5.01e-16]   mu+ (F.12) = [2.50598069871481 +/- 4.88e-15]
+  D: D20=2.228166939  D11=-6.364421339  D02=1.535567731  D30=2.932775193  D21=-4.444252888  D12=-3.489719432  D03=1.464676045
+  E: E20=5.369302327  E11=-6.821396947  E02=-2.072390860  E30=7.067224807  E21=0.2016744218  E12=-8.346478863  E03=0.9417041255
+  q = [-1.24004100871093 +/- 4.92e-16]   beta = [8.88305641938691 +/- 6.69e-16]   A3/D20 = [-7.219044459 +/- 2.94e-10]   c_2 = [2.988176046 +/- 1.71e-10]
+  N = 1000  L = 249  prec = 1024   t_N = [7.7425970283384806641e-8 +/- 2.99e-28]   max_{L<i<=N} u_i <= 8.06754380320e-8   rel. radius of c_N: 2.19e-302
+  !! negative control: U multiplied by 0.999 after selection
+  (H1) |c_i| <= U w_i for L < i <= N               VERIFIED   [max u_i <= 8.06754380320e-8, U = 8.31897710466e-8]
+  (H2) |delta_N| <= Ddelta U w_(N-2)               VERIFIED   [|delta_N|/(U w_(N-2)) = 20.77551996, Ddelta = 108.8219177]
+  (H3) kappa Ddelta + C <= Ddelta                  VERIFIED   [kappa = 0.00578182, C = 108.1927288 = |gamma| 65.132727 + sigma/|lam| 43.060002 + eps_NL/|lam| 4.66e-220]
+  (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U        NOT VERIFIED   [u_N = 7.74259702834e-8, eta = Ddelta/(q^2 (N-1+beta)) = 0.070215685]
+RESULT: REFUSED -- hypothesis not verified: (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U

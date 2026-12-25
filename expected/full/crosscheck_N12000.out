@@ -1,0 +1,11 @@
+cross-check of certify.py and independent/cert.py at N = 12000
+d=2 l=1/10  OK        sign +1  |difference of lower ends| 8.58e-14, of upper ends 8.58e-14 (Theorem 2; width 6.63e-08)
+d=3 l=1/10  OK        sign +1  |difference of lower ends| 4.07e-14, of upper ends 4.07e-14 (Theorem 2; width 3.31e-08)
+d=5 l=1/2   OK        sign +1  |difference of lower ends| 1.78e-15, of upper ends 1.78e-15 (Theorem 2; width 2.03e-09)
+d=5 l=4/9   OK        sign +1  |difference of lower ends| 3.16e-15, of upper ends 3.16e-15 (Theorem 2; width 3.64e-09)
+d=6 l=1     OK        sign -1  |difference of lower ends| 2.38e-20, of upper ends 3.74e-20 (Theorem 2; width 5.80e-08)
+d=7 l=4/3   OK        sign -1  |difference of lower ends| 1.27e-21, of upper ends 4.26e-21 (Theorem 2; width 1.28e-08)
+d=8 l=2     OK        sign +1  |difference of lower ends| 1.78e-22, of upper ends 4.31e-23 (Theorem 2; width 7.59e-09)
+d=9 l=2     OK        sign +1  |difference of lower ends| 2.67e-21, of upper ends 1.37e-21 (Theorem 2; width 2.48e-08)
+d=5 l=3/5   OK        sign -1  |difference of lower ends| 8.86e-16, of upper ends 8.86e-16 (Theorem 2; width 9.90e-10)
+PROBLEMS: 0

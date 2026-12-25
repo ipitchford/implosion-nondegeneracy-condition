@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "The non-vanishing condition S∞(d,ℓ) ≠ 0 for smooth implosion profiles: a computer-assisted proof in nine cases, and two zeros"
+abstract: "Unrefereed research candidate. Merle, Raphaël, Rodnianski and Szeftel constructed smooth self-similar implosion profiles for the compressible Euler equations for parameters in a stated admissible set and under the hypothesis that a number S∞(d,ℓ), the limit of an explicitly defined sequence, is not zero (arXiv:1912.10998, Theorem 1.2). The source supports this hypothesis at selected parameters by numerical computation, and the hypothesis also enters companion results on singularity formation for compressible fluids and for the defocusing nonlinear Schrödinger equation. Here d ≥ 2 is the dimension and ℓ > 0 a parameter of the equation of state, ℓ = 2/(γ−1) for an adiabatic exponent γ > 1. For the reading of the source definitions specified in the paper, this release gives a computer-assisted proof of S∞(d,ℓ) ≠ 0 at nine parameter pairs with ℓ < d, at the limiting speed r*: the eight such pairs in the table of Appendix I of the source paper and one additional pair, (5, 3/5). It also proves that S∞(5,·) and S∞(7,·) each have at least one zero in an explicit interval of length at most 1e−12; uniqueness of either zero is not proved. The proof has three parts. Theorems 1 and 2 give explicit, checkable tail bounds for the leading constant K in the factorial growth of the Taylor coefficients of the formal invariant curve of a planar cubic field at a saddle-node; Theorem 3 gives continuity of K in a parameter; and Theorem 4 identifies the limit defining S∞ with an explicit positive multiple of K whenever these limits exist. For the nine pointwise certificates at r*, the hypotheses of Theorems 1 and 2 are verified in ball arithmetic by two separately written implementations using the same arithmetic library. The continuity certificates for the two zero-containing intervals, the sign certificates at 231 of 541 grid points, and the pointwise certificates at the second critical speed each have one implementation. The algebraic relations are checked by exact computer algebra. At the second critical speed r₊, the corresponding relation is proved, under a stated continued reading of the source formulas, for d ≥ 2 and every real ℓ > 0 with ℓ ≠ d. Under condition (v) of Theorem 7 (the tail theorems at a negative growth rate, whose proofs were not re-derived for that case), K is shown positive at (d,ℓ) = (2, 0.1) and (3, 0.1). Under all five conditions (i)–(v) of Theorem 7, none of which is verified here, this implies S∞⁺(d,ℓ) ≠ 0 for d = 2, 3 at every ℓ > d outside a discrete set; for d = 3 that range is 1 < γ < 5/3. The certified values at r*, and the values at r₊ obtained under condition (v), do not reproduce the values printed in the source paper; the paper specifies the definitions used and records where two printed formulas differ from them. Not claimed: uniqueness of the zeros; non-vanishing between grid points or on any interval; non-vanishing at any specific ℓ > d; conditions (i)–(v); the remaining arguments of the source papers; priority. The bundle reruns every computation (quick mode 212 s, full mode 1697 s on one thread of the reference machine) and compares every output line with reference outputs. The work is AI-assisted and internally checked through AI-model passes, which are not independent human checks; it is not peer reviewed and not formalised in a proof assistant."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-25"
+doi: "10.5281/zenodo.25627063"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25627063"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25627062"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/implosion-nondegeneracy-condition"
+url: "https://evidencepress.org/releases/implosion-nondegeneracy-condition/"
+license: CC0-1.0
+keywords:
+  - "compressible Euler equations"
+  - "implosion"
+  - "self-similar blow-up"
+  - "saddle-node"
+  - "formal invariant manifold"
+  - "Gevrey asymptotics"
+  - "computer-assisted proof"
+  - "ball arithmetic"
+  - "interval arithmetic"
+  - "nonlinear Schrödinger equation"
+preferred-citation:
+  type: article
+  title: "The non-vanishing condition S∞(d,ℓ) ≠ 0 for smooth implosion profiles: a computer-assisted proof in nine cases, and two zeros"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25627063"
+  notes: "Version 0.1.0-candidate; unrefereed"

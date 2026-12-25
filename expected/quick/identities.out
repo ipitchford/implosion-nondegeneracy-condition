@@ -1,0 +1,11 @@
+  [A: exact polynomial arithmetic]  w_2 = 1 - sigma_2 = l/(l+s)        VERIFIED
+  [A: exact polynomial arithmetic]  (I1) Delta_1(P2) = 0               VERIFIED
+  [A: exact polynomial arithmetic]  (I2) l Delta_2(P2) = 0             VERIFIED
+  [A: exact polynomial arithmetic]  (I3) l det A(P2) = 0               VERIFIED
+  [A: exact polynomial arithmetic]  (I4) Q(w_2, r*) = 0                VERIFIED
+  [B: sympy]                        (I1) Delta_1(P2) = 0               VERIFIED
+  [B: sympy]                        (I2) Delta_2(P2) = 0               VERIFIED
+  [B: sympy]                        (I3) det A(P2) = 0                 VERIFIED
+  [B: sympy]                        (I4) Q(w_2, r*) = 0                VERIFIED
+  negative control (r* replaced by r* + l): identity (I1) rejected, as it should be
+IDENTITIES: ALL VERIFIED

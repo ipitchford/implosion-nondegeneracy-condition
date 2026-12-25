@@ -1,0 +1,312 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 25 December 2026 for 0.1.0-candidate from the frozen paper (Table 1, Sections 1, 10, 11 and 12), CLAIM_BINDING.md, the record of the prior-work searches (25 December 2026, written 03:42:24 UTC) and the re-screen before the tag. It records scrutiny performed; it is not a proof of novelty and not scientific validation.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 5: for the reading of the source definitions fixed in the paper, S_inf(d, l) != 0 at the nine pairs (2,1/10), (3,1/10), (5,1/2), (5,4/9), (6,1), (7,4/3), (8,2), (9,2), (5,3/5) at the limiting speed r*, with signs and enclosures (computer-assisted; two implementations sharing one ball-arithmetic library)",
+   "unit": "statement",
+   "paperLocation": "Section 1.3, Table 1 (C3); Theorem 5, Section 8.1, Table 3",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "searches of 25 December 2026 (UTC), recorded before 03:42:24Z: OpenAlex records of the three source papers and the 317 works citing them (297 with OpenAlex text), 48 terms searched inside the citing set and 19 conjunction queries over OpenAlex from 2019-12-01; 117 arXiv texts downloaded and 153 texts read at every occurrence of the symbol S_inf and at every window on non-degeneracy, non-vanishing, 'almost every', 'countable' or 'exceptional' near a citation of the source; GitHub (17 queries by arXiv number, names and DOI, issues and pull requests), nine claim trackers (63 queries), the Hexagon index (12 queries), Zenodo (11 queries), the Left to Solve lists, the arXiv API (4 queries) and the Evidence Press feed (454 items); positive controls passed for every source",
+     "query": "rigorous or computer-assisted verification of S_inf(d, l) != 0 of arXiv:1912.10998 (1.16) at any (d, l)"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "re-screen before the tag, 25 December 2026, 10:21:37-10:29:43 UTC: OpenAlex citers of the screened papers (321 works; 2 new since the earlier searches and 3 dated 24 December 2026 or later, each read), the complete 25 December 2026 arXiv listing of math.AP (81 entries, 80 texts) and the titles and abstracts of physics.flu-dyn, math-ph, math.DS and math.CA (16 term matches read as texts; 95 texts in all), and GitHub issues, pull requests and repositories: no overlap",
+     "query": "rigorous or computer-assisted verification of S_inf(d, l) != 0 of arXiv:1912.10998 (1.16) at any (d, l)"
+    }
+   ],
+   "closestPriorWork": "Merle, Raphael, Rodnianski and Szeftel, arXiv:1912.10998 (Annals 196 (2022) 567-778): the condition (1.16), the numerical statements (1.17), (1.18), (1.20) and the table of Appendix I; Buckmaster, Cao-Labora and Gomez-Serrano, arXiv:2208.09445, p. 4: the condition is not proved for any specific exponent, although it may be checked numerically",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Theorem 6: S_inf(5, .) and S_inf(7, .) each have at least one zero in an explicit interval of length at most 1e-12 (existence only; uniqueness not proved; one implementation)",
+   "unit": "statement",
+   "paperLocation": "Table 1 (C4); Theorem 6, Section 8.2, Table 7",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "searches of 25 December 2026 (UTC), recorded before 03:42:24Z: OpenAlex records of the three source papers and the 317 works citing them (297 with OpenAlex text), 48 terms searched inside the citing set and 19 conjunction queries over OpenAlex from 2019-12-01; 117 arXiv texts downloaded and 153 texts read at every occurrence of the symbol S_inf and at every window on non-degeneracy, non-vanishing, 'almost every', 'countable' or 'exceptional' near a citation of the source; GitHub (17 queries by arXiv number, names and DOI, issues and pull requests), nine claim trackers (63 queries), the Hexagon index (12 queries), Zenodo (11 queries), the Left to Solve lists, the arXiv API (4 queries) and the Evidence Press feed (454 items); positive controls passed for every source",
+     "query": "zeros of S_inf(d, .); exceptional set of exponents; 'almost every' or 'outside a countable set' near a citation of the source"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "re-screen before the tag, 25 December 2026, 10:21:37-10:29:43 UTC: OpenAlex citers of the screened papers (321 works; 2 new since the earlier searches and 3 dated 24 December 2026 or later, each read), the complete 25 December 2026 arXiv listing of math.AP (81 entries, 80 texts) and the titles and abstracts of physics.flu-dyn, math-ph, math.DS and math.CA (16 term matches read as texts; 95 texts in all), and GitHub issues, pull requests and repositories: no overlap",
+     "query": "zeros of S_inf(d, .); exceptional exponents of the source"
+    }
+   ],
+   "closestPriorWork": "arXiv:1912.10998 states that no analytic way of computing the zeros is known; arXiv:1912.11009 states its theorem outside a possibly empty exceptional countable set (the zeros of S_inf); later works describe the profiles as existing for almost every exponent",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Theorems 1-3: explicit, finitely checkable tail bounds and a second-order enclosure for the constant K in c_n ~ K q^n Gamma(n + beta) for the formal invariant curve of a planar cubic field at a saddle-node, and continuity of K in a parameter; the hypotheses are verified in ball arithmetic",
+   "unit": "method",
+   "paperLocation": "Table 1 (C1); Sections 3-5; Section 7 (the certificate)",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "searches of 25 December 2026 (UTC), recorded before 03:42:24Z: OpenAlex records of the three source papers and the 317 works citing them (297 with OpenAlex text), 48 terms searched inside the citing set and 19 conjunction queries over OpenAlex from 2019-12-01; 117 arXiv texts downloaded and 153 texts read at every occurrence of the symbol S_inf and at every window on non-degeneracy, non-vanishing, 'almost every', 'countable' or 'exceptional' near a citation of the source; GitHub (17 queries by arXiv number, names and DOI, issues and pull requests), nine claim trackers (63 queries), the Hexagon index (12 queries), Zenodo (11 queries), the Left to Solve lists, the arXiv API (4 queries) and the Evidence Press feed (454 items); positive controls passed for every source",
+     "query": "computable bounds for the large-order (Gevrey-1) constant of formal centre manifolds at saddle-nodes; interval or ball arithmetic verification of such a constant"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "re-screen before the tag, 25 December 2026, 10:21:37-10:29:43 UTC: OpenAlex citers of the screened papers (321 works; 2 new since the earlier searches and 3 dated 24 December 2026 or later, each read), the complete 25 December 2026 arXiv listing of math.AP (81 entries, 80 texts) and the titles and abstracts of physics.flu-dyn, math-ph, math.DS and math.CA (16 term matches read as texts; 95 texts in all), and GitHub issues, pull requests and repositories: no overlap",
+     "query": "saddle-node, Gevrey, formal invariant or centre manifold, factorial growth, computer-assisted in titles and abstracts"
+    }
+   ],
+   "closestPriorWork": "Kristiansen and Szmolyan, Nonlinearity 38 (2025) 025019 (arXiv:2403.01488), and Kristiansen, Stud. Appl. Math. 154 (2025) e70063 (arXiv:2410.08088): the limit exists for every analytic saddle-node in their normal form, its sign decides the side of the analytic weak-stable manifold, and it is computed numerically for model families; Johansson's Arb (IEEE Trans. Comput. 66 (2017)) for the arithmetic",
+   "verdict": "partially-known-cited",
+   "note": "Existence of the limit in general is known and credited; the explicit bounds that a finite computation can check, and their application to the field of the source, are the contribution."
+  },
+  {
+   "claim": "Theorem 4: at r*, d > 1, 0 < l < d, nu_inf > -2, the source sequence converges if and only if K exists, and then S_inf = Lambda K with explicit Lambda > 0 (both normalisations), for the reading fixed in the paper",
+   "unit": "identification",
+   "paperLocation": "Table 1 (C2); Theorem 4, Section 6",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "searches of 25 December 2026 (UTC), recorded before 03:42:24Z: OpenAlex records of the three source papers and the 317 works citing them (297 with OpenAlex text), 48 terms searched inside the citing set and 19 conjunction queries over OpenAlex from 2019-12-01; 117 arXiv texts downloaded and 153 texts read at every occurrence of the symbol S_inf and at every window on non-degeneracy, non-vanishing, 'almost every', 'countable' or 'exceptional' near a citation of the source; GitHub (17 queries by arXiv number, names and DOI, issues and pull requests), nine claim trackers (63 queries), the Hexagon index (12 queries), Zenodo (11 queries), the Left to Solve lists, the arXiv API (4 queries) and the Evidence Press feed (454 items); positive controls passed for every source",
+     "query": "identification of S_inf of arXiv:1912.10998 with a Gevrey-1 or Borel constant of the formal invariant curve at P2"
+    }
+   ],
+   "closestPriorWork": "arXiv:1912.10998, Lemma 7.4 and (7.23); Kristiansen, arXiv:2410.08088, which records that the work of Kristiansen and Szmolyan was inspired by the source",
+   "verdict": "partially-known-cited"
+  },
+  {
+   "claim": "Theorem 7 (proved, continued reading) and Theorem 8 (computer-assisted, one implementation, conditional on condition (v)) at the second critical speed r_+; Corollary 10.4, conditional on conditions (i)-(v), none verified: S_inf^+(d, l) != 0 for d = 2, 3 and every l > d outside a discrete set",
+   "unit": "statement",
+   "paperLocation": "Table 1 (C7-C9); Section 10",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "searches of 25 December 2026 (UTC), recorded before 03:42:24Z: OpenAlex records of the three source papers and the 317 works citing them (297 with OpenAlex text), 48 terms searched inside the citing set and 19 conjunction queries over OpenAlex from 2019-12-01; 117 arXiv texts downloaded and 153 texts read at every occurrence of the symbol S_inf and at every window on non-degeneracy, non-vanishing, 'almost every', 'countable' or 'exceptional' near a citation of the source; GitHub (17 queries by arXiv number, names and DOI, issues and pull requests), nine claim trackers (63 queries), the Hexagon index (12 queries), Zenodo (11 queries), the Left to Solve lists, the arXiv API (4 queries) and the Evidence Press feed (454 items); positive controls passed for every source",
+     "query": "S_inf^+ at the second speed r_+; the numerical statement (1.18) of the source; Kim's function S_inf near r_+"
+    },
+    {
+     "date": "2026-12-25",
+     "corpus": "re-screen before the tag, 25 December 2026, 10:21:37-10:29:43 UTC: OpenAlex citers of the screened papers (321 works; 2 new since the earlier searches and 3 dated 24 December 2026 or later, each read), the complete 25 December 2026 arXiv listing of math.AP (81 entries, 80 texts) and the titles and abstracts of physics.flu-dyn, math-ph, math.DS and math.CA (16 term matches read as texts; 95 texts in all), and GitHub issues, pull requests and repositories: no overlap",
+     "query": "works citing Kim (arXiv:2608.30443) or the source after 03:42:24 UTC"
+    }
+   ],
+   "closestPriorWork": "arXiv:1912.10998, Lemma 1.4 and (1.18); Kim, arXiv:2608.30443: a different function S_inf(d, l) near r_+ with the numerical claim (1.13) at d = 2, 3, l = 0.1; the relation between Kim's function and S_inf^+ is not established",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Comparison (C6, C10): the certified values at r*, and the r_+ values obtained under (v), do not reproduce the values printed in Appendix I of the source; two printed formulas differ from the definitions used",
+   "unit": "object",
+   "paperLocation": "Table 1 (C6, C10); Section 9, Section 10.7, Tables 9, 14, 15",
+   "searches": [
+    {
+     "date": "2026-12-25",
+     "corpus": "searches of 25 December 2026 (UTC), recorded before 03:42:24Z: OpenAlex records of the three source papers and the 317 works citing them (297 with OpenAlex text), 48 terms searched inside the citing set and 19 conjunction queries over OpenAlex from 2019-12-01; 117 arXiv texts downloaded and 153 texts read at every occurrence of the symbol S_inf and at every window on non-degeneracy, non-vanishing, 'almost every', 'countable' or 'exceptional' near a citation of the source; GitHub (17 queries by arXiv number, names and DOI, issues and pull requests), nine claim trackers (63 queries), the Hexagon index (12 queries), Zenodo (11 queries), the Left to Solve lists, the arXiv API (4 queries) and the Evidence Press feed (454 items); positive controls passed for every source",
+     "query": "later recomputations of the Appendix I table of arXiv:1912.10998"
+    }
+   ],
+   "closestPriorWork": "arXiv:1912.10998, Appendix I (version 1); the published version was not compared",
+   "verdict": "new-in-bounded-search"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "F. Merle, P. Raphael, I. Rodnianski, J. Szeftel, On the implosion of a compressible fluid I: smooth self-similar inviscid profiles, arXiv:1912.10998v1 (Annals of Mathematics 196 (2022) 567-778, doi:10.4007/annals.2022.196.2.3)",
+   "usedFor": "the definitions of S_inf and its sequence, the field at P2, the coefficients of Section 6.3 of the paper, Theorem 1.2 and (1.16)-(1.20), Lemma 1.4, Lemma 7.4, (7.23), (7.57), (F.10), (4.35), Appendix I",
+   "readWhat": "arXiv version 1, read at the definitions, statements and appendices used; every equation and page number in the paper refers to this version",
+   "evidenceLocator": "https://arxiv.org/abs/1912.10998v1; paper Sections 1.2, 6, 9 and 10",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "F. Merle, P. Raphael, I. Rodnianski, J. Szeftel, On the implosion of a compressible fluid II: singularity formation, arXiv:1912.11009 (Annals of Mathematics 196 (2022) 779-889, doi:10.4007/annals.2022.196.2.4)",
+   "usedFor": "where the condition is used: Theorem 1.1 (d = 3) outside an exceptional countable set; Comment 4",
+   "readWhat": "arXiv version, statements and comments of Section 1",
+   "evidenceLocator": "https://arxiv.org/abs/1912.11009; paper Section 1.2",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "F. Merle, P. Raphael, I. Rodnianski, J. Szeftel, On blow up for the energy super critical defocusing nonlinear Schroedinger equations, arXiv:1912.11005 (Inventiones mathematicae 227 (2022) 247-413, doi:10.1007/s00222-021-01067-9)",
+   "usedFor": "where the condition is used: the pairs (d, p) of the blow-up theorem and Remark 2.3",
+   "readWhat": "arXiv version, Section 1 and Remark 2.3",
+   "evidenceLocator": "https://arxiv.org/abs/1912.11005; paper Section 1.2",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "T. Buckmaster, G. Cao-Labora, J. Gomez-Serrano, Smooth imploding solutions for 3D compressible fluids, Forum Math. Pi 13 (2025) e6, doi:10.1017/fmp.2024.12 (arXiv:2208.09445)",
+   "usedFor": "related work: the remark on p. 4 and the computer-assisted route at gamma = 7/5",
+   "readWhat": "arXiv version, introduction and statement of results",
+   "evidenceLocator": "https://arxiv.org/abs/2208.09445; paper Section 11",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "J. Kim, On smooth holosphere solutions to compressible Euler equation, arXiv:2608.30443 (2026)",
+   "usedFor": "related work: stated range, the numerical claim (1.13) and Lemma 1.2 as stated there",
+   "readWhat": "arXiv version, Section 1 (lines 195-213 of the text)",
+   "evidenceLocator": "https://arxiv.org/abs/2608.30443; paper Section 11",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "K. U. Kristiansen and P. Szmolyan, Analytic weak-stable manifolds in unfoldings of saddle-nodes, Nonlinearity 38 (2025) 025019, doi:10.1088/1361-6544/ada67a (arXiv:2403.01488)",
+   "usedFor": "credit for the general theory of the limiting constant at saddle-nodes",
+   "readWhat": "arXiv version, statements of the main results and their hypotheses",
+   "evidenceLocator": "https://arxiv.org/abs/2403.01488; paper Section 11",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "K. U. Kristiansen, Improved Gevrey-1 estimates of formal series expansions of center manifolds, Stud. Appl. Math. 154 (2025) e70063, doi:10.1111/sapm.70063 (arXiv:2410.08088)",
+   "usedFor": "credit: existence of the limit for analytic saddle-nodes (Theorem 1.1), numerical values for Riccati families",
+   "readWhat": "arXiv version, Theorem 1.1, the numerical section and the open question",
+   "evidenceLocator": "https://arxiv.org/abs/2410.08088; paper Section 11",
+   "date": "2026-12-25"
+  },
+  {
+   "citation": "K. Buck, A. Carballeira, J. Gomez-Serrano, J. Shi, Blow-up for energy supercritical defocusing nonlinear Schroedinger equations in dimensions three, four and five, arXiv:2609.23685 (2026)",
+   "usedFor": "related work, described by its stated result",
+   "readWhat": "arXiv version, abstract and Section 1",
+   "evidenceLocator": "https://arxiv.org/abs/2609.23685; paper Section 11",
+   "date": "2026-12-25"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "uniqueness of the zeros of S_inf(5, .) and S_inf(7, .) in the two intervals is not proved",
+   "closingQuestion": "Which known theorem or cheap computation gives a certified sign of dK/dl on each interval?",
+   "triedOrSearched": "Theorem 3 gives continuity only; a derivative version of the tail theorems would be needed and is not written",
+   "estimatedCost": "more than 2 hours: a new tail theorem for dK/dl with its proof, implementation and review",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as not proved in the abstract, Section 1.4, Limitations and README"
+  },
+  {
+   "limitation": "non-vanishing is proved only at the nine pairs and at certified grid points with nu_inf > -2; nothing between grid points or on any interval",
+   "closingQuestion": "Can Theorem 3 certify non-vanishing on whole intervals of l?",
+   "triedOrSearched": "Theorem 3 applies on intervals on which the hypotheses hold uniformly; covering a range needs many interval certificates and a design for their size",
+   "estimatedCost": "more than 2 hours of design and single-thread computation per dimension",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the release's claims; stated in Section 1.4 and Limitations"
+  },
+  {
+   "limitation": "310 of the 541 grid points are undecided at N = 600",
+   "closingQuestion": "Does a larger N decide more grid points?",
+   "triedOrSearched": "the paper notes that a larger N decides more points at a higher cost",
+   "estimatedCost": "several hours of single-thread computation; no claim depends on it",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "not load-bearing; stated in Limitations"
+  },
+  {
+   "limitation": "condition (v): Theorems 1 and 2 at a negative growth rate q < 0 (their proofs were not re-derived for q < 0); Theorem 8 rests on it",
+   "closingQuestion": "Does a re-reading of Sections 3-4 at every use of the sign of q (or of q^n) discharge (v)?",
+   "triedOrSearched": "Remark 10.3 records the statements without a sign condition on q; a numerical cross-check not using Theorems 1 and 2 agrees (PC1, PD0, PD7, PD8 of plus_check.py) but is not a proof",
+   "estimatedCost": "more than 2 hours: a line-by-line re-derivation and its review",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated as a condition in Theorem 8, the abstract, Table 1, README and STATUS"
+  },
+  {
+   "limitation": "conditions (i)-(iv) of Theorem 7 concern the source (holomorphic continuation of p. 155, coefficients, locally uniform convergence, normalisation); Corollary 10.4 needs all five conditions",
+   "closingQuestion": "Which statement of the source, checked step by step, gives (i)-(iv)?",
+   "triedOrSearched": "the source's description of the continuation (Lemma 1.4 and p. 155) was read; the steps were not re-derived",
+   "estimatedCost": "days: a verification of the source's continuation argument",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the release's scope; Corollary 10.4 is stated as conditional"
+  },
+  {
+   "limitation": "the zero, grid and r_+ certificates have one implementation each; the two implementations of the nine cases share one arithmetic library",
+   "closingQuestion": "Would a second implementation of continuity.py, scan_sign.py and certify_plus.py, or a second arithmetic library, close this?",
+   "triedOrSearched": "a second implementation exists for the nine pointwise r* cases (code/independent/), with intersecting enclosures and equal signs",
+   "estimatedCost": "more than 2 hours per certificate",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "implementation status is stated exactly in the paper, README and STATUS"
+  },
+  {
+   "limitation": "only the arXiv version 1 of the source was compared; the journal version was not",
+   "closingQuestion": "Does the journal version of the source print different formulas, definitions or table values?",
+   "triedOrSearched": "the comparison was made with arXiv:1912.10998v1, whose numbering the paper follows",
+   "estimatedCost": "about 3 hours: access to the journal version and a line-by-line comparison of the definitions, the formulas used and Appendix I",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in the paper, README, STATUS and on the page"
+  },
+  {
+   "limitation": "the relation between Kim's function S_inf (arXiv:2608.30443) and S_inf^+ is not established",
+   "closingQuestion": "Is Kim's function a multiple of S_inf^+ or of K at r_+?",
+   "triedOrSearched": "Kim's statements were read as stated (Lemma 1.2, (1.13)); the definitions were not matched",
+   "estimatedCost": "more than 2 hours",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 11"
+  },
+  {
+   "limitation": "the precise correspondence between the condition nu_inf > -2 and the hypothesis a^0 > -2 of Kristiansen and Szmolyan was not worked out",
+   "closingQuestion": "Do the two conditions coincide under the change of variables to their normal form?",
+   "triedOrSearched": "the forms were compared; the change of variables was not carried out",
+   "estimatedCost": "more than 2 hours",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 11; no claim depends on it"
+  },
+  {
+   "limitation": "the exact comparator may report trailing-digit differences under another python-flint build, and it compares the interpreter version that plus_check.py prints (CPython 3.13.5 in the reference outputs)",
+   "closingQuestion": "Does the pinned python-flint 0.9.0 wheel on Linux reproduce the reference outputs of the quick mode, and under which interpreter?",
+   "triedOrSearched": "local container runs of the workflow steps (pinned wheels, sha256sum -c --strict, run.sh quick on a clean export), 25 December 2026: with CPython 3.13.18 on Linux arm64 and x86-64 (python-flint 0.9.0 manylinux wheels) every compared line was reproduced except line 2 of the five plus_check.py outputs, which print the interpreter version; every label, threshold and enclosure end point was identical. With CPython 3.13.5, the interpreter of the reference outputs, the quick mode passed with 0 mismatching lines on Linux arm64 (246 s), on Linux x86-64 under emulation (511 s) and on macOS (223 s). The workflow pins CPython 3.13.5, and README.md and ENVIRONMENT.md state that the interpreter version is compared",
+   "estimatedCost": "under an hour of local container runs",
+   "cheap": true,
+   "decision": "CLOSED"
+  },
+  {
+   "limitation": "the ball-arithmetic library, the computer algebra system, the interpreter and the scripts are trusted; the work is not formalised in a proof assistant",
+   "closingQuestion": "Is a formalisation of Theorems 1-4 and of the certificate within reach?",
+   "triedOrSearched": "not attempted",
+   "estimatedCost": "weeks",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "trust boundary stated in the paper, README and AI_INDEX"
+  },
+  {
+   "limitation": "the related-work screen has limits: 22 screened works without an arXiv text and 15 off-topic works were judged by title and abstract",
+   "closingQuestion": "Would the journal or repository copies of those works change the related-work section?",
+   "triedOrSearched": "their titles and abstracts concern other equations or are the journal and repository copies of the source papers",
+   "estimatedCost": "more than 2 hours and subscription access",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 11 and Limitations"
+  }
+ ],
+ "review": {
+  "kind": "AI-assisted internal checks (not peer reviewed)",
+  "date": "2026-12-25",
+  "record": "Internal AI-model passes during the work, including line-by-line readings and adversarial reviews, and a final adversarial review of the whole paper on 25 December 2026 that raised 29 points; all 29 were applied, five of them in a modified form. The changes made in answer to that review were not reviewed again."
+ },
+ "rescreen": {
+  "date": "2026-12-25",
+  "window": "works dated after the prior-work searches, written at 03:42:24 UTC",
+  "ran": "10:21:37-10:29:43 UTC",
+  "outcome": "no overlap: nothing found verifies S_inf(d, l) != 0 rigorously or computes it from the definitions",
+  "citers": "OpenAlex (HTTP 200): 321 works cite the screened records of the source papers, Kim, Buck-Carballeira-Gomez-Serrano-Shi and Kristiansen; 2 are new since the earlier searches and 3 are dated 24 December 2026 or later. Each was read: arXiv:2612.39337 and arXiv:2612.38985 (complete texts) cite the source papers as background on the compressible Navier-Stokes equations; the third, on incompressible Euler, was in the earlier list",
+  "listings": "the 25 December 2026 listing of math.AP, every entry screened (36 new, 16 cross-lists, 29 replacements; 80 complete texts, one withdrawn entry read by title and abstract); physics.flu-dyn, math-ph, math.DS and math.CA by titles and abstracts against 29 terms, with the 16 term matches read as texts; 95 texts searched for the source papers, their authors, S_inf, implosion, saddle-nodes, Gevrey series, ball and interval arithmetic and the non-vanishing condition: no text cites the source papers for S_inf or treats the condition",
+  "github": "issues and pull requests for the three source arXiv numbers, the source authors, S_infinity, implosion non-degeneracy and non-vanishing, and Kim's arXiv number: none created or updated in the window (positive control: 850 results); the only repository matching 'implosion' updated since 24 December 2026 is this release's",
+  "beforeTag": "the arXiv listing pages are read again after the push and before the release tag"
+ },
+ "extensionScout": {
+  "by": "the research team (AI-assisted), recorded at release from the frozen paper and the research notes; no new work at release",
+  "date": "2026-12-25",
+  "proposals": [
+   "the second critical speed r_+ (used by the source for l > d): the relation, a certificate at the two points of (1.18), and the consequence for l > d",
+   "the zeros: locate and certify sign changes of K in l for d = 5 and d = 7",
+   "the grid of certified signs for 2 <= d <= 10",
+   "the additional pair (5, 3/5) on the other side of the zero for d = 5",
+   "condition (v): re-derive Theorems 1 and 2 for q < 0, which would make Theorem 8 unconditional",
+   "uniqueness of the zeros through a certified derivative bound"
+  ],
+  "actions": [
+   "done: Section 10 with Theorems 7 and 8 and Corollary 10.4, stated with conditions (i)-(v)",
+   "done: Theorem 6 (at least one zero in each of two intervals of length at most 1e-12)",
+   "done: Section 8.3, Table 8 and Figure 1 (231 of 541 points decided at N = 600)",
+   "done: the pair (5, 3/5) is among the nine certified pairs",
+   "left open, with the reasons recorded under limitationTriage: condition (v), uniqueness"
+  ]
+ }
+}

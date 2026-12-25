@@ -1,0 +1,41 @@
+% Section: plain-English summary
+\section{Summary in plain English}\label{sec:summary}
+
+The original paper constructs smooth, symmetric, self-similar profiles for an ideal gas that is compressed
+towards a point, and companion work uses such profiles to show that a smooth flow can collapse to infinite
+density in finite time. The construction works, for a stated range of dimensions and gases, whenever a
+certain number, called $S_\infty$, is not zero. That number depends on the dimension of space and on the
+gas, and the original paper supports the condition by numerical computation.
+
+For the reading of the source's definitions that this paper fixes, it proves that $S_\infty$ is not zero
+in nine specific cases, including the four that underlie a blow-up theorem for a nonlinear Schr\"odinger
+equation, and gives each value with a guaranteed error interval. It also proves that $S_\infty$ has at
+least one zero in each of two very short intervals, one in dimension five and one in dimension seven; so
+the condition is a real restriction. It does not prove that either zero is unique.
+
+The method is to recognise $S_\infty$ as the constant that governs how fast the coefficients of a certain
+power series grow, to prove a formula that bounds the error made when this constant is read off from
+finitely many coefficients, and to let a computer evaluate that formula with arithmetic that keeps track
+of every rounding error. A second, separately written program checks the nine cases only, and its results
+match. The two zeros, the grid of signs and the results at the second critical speed each rest on one
+program.
+
+The original construction also has a second version, at a second critical speed, which covers gases with
+a larger parameter $\ell>d$ (in three dimensions, adiabatic exponents between 1 and 5/3). The original paper
+checks it at one small value of $\ell$ and extends the conclusion by an analytic-continuation argument. This
+paper proves that, under a stated reading of the original formulas, the number at the second speed is
+again a fixed multiple of the growth constant, and it shows that the constant is positive at the two points
+the original paper uses. That positivity rests on one of five conditions that are stated and not verified
+here, and turning it into the statement that the number is non-zero for every $\ell>d$ outside a discrete
+set of exceptions needs all five.
+
+The values obtained are not the ones in the table printed in the original paper, and two printed formulas
+differ from the definitions that the computation follows; the paper says exactly which definitions it uses.
+Under that reading, the number is proved non-zero in the cases the original paper lists for the first
+critical speed, and in one more.
+
+What is not shown: how many zeros there are; whether the number is non-zero between the points that were
+checked; the five conditions for the second critical speed, or a value there at any specific $\ell>d$; and
+anything about the remaining steps of the original proofs. The work was produced with AI assistance and
+checked internally; it is not peer reviewed and not formalised. All computations can be rerun from the
+accompanying bundle.

@@ -1,0 +1,2 @@
+{"_comment": "x' = x^2, y' = -y + x^2 + 3xy + y^2 has the analytic invariant curve y = x^2/(1-x) (c_n = 1 for all n >= 2): K = 0 exactly",
+ "lam": "-1", "D20": "1", "E20": "1", "E11": "3", "E02": "1"}

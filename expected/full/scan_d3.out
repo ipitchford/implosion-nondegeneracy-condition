@@ -1,0 +1,30 @@
+d=3 l=1/10    (0.1000)  S in [0.17921 +/- 6.12e-6]  sign +1  beta=0.509 q=0.961  nu>0:yes  nu>-2:yes
+d=3 l=1/5     (0.2000)  S in [0.12389 +/- 5.15e-6]  sign +1  beta=0.756 q=0.831  nu>0:yes  nu>-2:yes
+d=3 l=3/10    (0.3000)  S in [0.07032 +/- 4.49e-6]  sign +1  beta=1.089 q=0.725  nu>0:yes  nu>-2:yes
+d=3 l=2/5     (0.4000)  S in [0.03059 +/- 5.14e-6]  sign +1  beta=1.524 q=0.637  nu>0:yes  nu>-2:yes
+d=3 l=1/2     (0.5000)  S in [0.00934 +/- 3.04e-6]  sign +1  beta=2.082 q=0.563  nu>0:yes  nu>-2:yes
+d=3 l=3/5     (0.6000)  S in [0.00179 +/- 2.13e-6]  sign +1  beta=2.788 q=0.500  nu>0:yes  nu>-2:yes
+d=3 l=7/10    (0.7000)  S in [0.000186 +/- 3.91e-7]  sign +1  beta=3.675 q=0.446  nu>0:yes  nu>-2:yes
+d=3 l=4/5     (0.8000)  S in [8.7e-6 +/- 5.36e-8]  sign +1  beta=4.782 q=0.398  nu>0:yes  nu>-2:yes
+d=3 l=9/10    (0.9000)  S in [1.4e-7 +/- 5.57e-9]  sign +1  beta=6.162 q=0.356  nu>0:yes  nu>-2:yes
+d=3 l=1       (1.0000)  S in [6e-10 +/- 2.49e-11]  sign +1  beta=7.881 q=0.319  nu>0:yes  nu>-2:yes
+d=3 l=11/10   (1.1000)  S in [4e-13 +/- 5.90e-14]  sign +1  beta=10.023 q=0.286  nu>0:yes  nu>-2:yes
+d=3 l=6/5     (1.2000)  S in [3e-17 +/- 7.54e-18]  sign +1  beta=12.700 q=0.257  nu>0:yes  nu>-2:yes
+d=3 l=13/10   (1.3000)  S in [+/- 1.91e-22]  sign +0  beta=16.062 q=0.230  nu>0:yes  nu>-2:yes
+d=3 l=7/5     (1.4000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [1.27742 +/- 3.78e-6]): N too small for th
+d=3 l=3/2     (1.5000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [1.95494 +/- 4.52e-6]): N too small for th
+d=3 l=8/5     (1.6000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [3.02297 +/- 2.91e-6]): N too small for th
+d=3 l=17/10   (1.7000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [4.73779 +/- 2.32e-6]): N too small for th
+d=3 l=9/5     (1.8000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [7.55426 +/- 1.88e-7]): N too small for th
+d=3 l=19/10   (1.9000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [12.3112 +/- 2.50e-5]): N too small for th
+d=3 l=2       (2.0000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [20.6282 +/- 1.56e-5]): N too small for th
+d=3 l=21/10   (2.1000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [35.8096 +/- 1.45e-5]): N too small for th
+d=3 l=11/5    (2.2000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [65.0720 +/- 1.75e-5]): N too small for th
+d=3 l=23/10   (2.3000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [125.577 +/- 4.45e-4]): N too small for th
+d=3 l=12/5    (2.4000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [262.879 +/- 1.59e-6]): N too small for th
+d=3 l=5/2     (2.5000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [617.093 +/- 7.90e-5]): N too small for th
+d=3 l=13/5    (2.6000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [1718.51 +/- 3.54e-3]): N too small for th
+d=3 l=27/10   (2.7000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [6332.67 +/- 2.28e-3]): N too small for th
+d=3 l=14/5    (2.8000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [40120.7 +/- 5.58e-3]): N too small for th
+d=3 l=29/10   (2.9000)  REFUSED: Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [1.25240e+6 +/- 0.361]): N too small for t
+seconds 7

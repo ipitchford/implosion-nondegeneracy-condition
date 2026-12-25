@@ -1,0 +1,199 @@
+plus_check.py  parts=A,B,C,D  K=450  prec=1600  ncert=1000
+python 3.13.5, sympy 1.14.0
+=== Part A: free symbols D_ij, E_ij, lam, mu (no sign assumption)
+  -- continued reading: |mu_+| := -mu, |lambda_-| := -lam (the rational functions that equal them for l > d)
+  [PASS] PA1  Dt20 = -1, Et20 = 1
+  [PASS] PA2  nu = -a(Dt11 + Dt30 - Et11) equals beta = (lam A3 - D20 E11)/D20^2
+  [PASS] PA3  a * w_o * q = 1
+  [PASS] PA4  w_o^2 q^3/psi_o = -mu D20^2/(E20 lam^2) =: Lambda
+  [PASS] PA5  Lambda/a = -(mu^2/(D20 E20)) q^3  (even in mu)
+  [PASS] PA6  c_2 = psi_o/w_o
+  [PASS] PA7  h'F - lam h - G = -mu w_o psi_o x^2 [LHS - RHS of (5.4)], M12 = -Et03 x^2 (identity in x, Psi, Psi')
+  [PASS] PA7c control: with M12 = +Et03 x^2 as printed in (G.5) it is NOT an identity
+  -- sign of mu (choice of the branch of b = sqrt(r_+ - r)): mu -> -mu
+  [PASS] PA8  under mu -> -mu: a, w_o, psi_o change sign, Dt_ij, Et_ij are multiplied by (-1)^i, nu is unchanged
+  [PASS] PA8b under mu -> -mu: Lambda changes sign, Lambda/a is unchanged; q, beta, c_n, K do not involve mu
+  -- literal reading: |mu_+| := +mu (its value when mu > 0), |lambda_-| := -lam
+  [PASS] PA9  literal constants: a^L = -a, w_o, psi_o unchanged, Dt^L_ij = -Dt_ij, Et^L_ij = Et_ij; so Dt^L_20 = +1
+  [PASS] PA9b nu^L - nu = 2 E11/D20
+  [PASS] PA10 the literal constants (a, nu, w_o, psi_o, Dt_ij (ij != 20), Et_ij) are the continued constants of the field with D20 replaced by -D20 and mu by -mu
+  [PASS] PA10b control: the entry (i,j) = (2,0) is NOT part of the identification of PA10: literal Dt^L_20 = +1, continued Dt'_20 of the modified field = -1
+  [PASS] PA10c (5.4) with (G.3)-(G.5) contains neither Dt20 nor Et20: with free symbols in their places the equation is unchanged (their normalised values |Dt20| = 1, Et20 = 1 are the constants 1 of the equation)
+  [PASS] PA10d (5.4) with the literal constants of the field and (5.4) with the continued constants of the modified field coincide term by term (32 monomials x^i Psi^j Psi'^k, each coefficient compared)
+  [PASS] PA10e control: (5.4) with the literal constants does NOT coincide term by term with (5.4) with the continued constants of the field itself   31 monomials have different coefficients
+  [PASS] PA11 (5.4) with the literal constants is the transform of the invariance equation of the field with D20 -> -D20
+  [PASS] PA12 control: (5.4) with the literal constants is NOT a multiple (+-mu w_o psi_o x^2) of the invariance equation of the field itself
+  [PASS] PA13 nu^L = beta' := (lam A3 + D20 E11)/D20^2; Lambda' := -mu' D20^2/(E20 lam^2) = +mu D20^2/(E20 lam^2); Lambda'/a^L = Lambda/a
+  -- literal constants of the field F (|mu_+| := +mu) against the continued constants of F' (D20 -> -D20, mu' = -mu, |mu'| := -mu'), entry by entry (exact, free symbols)
+      a      literal, F: -lam/mu    continued, F': -lam/mu    equal
+      nu     literal, F: -(D11*E20 - D20*E11 - D30*lam)/D20**2    continued, F': -(D11*E20 - D20*E11 - D30*lam)/D20**2    equal
+      w_o    literal, F: mu/D20    continued, F': mu/D20    equal
+      psi_o  literal, F: -E20*mu/(D20*lam)    continued, F': -E20*mu/(D20*lam)    equal
+      Dt20   literal, F: 1    continued, F': -1    DIFFER
+      Dt11   literal, F: -D11*E20*mu/(D20**2*lam)    continued, F': -D11*E20*mu/(D20**2*lam)    equal
+      Dt02   literal, F: D02*E20**2*mu**2/(D20**3*lam**2)    continued, F': D02*E20**2*mu**2/(D20**3*lam**2)    equal
+      Dt30   literal, F: D30*mu/D20**2    continued, F': D30*mu/D20**2    equal
+      Dt21   literal, F: -D21*E20*mu**2/(D20**3*lam)    continued, F': -D21*E20*mu**2/(D20**3*lam)    equal
+      Dt12   literal, F: D12*E20**2*mu**3/(D20**4*lam**2)    continued, F': D12*E20**2*mu**3/(D20**4*lam**2)    equal
+      Dt03   literal, F: -D03*E20**3*mu**4/(D20**5*lam**3)    continued, F': -D03*E20**3*mu**4/(D20**5*lam**3)    equal
+      Et20   literal, F: 1    continued, F': 1    equal
+      Et11   literal, F: -E11*mu/(D20*lam)    continued, F': -E11*mu/(D20*lam)    equal
+      Et02   literal, F: E02*E20*mu**2/(D20**2*lam**2)    continued, F': E02*E20*mu**2/(D20**2*lam**2)    equal
+      Et30   literal, F: E30*mu/(D20*E20)    continued, F': E30*mu/(D20*E20)    equal
+      Et21   literal, F: -E21*mu**2/(D20**2*lam)    continued, F': -E21*mu**2/(D20**2*lam)    equal
+      Et12   literal, F: E12*E20*mu**3/(D20**3*lam**2)    continued, F': E12*E20*mu**3/(D20**3*lam**2)    equal
+      Et03   literal, F: -E03*E20**2*mu**4/(D20**4*lam**3)    continued, F': -E03*E20**2*mu**4/(D20**4*lam**3)    equal
+  [PASS] PA14 entry by entry (18 entries: a, nu, w_o, psi_o, Dt_ij, Et_ij): the literal constants of F equal the continued constants of F' in every entry except exactly one, (i,j) = (2,0), where Dt^L_20 = +1 and Dt'_20 = -1   entries that differ: ['Dt20']
+      H10  non-zero coefficients at x^[0, 1, 2, 3]: literal (F) and continued (F') compared at x^0..x^5
+      H20  non-zero coefficients at x^[1, 2, 3, 4]: literal (F) and continued (F') compared at x^0..x^5
+      G1   non-zero coefficients at x^[1, 2, 3, 4]: literal (F) and continued (F') compared at x^0..x^5
+      G2   non-zero coefficients at x^[1, 2, 3, 4]: literal (F) and continued (F') compared at x^0..x^5
+      M11  non-zero coefficients at x^[1, 2, 3]: literal (F) and continued (F') compared at x^0..x^5
+      M12  non-zero coefficients at x^[2]: literal (F) and continued (F') compared at x^0..x^5
+      M21  non-zero coefficients at x^[1, 2, 3]: literal (F) and continued (F') compared at x^0..x^5
+      M22  non-zero coefficients at x^[2]: literal (F) and continued (F') compared at x^0..x^5
+  [PASS] PA15 (G.3)-(G.5): the eight polynomials H10, H20, G1, G2, M11, M12, M21, M22 (with a and nu the only inputs of (5.4) and of the recursion (5.16)) are the same for the literal constants of F and the continued constants of F', coefficient by coefficient, and contain neither Dt20 nor Et20   48 coefficients compared
+=== Part B: symbolic in t = sqrt(l) and d; system (1.9)-(1.11) at r = r_+, P2
+  [PASS] PB1  Delta1 = Delta2 = 0 at P2 = (sigma2, w2) = (1/(1+t), t/(1+t)), r = r_+
+  [PASS] PB2  on the sonic line Delta1 = -(w-1)Q, Delta2 = ((1-w)/l)Q; at r_+ : Q(w2) = 0 and dQ/dw(w2) = 0 (double root)
+  [PASS] PB2b the discriminant of Q in w vanishes at r_+ = 1 + (d-1)/(1+t)^2 and at r_- = 1 + (d-1)/(1-t)^2 (page 40)
+  [PASS] PB3  (F.11): c1, c2, c3, c4 at r_+
+  [PASS] PB4  det A(P2) = c1 c4 - c2 c3 = 0; lambda_- = c1 + c4 = -2(l + (d+1)t + 1)/(1+t)^3 (F.11); lambda_+ = c2 c- + c4 = 0
+  [PASS] PB5  (F.11): c- = -c4/c2 = -1, c+ = c1/c2 = t(d+t)/(1+t); c+ - c- = (l + (d+1)t + 1)/(1+t) > 0
+  [PASS] PB6  (F.14): d20, d11, d02, e20, e11, e02, e21 at r_+ are the Taylor coefficients of Delta1, Delta2 at P2
+  [PASS] PB6b cubic parts at r_+: Delta1 has W^3 - d W S^2, Delta2 has e21 W^2 S - S^3, and no other cubic term
+  [PASS] PB7  at r_+ : G1 has no constant or linear term, G2 = (c+ - c-) lambda_- Y + higher order; degree <= 3
+  [PASS] PB8  page 160: dt20 = -(d-1)(l-d)/(sqrt(l)(1+sqrt l)^2), et20 = (d-1)(l+1)/(l(1+sqrt l)) are the X^2 coefficients
+  [PASS] PB9  (F.2) (nine lines other than dt21), with (F.11), (F.14) inserted, give the coefficients of the field at r_+
+  [PASS] PB10 dt21 in the form of page 35 is the coefficient of X^2 Y at r_+
+  [PASS] PB10c control: dt21 as printed in (F.2) differs from the coefficient of X^2 Y at r_+ as well   coefficient - printed = -(d*t + t**2 + t + 1)*(d**3*t + d**2*t**3 + 2*d**2*t**2 - 2*d**2*t - d**2 + 2*d*t**4 + 4*d*t**3 + d*t**2 + d*t + d + t**5 + 2*t**4 + t**3 + t**2 + t)/(t*(t + 1)**3)
+  [PASS] PB11 dQ/dr = sqrt(l) and d^2Q/dw^2 = 2(d-1) at (w2, r_+): w_-(r_+ - b^2) = w2 - b l^(1/4)/sqrt(d-1) + O(b^2)
+  [PASS] PB12 (F.12): mu_+ = -2 sqrt(d-1)(l-d)/((1+sqrt l) l^(1/4) (1+(d+1)sqrt l+l)) equals kappa (d/dw)det A/lambda_- with kappa = -l^(1/4)/sqrt(d-1), for every l > 0 (sign included)   (d/dw) det A at P2 = -4*(-d + t**2)*(d - 1)/(t*(t + 1)**4)
+  [PASS] PB12b mu_+^2 = (sqrt(l)/(d-1)) ((d/dw)det A/lambda_-)^2 = 4(d-1)(l-d)^2/((1+t)^2 t (1+(d+1)t+l)^2)
+  [PASS] PB13 beta = (lam D30 - D11 E20 - D20 E11)/D20^2 at r_+ equals nu_infty of (F.15), identically in (t, d)
+      D20 = -(-d + t**2)*(d - 1)/(t*(t + 1)*(d*t + t**2 + t + 1))
+      E20 = (d - 1)*(t**2 + 1)/(t**2*(d*t + t**2 + t + 1))
+      q = D20/lambda_- = (-d + t**2)*(d - 1)*(t + 1)**2/(2*t*(d*t + t**2 + t + 1)**2)
+      Lambda/a = -mu^2 q^3/(D20 E20) = (-d + t**2)**4*(d - 1)**2*(t + 1)**5/(2*t*(t**2 + 1)*(d*t + t**2 + t + 1)**6)
+  [PASS] PB14 closed forms: q = (l-d)(d-1)(1+t)^2/(2t(l+(d+1)t+1)^2)  [q < 0 < D20 iff l < d];  Lambda/a = (d-l)^4 (d-1)^2 (1+t)^5/(2t(l+1)(l+(d+1)t+1)^6)  [> 0 for every l > 0, l != d]
+  [PASS] PB15 at r_+ : lambda_- E30 = (2 D20 + E11) E20 identically in (t, d); hence c'_3 = 0 for the field with D20 -> -D20 and theta_0 = 0 in the literal reading (used only to interpret PD9 at k = 0)
+=== Part C: the two points, exact in Q(sqrt 10)
+--- d = 2, l = 1/10, r = r_+
+  [PASS] PC1  exact equality of the 14 coefficients D_ij, E_ij and of lambda_- with build_plus(d, l) of certify_plus.py   flags of build_plus: ['lam==F11', 'c-==-1', 'c+==F11', 'D20*(c+-c-)==dt20 printed', 'E20*(c+-c-)==et20 printed']
+  [PASS] PC1c control: build_plus at l = 1/5 is NOT equal to the paper-side coefficients at l = 1/10
+  [PASS] PC2  signs: lambda_- < 0, D20 > 0, E20 > 0, q < 0, c+ - c- > 0, mu_+^2 > 0   lambda_- = -1.79684939739, D20 = 2.22816693924, E20 = 5.36930232724, q = -1.24004100871
+  [PASS] PC3  beta = nu_infty of (F.15), exactly; beta > 0, hence nu_infty + 3 >= 1 and nu_infty > -2   beta = 8.8830564193869
+  [PASS] PC4  Lambda/a = -mu_+^2 q^3/(D20 E20) > 0 (exact; does not depend on the sign of mu_+)   Lambda/a = 1.0009168539837
+      (information, not a check) literal reading: nu^L = beta + 2 E11/D20 = 2.7601786165228, E11 = -6.82139694667
+--- d = 3, l = 1/10, r = r_+
+  [PASS] PC1  exact equality of the 14 coefficients D_ij, E_ij and of lambda_- with build_plus(d, l) of certify_plus.py   flags of build_plus: ['lam==F11', 'c-==-1', 'c+==F11', 'D20*(c+-c-)==dt20 printed', 'E20*(c+-c-)==et20 printed']
+  [PASS] PC1c control: build_plus at l = 1/5 is NOT equal to the paper-side coefficients at l = 1/10
+  [PASS] PC2  signs: lambda_- < 0, D20 > 0, E20 > 0, q < 0, c+ - c- > 0, mu_+^2 > 0   lambda_- = -2.07420494148, D20 = 5.89226312403, E20 = 9.30267540893, q = -2.84073333651
+  [PASS] PC3  beta = nu_infty of (F.15), exactly; beta > 0, hence nu_infty + 3 >= 1 and nu_infty > -2   beta = 6.0615568914316
+  [PASS] PC4  Lambda/a = -mu_+^2 q^3/(D20 E20) > 0 (exact; does not depend on the sign of mu_+)   Lambda/a = 9.183234274853
+      (information, not a check) literal reading: nu^L = beta + 2 E11/D20 = 1.1348752144871, E11 = -14.5146523845
+=== Part D: ball arithmetic, prec = 1600 bits, theta_k for k <= 450; certificate rerun at N = 1000
+--- d = 2, l = 1/10, r = r_+
+      certify() rerun, N = 1000: K (Theorem 1) in [8e-8 +/- 8.43e-9];  K (Theorem 2) in [7.63e-8 +/- 8.88e-11];  q = [-1.24004100871 +/- 9.30e-13]  beta = [8.88305641939 +/- 3.10e-12]
+  [PASS] PD0  certify() of certify.py rerun at N = 1000: hypotheses (H0)-(H4) verified and the Theorem 1 enclosure of K excludes 0, K > 0
+      field with D20 -> -D20 (literal reading), N = 1000: K' (Theorem 1) in [0.0107 +/- 8.04e-5];  K' (Theorem 2) in [0.01063 +/- 2.75e-6];  q' = [1.24004100871 +/- 9.30e-13]  beta' = [2.76017861652 +/- 2.79e-12]
+  [PASS] PD1  mu_+ from (F.12) is positive at this point and its square is the exact mu_+^2 of part C   mu_+ = 2.5059806987148
+  [PASS] PD2  continued reading: a < 0, w_o > 0, psi_o > 0, nu = beta, a w_o q = 1, Lambda < 0, Lambda/a > 0   a = -0.717024436106, nu = 8.88305641939, Lambda = -0.717681842809, Lambda/a = 1.00091685397
+  [PASS] PD3  Psi~_m from (5.16) at r_+ (continued reading) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 2.01e-472
+  [PASS] PD4  (-1)^k w_k = Lambda sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 2.01e-472
+  [PASS] PD5  partial sums of (7.23) equal (-1)^k w_k for all k
+      k =   25   (-1)^k w_k = -2.600989209848e-08   Lambda t_(k+3) = -7.588124536746e-08   scaled difference = -23.44077601
+      k =   50   (-1)^k w_k = -3.520275736411e-08   Lambda t_(k+3) = -6.790408807775e-08   scaled difference = -29.22947731
+      k =  100   (-1)^k w_k = -4.287180262518e-08   Lambda t_(k+3) = -6.205263519143e-08   scaled difference = -34.23817649
+      k =  200   (-1)^k w_k = -4.811194033185e-08   Lambda t_(k+3) = -5.859869923581e-08   scaled difference = -37.72762818
+      k =  400   (-1)^k w_k = -5.123167209974e-08   Lambda t_(k+3) = -5.673138425008e-08   scaled difference = -39.82887782
+      k =  450   (-1)^k w_k = -5.160266693083e-08   Lambda t_(k+3) = -5.651798917579e-08   scaled difference = -40.07991022
+  [PASS] PD6  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   -a xi(0) = -42.23134788; k*deviation: 25: 469.8, 50: 650.1, 100: 799.3, 200: 900.7, 400: 961, 450: 968.1
+      (information) |(-1)^k w_k| passes the printed value 3.0557e-8 between k = 35 and k = 36: 3.055011e-08, 3.092712e-08
+      continued reading, reading A: extrapolated (uncertified) S(7.23) = -5.476764730233e-08,  S(App. I) = S/a = +7.638184215834e-08
+      Lambda * K     in [-5.9763551783e-08, -5.1370874286e-08]   (normalisation (7.23); Theorem 1 enclosure, N = 1000)
+      (Lambda/a) * K in [+7.1644523812e-08, +8.3349393372e-08]   (normalisation Appendix I)
+  [PASS] PD7  the extrapolated limit of (-1)^k w_k lies in Lambda * [K enclosure]; the enclosure excludes 0: S(7.23) < 0 < S(App. I)
+      Theorem 2 enclosure, N = 1000: Lambda K in [-5.482279225181e-08, -5.471413035733e-08];  (Lambda/a) K in [+7.630720461125e-08, +7.645875020611e-08]
+      certify_plus_N12000_d2_l1over10.out (N = 12000; read, not recomputed): K (Thm 1) in [7.59567810343617e-8, 7.68538170300650e-8], K (Thm 2) in [7.63113904289625111e-8, 7.63123775282537053e-8]
+        with the Theorem 2 ball: Lambda K in [-5.4768007734e-08, -5.4767299310e-08];  (Lambda/a) K in [+7.6381356830e-08, +7.6382344835e-08]
+  [PASS] PD8  the N = 12000 enclosures printed by certify_plus.py overlap the rerun enclosure, and Lambda*[Thm 1 ball] contains the extrapolated limit
+  [PASS] PD3c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+  [PASS] PD9  literal reading: (-1)^k w^L_k = Lambda' sum_j N_j (-a^L)^j t'_(k+3-j) Gamma(..)/Gamma(..) with the curve of the field D20 -> -D20, 0 <= k <= 300   max relative width 5.88e-476
+  [PASS] PD9c control: the same relation with the curve of the field itself (t_n, either sign of Lambda) does NOT hold
+      literal reading: Lambda' K' in [+7.6277548862e-03, +7.7368473536e-03] (7.23);  /a^L in [+1.0638068212e-02, +1.0790214394e-02] (App. I)   (Theorem 1 enclosure of K', N = 1000)
+  [PASS] PD10 literal reading: the extrapolated limit lies in Lambda' * [K' enclosure]   K' excludes 0: True
+      inputs: Dt^L_20 (literal, F) = +1.000000,  Dt'_20 (continued, F') = -1.000000;  a^L = 0.717024436106, a' = 0.717024436106;  nu^L = 2.76017861652, nu' = 2.76017861652
+  [PASS] PD11 literal reading at this point: (5.16) run with the literal constants of F and with the continued constants of F' gives the same theta_k for 0 <= k <= 300 (difference balls contain 0); a and nu agree   301 terms compared
+  [PASS] PD12 literal reading at this point: certify() applied to F' (D20 -> -D20, q' = -q > 0) verified (H0)-(H4) at N = 1000 and its Theorem 1 enclosure of K' excludes 0 (K' > 0)   K' in [0.0107 +/- 8.04e-5]
+      printed in Appendix I (page 167): S_infty = 3.0557e-8
+      reading      convention   S (7.23) extrap.     S (App. I) = S/a     printed/S(7.23)   printed/S(App. I)
+      A            continued   -5.4767647295e-08   +7.6381842148e-08   -0.557939        +0.400056
+      B            continued   -5.4761499678e-08   +7.6373268358e-08   -0.558002        +0.400101
+      C0           continued   -5.7673892883e-08   +8.0435045138e-08   -0.529824        +0.379897
+      C            continued   -5.7667499333e-08   +8.0426128357e-08   -0.529883        +0.379939
+      A            literal     +7.6303811707e-03   +1.0641731002e-02   +0.000004        +0.000003
+      B            literal     +7.6302783192e-03   +1.0641587560e-02   +0.000004        +0.000003
+      C0           literal     +6.7141639899e-03   +9.3639263208e-03   +0.000005        +0.000003
+      C            literal     +6.7140700321e-03   +9.3637952823e-03   +0.000005        +0.000003
+      readings within 0.2% of the printed value in absolute value: none
+      time (not printed: --no-timing)
+--- d = 3, l = 1/10, r = r_+
+      certify() rerun, N = 1000: K (Theorem 1) in [7e-5 +/- 2.41e-6];  K (Theorem 2) in [7.04e-5 +/- 2.19e-8];  q = [-2.84073333651 +/- 4.98e-12]  beta = [6.06155689143 +/- 1.56e-12]
+  [PASS] PD0  certify() of certify.py rerun at N = 1000: hypotheses (H0)-(H4) verified and the Theorem 1 enclosure of K excludes 0, K > 0
+      field with D20 -> -D20 (literal reading), N = 1000: K' (Theorem 1) in [0.119 +/- 8.45e-4];  K' (Theorem 2) in [0.11944 +/- 6.21e-6];  q' = [2.84073333651 +/- 4.98e-12]  beta' = [1.13487521449 +/- 2.90e-12]
+  [PASS] PD1  mu_+ from (F.12) is positive at this point and its square is the exact mu_+^2 of part C   mu_+ = 4.6859443887358
+  [PASS] PD2  continued reading: a < 0, w_o > 0, psi_o > 0, nu = beta, a w_o q = 1, Lambda < 0, Lambda/a > 0   a = -0.442643951658, nu = 6.06155689143, Lambda = -4.06490310847, Lambda/a = 9.18323427495
+  [PASS] PD3  Psi~_m from (5.16) at r_+ (continued reading) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 1.81e-476
+  [PASS] PD4  (-1)^k w_k = Lambda sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 6.49e-476
+  [PASS] PD5  partial sums of (7.23) equal (-1)^k w_k for all k
+      k =   25   (-1)^k w_k = -1.716082145240e-04   Lambda t_(k+3) = -2.415127908020e-04   scaled difference = -9.63982123
+      k =   50   (-1)^k w_k = -2.152154309737e-04   Lambda t_(k+3) = -2.631438312353e-04   scaled difference = -10.59347281
+      k =  100   (-1)^k w_k = -2.458883154337e-04   Lambda t_(k+3) = -2.744630576877e-04   scaled difference = -11.25520994
+      k =  200   (-1)^k w_k = -2.645704472139e-04   Lambda t_(k+3) = -2.802635920163e-04   scaled difference = -11.65146844
+      k =  400   (-1)^k w_k = -2.749600759970e-04   Lambda t_(k+3) = -2.831973206696e-04   scaled difference = -11.86942894
+      k =  450   (-1)^k w_k = -2.761624357624e-04   Lambda t_(k+3) = -2.835246020000e-04   scaled difference = -11.89453999
+  [PASS] PD6  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   -a xi(0) = -12.10225928; k*deviation: 25: 61.56, 50: 75.44, 100: 84.7, 200: 90.16, 400: 93.13, 450: 93.47
+      (information) |(-1)^k w_k| does not pass the printed value 2.8518e-4 for k <= 450: at k = 450 it is 2.761624e-04
+      continued reading, reading A: extrapolated (uncertified) S(7.23) = -2.861518917376e-04,  S(App. I) = S/a = +6.464606387718e-04
+      Lambda * K     in [-2.9432032515e-04, -2.7560786209e-04]   (normalisation (7.23); Theorem 1 enclosure, N = 1000)
+      (Lambda/a) * K in [+6.2264007235e-04, +6.6491437204e-04]   (normalisation Appendix I)
+  [PASS] PD7  the extrapolated limit of (-1)^k w_k lies in Lambda * [K enclosure]; the enclosure excludes 0: S(7.23) < 0 < S(App. I)
+      Theorem 2 enclosure, N = 1000: Lambda K in [-2.862072433390e-04, -2.860805431822e-04];  (Lambda/a) K in [+6.462994515351e-04, +6.465856864566e-04]
+      certify_plus_N12000_d3_l1over10.out (N = 12000; read, not recomputed): K (Thm 1) in [7.01853348506961e-5, 7.05575331209198e-5], K (Thm 2) in [7.03956283132356475e-5, 7.03958387475722702e-5]
+        with the Theorem 2 ball: Lambda K in [-2.8615226375e-04, -2.8615140835e-04];  (Lambda/a) K in [+6.4645954673e-04, +6.4646147920e-04]
+  [PASS] PD8  the N = 12000 enclosures printed by certify_plus.py overlap the rerun enclosure, and Lambda*[Thm 1 ball] contains the extrapolated limit
+  [PASS] PD3c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+  [PASS] PD9  literal reading: (-1)^k w^L_k = Lambda' sum_j N_j (-a^L)^j t'_(k+3-j) Gamma(..)/Gamma(..) with the curve of the field D20 -> -D20, 0 <= k <= 300   max relative width 6.32e-477
+  [PASS] PD9c control: the same relation with the curve of the field itself (t_n, either sign of Lambda) does NOT hold
+      literal reading: Lambda' K' in [+4.8161575091e-01, +4.8715558146e-01] (7.23);  /a^L in [+1.0880432166e+00, +1.1005585454e+00] (App. I)   (Theorem 1 enclosure of K', N = 1000)
+  [PASS] PD10 literal reading: the extrapolated limit lies in Lambda' * [K' enclosure]   K' excludes 0: True
+      inputs: Dt^L_20 (literal, F) = +1.000000,  Dt'_20 (continued, F') = -1.000000;  a^L = 0.442643951658, a' = 0.442643951658;  nu^L = 1.13487521449, nu' = 1.13487521449
+  [PASS] PD11 literal reading at this point: (5.16) run with the literal constants of F and with the continued constants of F' gives the same theta_k for 0 <= k <= 300 (difference balls contain 0); a and nu agree   301 terms compared
+  [PASS] PD12 literal reading at this point: certify() applied to F' (D20 -> -D20, q' = -q > 0) verified (H0)-(H4) at N = 1000 and its Theorem 1 enclosure of K' excludes 0 (K' > 0)   K' in [0.119 +/- 8.45e-4]
+      printed in Appendix I (page 167): S_infty = 2.8518e-4
+      reading      convention   S (7.23) extrap.     S (App. I) = S/a     printed/S(7.23)   printed/S(App. I)
+      A            continued   -2.8615189171e-04   +6.4646063870e-04   -0.996604        +0.441141
+      B            continued   -2.8612381655e-04   +6.4639721265e-04   -0.996701        +0.441184
+      C0           continued   -2.9060568752e-04   +6.5652244074e-04   -0.981330        +0.434380
+      C            continued   -2.9057730027e-04   +6.5645830963e-04   -0.981426        +0.434422
+      A            literal     +4.8552095066e-01   +1.0968656611e+00   +0.000587        +0.000260
+      B            literal     +4.8551690813e-01   +1.0968565284e+00   +0.000587        +0.000260
+      C0           literal     +4.6646514131e-01   +1.0538156899e+00   +0.000611        +0.000271
+      C            literal     +4.6646120500e-01   +1.0538067972e+00   +0.000611        +0.000271
+      readings within 0.2% of the printed value in absolute value: none
+      time (not printed: --no-timing)
+=== summary, continued reading, reading A (M12 as in (4.35), dt21 as on page 35)
+  d = 2, l = 1/10: a = -0.7170244361  nu = 8.8830564194  Lambda = -0.7176818428  Lambda/a = 1.0009168540
+     S_infty^+ (7.23)   in [-5.976355178e-08, -5.137087429e-08]   (Theorem 1 enclosure of K)
+     S_infty^+ (App. I) in [+7.164452381e-08, +8.334939337e-08]   printed: 3.0557e-8
+     Theorem 2: (7.23) in [-5.48227922518e-08, -5.47141303573e-08];  (App. I) in [+7.63072046112e-08, +7.64587502061e-08]
+     printed value reproduced (0.2%) by: none of the eight readings in either normalisation
+  d = 3, l = 1/10: a = -0.4426439517  nu = 6.0615568914  Lambda = -4.0649031085  Lambda/a = 9.1832342750
+     S_infty^+ (7.23)   in [-2.943203251e-04, -2.756078621e-04]   (Theorem 1 enclosure of K)
+     S_infty^+ (App. I) in [+6.226400724e-04, +6.649143720e-04]   printed: 2.8518e-4
+     Theorem 2: (7.23) in [-2.86207243339e-04, -2.86080543182e-04];  (App. I) in [+6.46299451535e-04, +6.46585686457e-04]
+     printed value reproduced (0.2%) by: none of the eight readings in either normalisation
+total time (not printed: --no-timing)
+checks run: 81;  failed: 0
+RESULT: all checks passed (exit status 0)

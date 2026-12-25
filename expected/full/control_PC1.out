@@ -1,0 +1,15 @@
+=== coefficients from closed_form.json
+  q = 0.750000000000000   beta = [0.600000000000000 +/- 3e-20]   A3/D20 = 0   c_2 = [0.7000000000 +/- 3e-15]
+  N = 400  L = 99  prec = 1024   t_N = [0.87046940872120620505 +/- 4.48e-21]   max_{L<i<=N} u_i <= 0.870469408721   rel. radius of c_N: 6.41e-306
+  (H1) |c_i| <= U w_i for L < i <= N               VERIFIED   [max u_i <= 0.870469408721, U = 0.870469408722]
+  (H2) |delta_N| <= Ddelta U w_(N-2)               VERIFIED   [|delta_N|/(U w_(N-2)) = 0e-299, Ddelta = 1.148450561e-300]
+  (H3) kappa Ddelta + C <= Ddelta                  VERIFIED   [kappa = 0, C = 0 = |gamma| 0 + sigma/|lam| 0 + eps_NL/|lam| 0]
+  (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U        VERIFIED   [u_N = 0.870469408721, eta = Ddelta/(q^2 (N-1+beta)) = 5.1093341e-303]
+  proved: |K - t_N| <= Ddelta U/(q^2 (N-1+beta)) = 4.4475190e-303   (rho := Ddelta/q^2 = 2.0416899e-300; relative: 5.109e-303)
+  K in [0.870469408721206, 0.870469408721206]
+  (H0'),(H2'),(H5) VERIFIED   [g = (gamma + A_4/(lam q))/q^2 = 0, C2 = 0]
+  proved (Theorem 2): |K (1 - g/(N-1+beta)) - t_N| <= 0
+  K in [0.870469408721206205, 0.870469408721206205]   (second order; relative half-width 1.62e-305)
+  ZERO EXCLUDED: sign(K) = +1
+  time: series 0.0 s, total 0.1 s
+RESULT: CERTIFIED

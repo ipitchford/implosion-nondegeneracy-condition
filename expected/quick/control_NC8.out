@@ -1,0 +1,16 @@
+=== continuity of K(5, l) for l in [28359/50000, 56719/100000]   (N = 18, pieces = 1, prec = 1024)
+step 0: identities (I1)-(I4)
+  [A: exact polynomial arithmetic]  w_2 = 1 - sigma_2 = l/(l+s)        VERIFIED
+  [A: exact polynomial arithmetic]  (I1) Delta_1(P2) = 0               VERIFIED
+  [A: exact polynomial arithmetic]  (I2) l Delta_2(P2) = 0             VERIFIED
+  [A: exact polynomial arithmetic]  (I3) l det A(P2) = 0               VERIFIED
+  [A: exact polynomial arithmetic]  (I4) Q(w_2, r*) = 0                VERIFIED
+  [B: sympy]                        (I1) Delta_1(P2) = 0               VERIFIED
+  [B: sympy]                        (I2) Delta_2(P2) = 0               VERIFIED
+  [B: sympy]                        (I3) det A(P2) = 0                 VERIFIED
+  [B: sympy]                        (I4) Q(w_2, r*) = 0                VERIFIED
+step 1, piece 1/1: l in [28359/50000, 56719/100000]
+  coefficient balls: largest radius 1.606e-03;  lam = [-3.553 +/- 5.59e-4]  mu+ = [-1.60 +/- 2.06e-3]
+  q = [0.612 +/- 3.93e-4]   beta = [0.27 +/- 4.70e-3]   A3/D20 = [1.66 +/- 1.85e-3]   c_2 = [0.568 +/- 5.56e-4]
+  N = 18  L = 3  prec = 1024   t_N = [+/- 2.16e-3]   max_{L<i<=N} u_i <= 0.312030122615   rel. radius of c_N: nan
+RESULT: REFUSED -- Ddelta/(q^2 (N-1+beta)) < 1 not verified (value [1.54 +/- 2.31e-3]): N too small for the induction to close

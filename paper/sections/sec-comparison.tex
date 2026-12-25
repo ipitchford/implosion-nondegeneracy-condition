@@ -1,0 +1,72 @@
+% Section: comparison with the printed formulas and table of the source paper
+\section{Comparison with the source paper}\label{sec:comparison}
+
+This section records, for readers who wish to compare with the source paper, how the function used here
+relates to what is printed there. Everything refers to the arXiv version~\cite{MRRS1arxiv}; the published
+version~\cite{MRRS1} was not compared.
+
+\subsection{Two normalisations}
+
+The source defines $S_\infty$ in (7.23) and again in Appendix~I. By Lemma~\ref{lem:norm} the two expressions
+differ by the positive factor $1/a_\infty$. Signs and zeros are the same; Table~\ref{tab:results} uses the
+normalisation of Appendix~I and lists $a_\infty$.
+
+\subsection{Two printed formulas}
+
+As stated in Section~\ref{sec:reading}, the coefficients used here are those that follow from the system
+(1.9)--(1.11) by the changes of variables of the source. Two printed formulas differ from them.
+\begin{itemize}[leftmargin=2em]
+\item \emph{The line for $\tilde d_{21}$ in \textup{(F.2)}.} As printed in (F.2), the right side of the line
+for $\tilde d_{21}$ coincides with the right side of the line for $\tilde d_{12}$. The Taylor coefficient
+of $x^2y$ in $-\Delta_1+c_+\Delta_2$ is
+\[
+\tilde d_{21}=-(3c_-^2c_+-2dc_--dc_+)+c_+\Bigl(\frac{\ell+d-1}{\ell}\,(c_-^2+2c_-c_+)-3\Bigr),
+\]
+which is the expression printed for $\tilde d_{21}$ in the proof of Lemma~3.4 of the source [B21]. It does
+not reproduce the line of (F.2): the difference is
+$(c_--c_+)\bigl(c_-c_+\tfrac{\ell+d-1}{\ell}-3c_-c_++c_+^2\tfrac{\ell+d-1}{\ell}+d\bigr)$ [B21c]. The other
+nine lines of (F.2) are reproduced [B20].
+\item \emph{The sign of $M_{12}$.} (4.35) gives $M_{12}=-\tilde E_{03}x^2$, and this is what the definition
+of $F_1$ gives [A19]. The display after (4.39) and (G.5) print $M_{12}=\tilde E_{03}x^2$. With the printed
+sign, the two sides of the identity of Lemma~\ref{lem:identity} differ by a multiple of
+$-2a_\infty\tilde E_{03}x^4\widetilde\Psi^3$, and the coefficients $\widetilde\Psi_m$ change from $m=7$ on [D1c].
+\end{itemize}
+This gives four combinations: (i) the coefficients used in this paper; (ii) as (i), with $M_{12}$ as printed
+in (G.5); (iii) as (i), with the line printed for $\tilde d_{21}$ in (F.2); (iv) both as printed. Only for (i)
+is the limiting problem \eqref{eq:LP} the transform of the invariance equation of the field of
+Lemma~\ref{lem:normalform}. Under (iii) the statements (b)--(e) of Theorem~\ref{thm:relation} apply to a
+different cubic field, in which the coefficient $D_{21}$ is replaced by the value of $D_{12}$; under (ii)
+and (iv) the series of \eqref{eq:LP} is not the transform of the invariant curve of a field of the form
+\eqref{eq:S}. Nothing is certified in this paper for (ii), (iii) or (iv).
+
+\subsection{The printed table}
+
+Table~\ref{tab:comparison} compares the values printed in the table of Appendix~I of the source, for the
+pairs with $\ell<d$, with the certified enclosures of this paper, and with uncertified numerical values for
+the combinations (ii)--(iv), all in the normalisation of Appendix~I.
+
+\begin{table}[ht]
+\centering
+\caption{Values of $S_\infty^{(\mathrm I)}$. Second column: as printed in Appendix~I of the source. Third
+column: enclosures certified here (combination (i)). Columns (ii)--(iv): extrapolations of the recursion of
+the source for the other combinations of the two printed formulas; these three columns are not
+certified.}\label{tab:comparison}
+\footnotesize
+\input{tables/tab-comparison.tex}
+\end{table}
+
+The certified values do not reproduce the printed table. The extrapolated values for combinations
+(ii)--(iv) also do not reproduce it in either normalisation, but those extrapolations are not certified.
+The signs for the eight printed pairs are $(+,+,-,-,+,-,+,-)$ as printed and
+$(+,+,+,+,-,-,+,+)$ as certified for combination~(i). Under combination~(iv), the extrapolated value
+at $(6,1)$ is $1.2153\cdot10^{-3}$, which agrees with the two printed digits $0.0012$; no conclusion is
+drawn from that numerical agreement. The other extrapolated entries displayed in the table are numerically
+separated from zero, but this is not a proof of their non-vanishing. This paper does not determine which
+computation produced the printed table.
+
+For the function defined in Section~\ref{sec:source}, Theorem~\ref{thm:nine} proves positivity at
+$d=2,3$, $\ell=0.1$, and non-vanishing at the parameter pairs of (1.20). At (7.57) the source assumes
+$S_\infty(d,\ell)>0$ without loss of generality and states that, if $S_\infty(d,\ell)<0$, only the parity of
+the integer called $K$ there is to be reversed in the lemma that follows (its Lemma~7.8). No claim is made
+here about how the differences between the printed table and the certified values affect any other step of
+the source arguments.

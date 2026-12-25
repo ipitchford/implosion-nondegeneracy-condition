@@ -1,0 +1,2 @@
+{"_comment": "x' = x^2, y' = -y + x^2 + 2xy has the invariant curve y = x^2 (c_n = 0 for n >= 3): K = 0 exactly",
+ "lam": "-1", "D20": "1", "E20": "1", "E11": "2"}

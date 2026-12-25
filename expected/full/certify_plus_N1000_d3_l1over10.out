@@ -1,0 +1,27 @@
+=== second critical speed r_+ : d = 3, l = 1/10   (exact coefficients in Q(sqrt 10); linear part exactly diag(0, lam))
+  r_+ = 2.154430785102  P2 = (sigma2, w2) = (0.759746926648, 0.240253073352)  c+ = 0.796733912721  c- = -1.000000000000
+  exact agreement with the closed forms of the source paper: lam (F.11) True, c- = -1 True, c+ (F.11) True, d~20 (after (F.14)) True, e~20 (after (F.14)) True
+  exact agreement: beta = nu_infinity of (F.15) True, q = closed form True, Lambda/a = closed form True
+  lam = [-2.07420494148187 +/- 4.71e-15]   mu+ (F.12) = [4.68594438873585 +/- 2.22e-15]
+  D: D20=5.892263124  D11=-15.15824555  D02=6.161584387  D30=7.755560329  D21=-10.19614335  D12=-8.206870296  D03=6.516580628
+  E: E20=9.302675409  E11=-14.51465238  E02=0.4763364054  E30=12.24443967  E21=-5.266680986  E12=-14.92547056  E03=5.813902854
+  q = [-2.84073333651497 +/- 2.94e-15]   beta = [6.06155689143155 +/- 3.95e-16]   A3/D20 = [-10.22157229 +/- 3.63e-9]   c_2 = [4.484935516 +/- 2.84e-10]
+  N = 1000  L = 249  prec = 1024   t_N = [7.0103539005918931382e-5 +/- 1.38e-25]   max_{L<i<=N} u_i <= 7.01035390059e-5   rel. radius of c_N: 1.84e-303
+  (H1) |c_i| <= U w_i for L < i <= N               VERIFIED   [max u_i <= 7.01035390059e-5, U = 7.24052498122e-5]
+  (H2) |delta_N| <= Ddelta U w_(N-2)               VERIFIED   [|delta_N|/(U w_(N-2)) = 32.95291679, Ddelta = 257.8305041]
+  (H3) kappa Ddelta + C <= Ddelta                  VERIFIED   [kappa = 0.00358366, C = 256.9065271 = |gamma| 110.93558 + sigma/|lam| 145.97095 + eps_NL/|lam| 1.20e-222]
+  (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U        VERIFIED   [u_N = 7.01035390059e-5, eta = Ddelta/(q^2 (N-1+beta)) = 0.031789281]
+  proved: |K - t_N| <= Ddelta U/(q^2 (N-1+beta)) = 2.3017108e-6   (rho := Ddelta/q^2 = 31.950184; relative: 0.03283)
+  K in [6.78018281997403e-5, 7.24052498120976e-5]
+  (H0'),(H2'),(H5) VERIFIED   [g = (gamma + A_4/(lam q))/q^2 = 4.143968288, C2 = 6882.2535]
+  proved (Theorem 2): |K (1 - g/(N-1+beta)) - t_N| <= 1.5520080e-8
+  K in [7.03781948914183886e-5, 7.04093641843428486e-5]   (second order; relative half-width 0.000221)
+  ZERO EXCLUDED: sign(K) = +1
+  factor Lambda/a = -(mu+^2/(D20 E20)) q^3 = [9.18323427495462 +/- 8.00e-16]   a = lam/mu+ = [-0.442643951658469 +/- 1.34e-16]   Lambda = [-4.06490310847141 +/- 7.00e-16]
+  (Lambda/a) K in [+6.22640072351e-04, +6.64914372039e-04]   (normalisation of Appendix I)
+  Lambda K     in [-2.94320325150e-04, -2.75607862090e-04]   (normalisation of (7.23))
+  (Lambda/a) K in [+6.46299451535e-04, +6.46585686457e-04]   (normalisation of Appendix I; second order)
+  Lambda K     in [-2.86207243339e-04, -2.86080543182e-04]   (normalisation of (7.23); second order)
+  signs: (Lambda/a) K +1,  Lambda K -1
+  time: series 0.3 s, total 0.8 s
+RESULT: CERTIFIED

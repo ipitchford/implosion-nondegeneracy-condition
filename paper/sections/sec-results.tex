@@ -1,0 +1,158 @@
+% Section: results
+\section{Results}\label{sec:results}
+
+In the tables, $x\mathrm{e}{-k}$ stands for $x\cdot10^{-k}$, and the end points of enclosures are rounded
+outwards from the values printed by the scripts, so that every enclosure in a table contains the one that
+was certified. All tables of this section are generated from the reference outputs of the bundle.
+
+\subsection{The nine cases}\label{sec:nine}
+
+\begin{theorem}[nine cases]\label{thm:nine}
+For each of the nine pairs $(d,\ell)$ of Table~\ref{tab:results}, at $r=r^*(d,\ell)$:
+\begin{itemize}[leftmargin=2.2em]
+\item[(i)] the limit $K$ exists and lies in the enclosure given in the table, which does not contain $0$;
+\item[(ii)] $\nu_\infty>0$, the limit defining $S_\infty$ exists, and $S_\infty^{(\mathrm I)}$ lies in the
+enclosure given in the table; $S_\infty^{(7.23)}=a_\infty S_\infty^{(\mathrm I)}$; in particular
+$S_\infty(d,\ell)\ne0$, with the sign given in the table.
+\end{itemize}
+Here $S_\infty$ is the function defined in Section~\ref{sec:source}, with the coefficients of
+Section~\ref{sec:reading}.
+\end{theorem}
+
+\begin{proof}
+(i) For each pair the hypotheses (H0)--(H4) of Theorem~\ref{thm:tail} and (H0$'$), (H2$'$), (H5) of
+Theorem~\ref{thm:second} are verified at $N=12000$ by \texttt{certify.py}
+(Section~\ref{sec:certify}; Table~\ref{tab:hyp} gives the constants). Theorem~\ref{thm:tail} gives the
+existence of $K$ and a first enclosure that excludes $0$; Theorem~\ref{thm:second} gives the enclosure of
+the table. (ii) $\nu_\infty=\beta>0$ is verified exactly in each case [C6], and the coefficients used by the
+certificate are those of Lemma~\ref{lem:normalform} [C11]. Theorem~\ref{thm:relation}(e) and
+Lemma~\ref{lem:norm} then give $S_\infty^{(\mathrm I)}=(\Lambda/a_\infty)K$ with $\Lambda/a_\infty>0$; the
+script multiplies the enclosure of $K$ by a ball enclosing $\Lambda/a_\infty$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The nine cases at $N=12000$: sign, enclosure of $K$ (Theorem~\ref{thm:second}) and enclosure of
+$S_\infty^{(\mathrm I)}$ (the normalisation of Appendix~I of the source). The values of $\nu_\infty$ and
+$a_\infty$ are rounded and are given for orientation.}\label{tab:results}
+\footnotesize
+\input{tables/tab-results.tex}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Constants of Theorem~\ref{thm:tail} in the nine cases at $N=12000$ (rounded; the exact numbers and
+the verified inequalities are in the outputs). $\rho=D_\delta/q^2$, $e$ is the proved bound for $|K-t_N|$, and
+$g$ is the constant of Theorem~\ref{thm:second}.}\label{tab:hyp}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\input{tables/tab-theorem1.tex}
+\end{table}
+
+The first-order enclosures have relative half-width between $3\cdot10^{-4}$ and $3\cdot10^{-3}$, in line with
+$e/|t_N|\approx\rho/N$; the second-order enclosures are narrower by a factor between about $500$ and $5000$. The
+verdict does not depend on the second-order theorem. Table~\ref{tab:quick} shows the enclosures obtained
+at $N=1000$, which already exclude $0$ in all nine cases, and Table~\ref{tab:cross} compares the two
+implementations.
+
+\begin{table}[ht]
+\centering
+\caption{The nine cases at $N=1000$ (quick mode): enclosures of $K$ from Theorem~\ref{thm:tail} and from
+Theorem~\ref{thm:second}.}\label{tab:quick}
+\small
+\input{tables/tab-quick.tex}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The two implementations at $N=12000$: width of the second-order enclosure of $K$ and the absolute
+differences of its end points between the two implementations. In all nine cases the enclosures intersect
+and the signs agree.}\label{tab:cross}
+\small
+\input{tables/tab-cross.tex}
+\end{table}
+
+\subsection{Two zeros}\label{sec:zeros}
+
+\begin{theorem}[two zeros]\label{thm:zeros}
+\begin{itemize}[leftmargin=2.2em]
+\item[(i)] For $d=5$, $r=r^*$: on the interval
+\[ [a_5,b_5]=[0.567180005798948,\ 0.567180005798951] \]
+$K$ is continuous in $\ell$, positive at $a_5$ and negative at $b_5$. Hence $K(5,\cdot)$ and $S_\infty(5,\cdot)$ each have at least
+one zero in this interval.
+\item[(ii)] For $d=7$, $r=r^*$: on the interval
+\[ [a_7,b_7]=[2.091020224093,\ 2.091020224094] \]
+$K$ is continuous in $\ell$, negative at $a_7$ and positive at $b_7$. Hence $K(7,\cdot)$ and $S_\infty(7,\cdot)$ each have at least one zero in
+this interval.
+\end{itemize}
+On both intervals $\nu_\infty>0$.
+\end{theorem}
+
+\begin{proof}
+\texttt{continuity.py} (Section~\ref{sec:continuity}) verifies the hypotheses of Theorem~\ref{thm:cont} on
+each interval with $N=400$, taking the interval as a single ball, and certifies the signs of $K$ at the
+rational end points with exact coefficients and $N=4000$ (Table~\ref{tab:zeros}). Theorem~\ref{thm:cont}
+gives the continuity of $K$ and a zero of $K$. On the interval the ball of $\beta=\nu_\infty$ is positive,
+and the factor $\Lambda/a_\infty$ is positive and finite, so by Theorem~\ref{thm:relation}(e) the function
+$S_\infty=(\Lambda/a_\infty)K$ is defined on the interval and vanishes where $K$ does.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The two zeros: interval of $\ell$, the value of $\beta=\nu_\infty$ on it (rounded), and the
+Theorem~\ref{thm:tail} enclosures of $K$ at the two end points ($N=4000$).}\label{tab:zeros}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/tab-zeros.tex}
+\end{table}
+
+This is an existence statement. The number of zeros in each interval is not determined, and nothing is
+proved about zeros elsewhere. Both intervals lie in the set $\mathcal O_d^*$ of the source paper, since
+$\nu_\infty>0$ there; at a zero the condition (1.16) fails and the existence theorem of the source does
+not apply. For the nonlinear Schr\"odinger equation the source paper~\cite{MRRSnls} works under the
+restriction $\ell<d-2\sqrt d$ (its (1.9)), that is $\ell<0.528$ for $d=5$ and $\ell<1.709$ for $d=7$; both
+intervals, and the ninth case $(5,\tfrac35)$, lie outside that range. The pair $(5,\tfrac35)$ was added
+to the list because it shows a certified negative value on the far side of the zero for $d=5$, next to
+the certified positive values at $\ell=\tfrac49$ and $\ell=\tfrac12$.
+
+\subsection{Signs on a grid}\label{sec:grid}
+
+For $2\le d\le10$ the certificate was run at $N=600$ at the grid points $\ell=dk/n$, $1\le k\le n-1$, with
+$n=40$ for $d=2,5,8$, $n=30$ for $d=3$ and $n=80$ otherwise: \GridPoints\ points in all. At \GridDecided\ of
+them the hypotheses of Theorem~\ref{thm:tail} were verified and the enclosure of $K$ excluded $0$
+(\GridPlus\ positive, \GridMinus\ negative). At the remaining \GridUndecided\ points no sign was certified at
+this $N$: either a hypothesis was not verified, which happens for the larger values of $\ell/d$, where
+$\rho$ is large compared with $N$, or the enclosure contained $0$. An undecided point carries no
+information about $K$.
+
+The certified points fall into three classes according to $\nu_\infty=\beta$, decided by ball comparisons:
+\begin{itemize}[leftmargin=2em]
+\item $\nu_\infty>0$ (\GridInO\ points): the pair lies in the set $\mathcal O_d^*$ of the source paper, and the
+certified sign of $K$ is the sign of $S_\infty$.
+\item $-2<\nu_\infty\le0$ (\GridMid\ points): Theorem~\ref{thm:relation} applies and the certified sign is
+the sign of $S_\infty$ as defined in Section~\ref{sec:source}, but the pair lies outside the set
+$\mathcal O_d^*$ for which the source states its theorem.
+\item $\nu_\infty\le-2$ (\GridLow\ points): only the sign of $K$ is certified.
+\end{itemize}
+Table~\ref{tab:grid} and Figure~\ref{fig:grid} give the result. The statements hold at the grid points
+only. Nothing is claimed between grid points: the sign pattern suggests, but does not prove, that
+$K$ keeps its sign between neighbouring points with equal signs. The grid shows two changes of sign,
+for $d=5$ between $\ell=\tfrac12$ and $\ell=\tfrac58$ and for $d=7$ between $\ell=\tfrac{161}{80}$ and
+$\ell=\tfrac{21}{10}$; the intervals of Theorem~\ref{thm:zeros} lie between these grid points.
+
+\begin{table}[ht]
+\centering
+\caption{Certified signs of $K$ at the grid points $\ell=dk/n$, $1\le k\le n-1$, at $N=600$, and the
+classes of $\nu_\infty$ among the certified points. The last column lists, for each sign, the number of
+certified grid points and the smallest and largest of them; it makes no statement about values of $\ell$
+that are not grid points.}\label{tab:grid}
+\scriptsize\setlength{\tabcolsep}{3.2pt}
+\input{tables/tab-grid.tex}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{fig-grid.pdf}
+\caption{Certified signs of $K$ at grid points ($N=600$). Circles: $K>0$; squares: $K<0$; filled:
+$\nu_\infty>0$; open: $-2<\nu_\infty\le0$; open with a dot: $\nu_\infty\le-2$; crosses: no sign certified
+at this $N$. Triangles mark the nine cases of Table~\ref{tab:results}; vertical bars mark the two certified
+zeros. Each marker is a statement about one grid point only.}\label{fig:grid}
+\end{figure}

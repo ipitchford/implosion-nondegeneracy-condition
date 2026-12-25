@@ -1,0 +1,28 @@
+NEGATIVE CONTROL INPUT, NOT A CERTIFICATE: the output of certify_plus.py at N = 12000 with both enclosures of K multiplied by 1.03 (made by the build; plus_check.py must reject it)
+=== second critical speed r_+ : d = 3, l = 1/10   (exact coefficients in Q(sqrt 10); linear part exactly diag(0, lam))
+  r_+ = 2.154430785102  P2 = (sigma2, w2) = (0.759746926648, 0.240253073352)  c+ = 0.796733912721  c- = -1.000000000000
+  exact agreement with the closed forms of the source paper: lam (F.11) True, c- = -1 True, c+ (F.11) True, d~20 (after (F.14)) True, e~20 (after (F.14)) True
+  exact agreement: beta = nu_infinity of (F.15) True, q = closed form True, Lambda/a = closed form True
+  lam = [-2.07420494148187 +/- 4.71e-15]   mu+ (F.12) = [4.68594438873585 +/- 2.22e-15]
+  D: D20=5.892263124  D11=-15.15824555  D02=6.161584387  D30=7.755560329  D21=-10.19614335  D12=-8.206870296  D03=6.516580628
+  E: E20=9.302675409  E11=-14.51465238  E02=0.4763364054  E30=12.24443967  E21=-5.266680986  E12=-14.92547056  E03=5.813902854
+  q = [-2.84073333651497 +/- 2.94e-15]   beta = [6.06155689143155 +/- 3.95e-16]   A3/D20 = [-10.22157229 +/- 3.63e-9]   c_2 = [4.484935516 +/- 2.84e-10]
+  N = 12000  L = 2999  prec = 1024   t_N = [7.0371433985807943933e-5 +/- 4.12e-26]   max_{L<i<=N} u_i <= 7.03714339858e-5   rel. radius of c_N: 3.76e-302
+  (H1) |c_i| <= U w_i for L < i <= N               VERIFIED   [max u_i <= 7.03714339858e-5, U = 7.05575331210e-5]
+  (H2) |delta_N| <= Ddelta U w_(N-2)               VERIFIED   [|delta_N|/(U w_(N-2)) = 33.40175487, Ddelta = 255.5208205]
+  (H3) kappa Ddelta + C <= Ddelta                  VERIFIED   [kappa = 0.000299750, C = 255.4442282 = |gamma| 110.93558 + sigma/|lam| 144.50865 + eps_NL/|lam| 8.72e-2899]
+  (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U        VERIFIED   [u_N = 7.03714339858e-5, eta = Ddelta/(q^2 (N-1+beta)) = 0.0026375516]
+  proved: |K - t_N| <= Ddelta U/(q^2 (N-1+beta)) = 1.8609914e-7   (rho := Ddelta/q^2 = 31.663969; relative: 0.002645)
+  K in [7.22908948962170e-05, 7.26742591145474e-05]
+  (H0'),(H2'),(H5) VERIFIED   [g = (gamma + A_4/(lam q))/q^2 = 4.143968288, C2 = 6807.5211]
+  proved (Theorem 2): |K (1 - g/(N-1+beta)) - t_N| <= 1.0481932e-10
+  K in [7.25074971626327196e-05, 7.25077139099994378e-05]   (second order; relative half-width 1.49e-6)
+  ZERO EXCLUDED: sign(K) = +1
+  factor Lambda/a = -(mu+^2/(D20 E20)) q^3 = [9.18323427495462 +/- 8.00e-16]   a = lam/mu+ = [-0.442643951658469 +/- 1.34e-16]   Lambda = [-4.06490310847141 +/- 7.00e-16]
+  (Lambda/a) K in [+6.44528372584e-04, +6.47946356529e-04]   (normalisation of Appendix I)
+  Lambda K     in [-2.86809535717e-04, -2.85296585796e-04]   (normalisation of (7.23))
+  (Lambda/a) K in [+6.46459546733e-04, +6.46461479201e-04]   (normalisation of Appendix I; second order)
+  Lambda K     in [-2.86152263749e-04, -2.86151408353e-04]   (normalisation of (7.23); second order)
+  signs: (Lambda/a) K +1,  Lambda K -1
+  time: series 41.2 s, total 92.1 s
+RESULT: CERTIFIED

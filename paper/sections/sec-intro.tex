@@ -1,0 +1,196 @@
+% Section: introduction
+\section{Introduction}\label{sec:intro}
+
+\subsection{What this paper is about}
+
+Can a smooth compressible flow develop an implosion in which the density becomes unbounded at a finite
+time? Merle, Rapha\"el, Rodnianski and Szeftel~\cite{MRRS1} constructed smooth, spherically symmetric,
+self-similar profiles for the isentropic compressible Euler equations, and companion work used such profiles
+in singularity-formation results. The profiles occur for a discrete sequence of similarity speeds $r_n$
+accumulating at a limiting speed. One hypothesis in the profile theorem, in addition to membership in its
+stated admissible parameter set, is that a real number $S_\infty(d,\ell)$ must not be zero. Here $d\ge2$ is
+the space dimension and $\ell>0$ is a parameter of the equation of state
+($\ell=2/(\gamma_{\mathrm{ad}}-1)$ for $\gamma_{\mathrm{ad}}>1$). The number $S_\infty$ is the limit of a
+sequence defined by an explicit but long nonlinear recursion. The source paper states that no analytic way
+of locating its zeros is known and supports the condition at selected parameters by numerical computation.
+
+For the reading of the source definitions fixed in Section~\ref{sec:reading}, this paper turns that numerical
+evidence into a proof at nine parameter pairs and shows that the resulting function has zeros. At the second
+limiting speed, which the source uses for $\ell>d$, it proves the corresponding relation for
+$d\ge2$ and $\ell>0$, $\ell\ne d$. Under condition~(v) of Theorem~\ref{thm:relationplus}, it gives
+one-implementation certificates for $K>0$ at the two points used in the source's continuation argument.
+Identifying the resulting limits with $S_\infty^+$ and passing from those points to $\ell>d$ require all five
+conditions (i)--(v), which are stated and not verified here. Three facts make the first-speed results possible.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{$S_\infty$ is a large-order constant.} At the limiting speed the relevant equilibrium $P_2$ of
+the self-similar system is a saddle-node, and through it passes a unique formal invariant curve
+$y=\sum c_nx^n$. Theorem~\ref{thm:relation} shows that, whenever $K=\lim
+c_n/(q^n\Gamma(n+\beta))$ exists---equivalently, whenever the corresponding source sequence is bounded and
+convergent---its limit satisfies $S_\infty=\Lambda K$ with an explicit factor $\Lambda>0$. Thus, in the
+certified cases, $S_\infty\ne0$ exactly when $K\ne0$. Theorem~\ref{thm:relationplus} gives the analogous
+relation at the second speed under the stated reading, where the factor in normalisation (7.23) is negative
+for $0<\ell<d$.
+\item \emph{$K$ can be enclosed from finitely many coefficients.} Theorem~\ref{thm:tail} is an explicit
+tail bound: if four inequalities between computable numbers hold at some index $N$, then the limit $K$
+exists and $|K-t_N|\le e$ with an explicit $e$, where $t_N=c_N/(q^N\Gamma(N+\beta))$.
+Theorem~\ref{thm:second} sharpens the enclosure by one order in $1/N$.
+\item \emph{$K$ is continuous in the parameter.} Theorem~\ref{thm:cont} gives continuity of $K$ on an
+interval of $\ell$ on which the hypotheses hold uniformly; a certified change of sign between the two ends
+then gives a zero.
+\end{enumerate}
+The inequalities are verified by computer in ball arithmetic, a form of interval arithmetic in which every
+number carries a rigorous error radius. A verified inequality is therefore a proved inequality conditional
+on the correctness of the arithmetic library, the interpreter and the verification scripts.
+
+\subsection{Where the condition is used}\label{sec:used}
+
+The following was read from the arXiv versions of the three source papers.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Euler profiles}~\cite{MRRS1,MRRS1arxiv}. Theorem~1.2 states the existence of the profiles for every
+$\ell$ in a set $\mathcal O_d$ that satisfies the condition (1.16), $S_\infty(d,\ell)\ne0$. The set
+$\mathcal O_d$ is the union of $(d,+\infty)$ and of the subset $\mathcal O_d^*\subset(0,d)$ on which a number
+$\nu_\infty(d,\ell)$, given in closed form by (F.10), is positive. The function is composed of two functions:
+$S_\infty^*$, attached to the limiting speed $r^*(d,\ell)$ and used for $\ell<d$, and $S_\infty^+$, attached to
+a second speed $r_+(d,\ell)$ and used for $\ell>d$. Corollary~1.3 and the later statements of that paper inherit
+the condition. Inside the proof the condition enters through Lemma~7.4, which identifies the limit of the
+leading Taylor coefficient with $S_\infty$ as defined in (7.23), and through (7.57), where $S_\infty>0$ is
+assumed without loss of generality (the other sign changes the parity of an integer). The source reports
+numerical checks: $S_\infty^*>0$ for $d=2,3$ at $\ell=0.1$ (1.17); $S_\infty^+>0$ for $d=2,3$ at $\ell=0.1$
+(1.18); and $S_\infty\ne0$ for $(d,p)\in\{(5,9),(6,5),(7,4),(8,3),(9,3)\}$ with $p=1+4/\ell$ (1.20). Appendix~I
+prints a table of values for these pairs and for $(d,p)=(5,10)$.
+\item \emph{Compressible Navier--Stokes and Euler}~\cite{MRRS2}. The singularity formation theorem (Theorem~1.1,
+$d=3$) is stated for $\ell$ outside a possibly empty exceptional countable set, namely the zeros of $S_\infty$;
+its comments say that the condition can be checked numerically for small $\ell$.
+\item \emph{Defocusing nonlinear Schr\"odinger equation}~\cite{MRRSnls}. The blow-up theorem is stated for
+$(d,p)\in\{(5,9),(6,5),(8,3),(9,3)\}$, and Remark~2.3 of that paper says that the proof needs
+$S_\infty(d,\ell)\neq0$, checked numerically in~\cite{MRRS1} in this range. With $\ell=4/(p-1)$ these are the
+pairs $(d,\ell)=(5,\tfrac12)$, $(6,1)$, $(8,2)$, $(9,2)$.
+\end{itemize}
+In each of these places the condition is a hypothesis supported numerically in the cited source. For the
+speed $r^*$, the present paper proves it at the listed pairs for the reading fixed in
+Section~\ref{sec:reading}. For the speed $r_+$, it proves the relation for
+$d\ge2$ and every real $\ell>0$ with $\ell\ne d$. Under condition~(v) of
+Theorem~\ref{thm:relationplus}, it certifies $K>0$ at the two points of (1.18). Under conditions (i)--(iv)
+as well, these limits are identified with $S_\infty^+$ at those points and, through
+Lemma~1.4\,(4) of the source, give non-vanishing for every $\ell>d$ outside a discrete set. None of
+conditions (i)--(v) is verified here (Section~\ref{sec:plus}), and no other part of those arguments is
+examined.
+
+\subsection{Results}
+
+Table~\ref{tab:claims} lists the claims. The nine pairs are
+\[
+(d,\ell)\in\bigl\{(2,\tfrac1{10}),\ (3,\tfrac1{10}),\ (5,\tfrac12),\ (5,\tfrac49),\ (6,1),\ (7,\tfrac43),\ (8,2),\ (9,2),\ (5,\tfrac35)\bigr\}:
+\]
+the eight pairs with $\ell<d$ of the table in Appendix~I of the source, and the pair $(5,\tfrac35)$, which lies
+on the other side of the zero found for $d=5$. In all nine, $\nu_\infty>0$, so the pairs belong to
+$\mathcal O_d^*$.
+
+\begin{table}[htbp]
+\centering
+\caption{The claims of this paper and their status.}\label{tab:claims}
+\small
+\begin{tabular}{@{}p{0.65cm}>{\raggedright\arraybackslash}p{8.45cm}>{\raggedright\arraybackslash}p{3.9cm}p{1.6cm}@{}}
+\toprule
+ & Claim & Status & Where\\
+\midrule
+C1 & For a planar cubic polynomial field at a saddle-node, under the explicit hypotheses stated in
+Theorems~\ref{thm:tail}--\ref{thm:cont}: a tail bound for $K$, a second-order enclosure, and continuity in a
+parameter with existence of a zero after a certified sign change. & proved; full proofs in the paper &
+\S\ref{sec:thm1}--\ref{sec:thm3}\\
+C2 & For the system of the source paper at $r=r^*(d,\ell)$, $d>1$, $0<\ell<d$, $\nu_\infty>-2$, and with
+the reading of Section~\ref{sec:reading}: the source sequence is bounded and convergent if and only if $K$
+exists; in that case $S_\infty^{(7.23)}=\Lambda K$ and
+$S_\infty^{(\mathrm I)}=(\Lambda/a_\infty)K$, with both factors positive
+(Theorem~\ref{thm:relation}). & proved; polynomial identities verified by exact computer algebra &
+\S\ref{sec:source}\\
+C3 & In the nine cases, $K$ lies in the enclosures of Table~\ref{tab:results}, none of which contains $0$;
+hence, for the reading of Section~\ref{sec:reading}, $S_\infty(d,\ell)\ne0$, with the sign and enclosure
+given there. & computer-assisted proof; two separately written implementations using the same ball-arithmetic
+library & \S\ref{sec:nine}\\
+C4 & For the reading of Section~\ref{sec:reading}, $S_\infty(5,\cdot)$ has at least one zero in
+$[0.567180005798948,\ 0.567180005798951]$, and $S_\infty(7,\cdot)$ has at least one zero in
+$[2.091020224093,\ 2.091020224094]$. & computer-assisted proof; existence only; one implementation &
+\S\ref{sec:zeros}\\
+C5 & The sign of $K$ at \GridDecided\ of \GridPoints\ grid points with $2\le d\le10$
+(Table~\ref{tab:grid}, Figure~\ref{fig:grid}); at those points with $\nu_\infty>-2$, this is the sign of the
+$S_\infty$ defined by the reading of Section~\ref{sec:reading}. &
+computer-assisted proof at the grid points only; one implementation & \S\ref{sec:grid}\\
+C6 & The certified values differ from the table printed in Appendix~I of the source, and two printed
+formulas differ from the definitions used (Table~\ref{tab:comparison}). & certified enclosures compared
+with printed values; other columns uncertified & \S\ref{sec:comparison}\\
+C7 & At the second critical speed $r_+$, for $d\ge2$ and every real $\ell>0$ with $\ell\ne d$, under the
+continued reading of Section~\ref{sec:absval}: the source sequence is bounded and convergent if and only if
+$K$ exists, and its limit equals $\Lambda K$ in normalisation (7.23) and
+$(\Lambda/a_\infty)K$ in the normalisation of Appendix~I, with
+$\Lambda/a_\infty>0$ explicit (Theorem~\ref{thm:relationplus}(a)--(e)). For the literal reading of
+$|\mu_+|$ with $0<\ell<d$, the limit is instead related to $K'$ for a modified field (part~(f)). &
+proved; identities verified by exact computer algebra & \S\ref{sec:plus}\\
+C8 & At $(d,\ell)=(2,\tfrac1{10})$ and $(3,\tfrac1{10})$, $r=r_+$: under condition~(v),
+$K>0$ and the two continued-reading limits are non-zero with the enclosures of
+Table~\ref{tab:plus} (Theorem~\ref{thm:plustwo}); under conditions (i)--(iv) as well, they are the two
+normalisations of $S_\infty^+$ of the source. & computer-assisted proof conditional on (v), with one
+implementation; identification conditional on (i)--(iv) & \S\ref{sec:plus}\\
+C9 & For $d=2,3$, $S_\infty^+(d,\ell)\neq0$ for every $\ell>d$ outside a discrete set
+(Corollary~\ref{cor:plus}). & conditional on (i)--(v) of Theorem~\ref{thm:relationplus}, none verified here &
+\S\ref{sec:plusconsequence}\\
+C10 & Under condition~(v), the continued-reading values obtained for the two cases used in Appendix~I for
+$\ell>d$ do not reproduce the printed values
+(Tables~\ref{tab:pluscompare},~\ref{tab:plusreadings}). & one-implementation enclosures conditional on
+(v), compared with printed values; the other readings are uncertified & \S\ref{sec:pluscompare}\\
+\bottomrule
+\end{tabular}
+\end{table}
+The computer-assisted claims in this table are part of AI-assisted work. Only C3 was independently
+reimplemented at the code level; C4, C5 and the pointwise certificates in C8 and C10 each have one
+implementation. The implementations share the same ball-arithmetic library. The work is not peer reviewed
+and is not formalised in a proof assistant.
+
+\subsection{What is not proved}
+
+\begin{itemize}[leftmargin=2em]
+\item \emph{Uniqueness of the zeros.} C4 is an existence statement. Nothing is proved about the number of
+zeros in the two intervals or elsewhere.
+\item \emph{Non-vanishing away from the listed cases.} $S_\infty\ne0$ is proved at the nine pairs and at
+those certified grid points for which $\nu_\infty>-2$. At certified grid points with
+$\nu_\infty\le-2$, only $K\ne0$ is proved. Nothing is proved between grid points, and no interval of
+non-vanishing is established.
+\item \emph{The second critical speed beyond the two points.} No certificate is given at any real
+$\ell>d$, and non-vanishing of $S_\infty^+$ at any specific $\ell>d$ is not proved. The positivity of $K$
+at the two points with $\ell<d$ is conditional on (v). Identifying the resulting limits with
+$S_\infty^+$ of the source requires conditions (i)--(iv), and the consequence for $\ell>d$ requires all
+five conditions (i)--(v). None is verified here.
+\item \emph{The rest of the source arguments.} Only the limiting problems at $r=r^*$ and $r=r_+$ are examined. Statements at
+finite distance from the limiting speed, such as (7.22), and every other step of the three source papers are
+outside the scope.
+\item \emph{Existence of $K$ in general.} The existence of the limit $K$ is proved here only where the
+hypotheses of Theorem~\ref{thm:tail} are verified.
+\item \emph{The arithmetic.} The ball arithmetic library, the computer algebra system used for the exact
+identities, and the interpreter are trusted (Section~\ref{sec:trust}).
+\end{itemize}
+At a zero of $S_\infty$ the hypothesis of the existence theorem of the source fails; that theorem then
+gives no information, and nothing is claimed here about the existence of profiles at such parameters.
+
+\subsection{How the result was checked}\label{sec:assurance}
+
+This work is AI-assisted. The mathematical text and code were checked internally through multiple
+AI-model passes, including line-by-line and adversarial reviews; these are not independent human checks.
+For the nine pointwise certificates at $r^*$, the implementation of
+Theorems~\ref{thm:tail} and~\ref{thm:second} was independently reimplemented at the code level from the
+theorem statements (Section~\ref{sec:independent}), and the two implementations give intersecting enclosures
+with the same signs. They use the same ball-arithmetic library. The continuity and endpoint certificates for
+the two zero-containing intervals and the grid certificates each have one implementation. The key identity of
+Section~\ref{sec:source} was re-derived by a separate script. The relation at the second critical speed was
+reviewed in additional AI-model passes and its machine checks were rerun, but its pointwise certificate has
+one implementation. The work is not peer reviewed and is not formalised in a proof assistant. The
+accompanying verification bundle reruns every computation described in
+Section~\ref{sec:certificate}.
+
+\subsection{Organisation}
+
+Section~\ref{sec:setting} fixes the general setting and the notation. Sections~\ref{sec:thm1}--\ref{sec:thm3}
+prove Theorems~\ref{thm:tail}--\ref{thm:cont}. Section~\ref{sec:source} treats the system of the source paper
+and proves the relation. Section~\ref{sec:certificate} describes the certificate and how to read its output,
+Section~\ref{sec:results} gives the results, Section~\ref{sec:comparison} the comparison with the printed
+formulas and table, Section~\ref{sec:plus} the second critical speed, Section~\ref{sec:related} the related work, Section~\ref{sec:limits} the limitations, and
+Section~\ref{sec:summary} a summary in plain English.

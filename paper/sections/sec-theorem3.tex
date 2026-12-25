@@ -1,0 +1,25 @@
+% Section: Theorem 3 (continuity, zeros)
+\section{Theorem 3: continuity in a parameter, and zeros}\label{sec:thm3}
+
+\begin{theorem}[continuity and sign change]\label{thm:cont}
+Let $I\subset\mathbb R$ be a compact interval and let $\lambda$, $D_{ij}$, $E_{ij}$ be continuous real
+functions on $I$ with $\lambda\ne0$ and $D_{20}\ne0$ on $I$. Suppose there are integers $L\ge3$, $N\ge4L+5$
+and real numbers $U>0$, $D_\delta\ge0$, \emph{not depending on the parameter}, such that for every parameter
+value in $I$: $L+\beta>0$, \textup{(H1)}, \textup{(H3)}, \textup{(H4)} hold and $D_0\le D_\delta$ ($D_0$ of
+Lemma~\ref{lem:H2}). Then for every parameter value $K=\lim t_n$ exists, $t_n\to K$ uniformly on $I$, and
+$K$ is a continuous function on $I$. In particular, if $a<b$ in $I$ and $K(a)K(b)<0$, then $K$ has a zero in
+$(a,b)$.
+\end{theorem}
+\begin{proof}
+Fix a parameter value. By Lemma~\ref{lem:H2}, (H2) holds, so Theorem~\ref{thm:tail} applies and
+$|K-t_n|\le D_\delta U/\bigl(q^2(n-1+\beta)\bigr)$ for all $n\ge N$. On $I$ the functions $q=D_{20}/\lambda$
+and $\beta=(\lambda D_{30}-D_{11}E_{20}-D_{20}E_{11})/D_{20}^2$ (from $A_3=D_{30}+D_{11}c_2$,
+$c_2=-E_{20}/\lambda$) are continuous, so $q^2\ge m>0$ and $\beta\ge\beta_0>-L$ on $I$, and
+$\sup_I|K-t_n|\le D_\delta U/\bigl(m\,(n-1+\beta_0)\bigr)\to0$. Each $t_n$ is continuous on $I$: $c_n$ is a
+polynomial in $1/\lambda$ and the $D_{ij}$, $E_{ij}$ (Lemma~\ref{lem:recursion}, by induction), and
+$q^n\Gamma(n+\beta)$ is continuous and non-zero because $n+\beta>0$ for $n\ge N$. A uniform limit of
+continuous functions is continuous; the last statement is the intermediate value theorem.
+\end{proof}
+
+Theorem~\ref{thm:cont} gives existence of a zero only. Nothing is claimed about the number of zeros in the
+interval.

@@ -1,0 +1,415 @@
+% Section: the second critical speed r_+
+\section{The second critical speed}\label{sec:plus}
+
+The source paper defines a second function at a second limiting speed. By (1.13) of the source, the speed
+$r_o$ of its Theorem~1.2 is $r^*(d,\ell)$ for $0<\ell<d$ and, for $\ell>d$,
+\[
+r_+(d,\ell)=1+\frac{d-1}{(1+\sqrt\ell)^2}\qquad\text{(1.12)};
+\]
+the corresponding function is written $S_\infty^+(d,\ell)$ (p.~8). For $d=2,3$ the source states that
+$\ell\mapsto S_\infty^+(d,\ell)$ extends holomorphically to an open set
+$\Omega_d^+\supset\mathbb R_+^*\setminus\{d\}$ in which $(0,d)$ and $(d,+\infty)$ belong to the same
+connected component (Lemma~1.4\,(4)); that, unless the function vanishes identically, its zeros are isolated
+with possible accumulation only at $0$, $d$ and $+\infty$ (p.~9); and that non-vanishing may therefore be
+tested at small positive $\ell$. Its numerical claim (1.18) is
+$S_\infty^+(2,0.1)>0$ and $S_\infty^+(3,0.1)>0$. By (1.4),
+$\ell=2/(\gamma_{\mathrm{ad}}-1)$ for $\gamma_{\mathrm{ad}}>1$, so for $d=3$ the range $\ell>d$
+corresponds to $1<\gamma_{\mathrm{ad}}<5/3$.
+
+This section proves the analogue of Theorem~\ref{thm:relation} at $r_+$ for
+$d\ge2$ and every real $\ell>0$ with $\ell\ne d$. Under condition~(v) it gives one-implementation
+certificates for $K>0$ at the two points $(d,\ell)=(2,\tfrac1{10})$ and
+$(3,\tfrac1{10})$ used in (1.18). It then states the consequence for $\ell>d$ under all five conditions
+(i)--(v). As in Section~\ref{sec:source}, equation and page numbers refer to the arXiv
+version~\cite{MRRS1arxiv}, and a label in brackets refers to a check of
+\texttt{plus\_check.py} (Section~\ref{sec:certificate}).
+
+\subsection{The field at \texorpdfstring{$r_+$}{r+}}
+
+The speeds $r_\pm=1+(d-1)/(1\pm\sqrt\ell)^2$ are the two roots of the discriminant of the polynomial
+$Q(w)=(d-1)w^2-(\ell(r-1)+d-r)w+\ell(r-1)$ (p.~40); the roots $w_-\le w_+$ of $Q$ give the points
+$P_2=(1-w_-,w_-)$ and $P_3=(1-w_+,w_+)$ of the sonic line ((2.16), (2.18)). At $r=r_+$ the two roots coincide,
+$P_2=P_3$, and with $t:=\sqrt\ell$
+\[
+P_2=(\sigma_2,w_2)=\Bigl(\frac1{1+t},\ \frac{t}{1+t}\Bigr)\qquad\text{(F.11)}.
+\]
+The construction of Lemma~\ref{lem:normalform} (the numbers $m_{ij}$, $\lambda$, $c_\pm$, the coordinates
+\eqref{eq:xy}) is carried out at this point. The small parameter of the source is $b=\sqrt{r_+-r}$ ((4.11)),
+and $\mu_+=\lambda_+/b$ ((4.12)), where $\lambda_+$ is the eigenvalue at $P_2(r)$ that vanishes at $r_+$. The
+source gives in (4.13)
+\[
+\widetilde W_\odot=-\frac{b\,(c_+-c_-)\,\mu_+}{\tilde d_{20}}+O(b^2),\qquad
+\widetilde\Sigma_\odot=-\frac{\tilde e_{20}\,\widetilde W_\odot^2}{(c_+-c_-)\lambda_-}+O(b^3),\qquad
+\mu_+=\mu_+^\infty+O(b),
+\]
+and states the normalised quantities in (4.16), p.~41, derived on p.~42:
+$\tilde w_\odot=(c_+^\infty-c_-^\infty)\mu_+^\infty/\tilde d_{20}^\infty+O(b)$ and
+$\tilde\psi_\odot=-\tilde e_{20}^\infty\mu_+^\infty/(\tilde d_{20}^\infty\lambda_-^\infty)+O(b)$. Below, $w_o$,
+$\psi_o$, $\mu$ denote the leading terms, and, as in Section~\ref{sec:source}, $D_{ij}=\tilde d_{ij}/(c_+-c_-)$
+and $E_{ij}=\tilde e_{ij}/(c_+-c_-)$; so $w_o=\mu/D_{20}$ and $\psi_o=-E_{20}\mu/(D_{20}\lambda)$.
+
+\begin{lemma}[normal form at $r_+$]\label{lem:normalformplus}
+Let $d>1$ and $\ell>0$, $\ell\neq d$, be real, $t=\sqrt\ell$, $r=r_+(d,\ell)$, and $P:=\ell+(d+1)t+1$. Then
+$\Delta_1(P_2)=\Delta_2(P_2)=0$, $m_{11}m_{22}-m_{12}m_{21}=0$, and in the coordinates \eqref{eq:xy} the system
+has the form \eqref{eq:S} with
+\begin{gather*}
+\lambda=\lambda_-^\infty=-\frac{2P}{(1+t)^3},\qquad c_-=-1,\qquad c_+=\frac{t(d+t)}{1+t},\qquad c_+-c_-=\frac{P}{1+t}>0,\\
+D_{20}=\frac{(d-\ell)(d-1)}{t\,(1+t)\,P},\qquad E_{20}=\frac{(d-1)(\ell+1)}{\ell\,P},\qquad
+q=\frac{D_{20}}{\lambda}=\frac{(\ell-d)(d-1)(1+t)^2}{2t\,P^2}.
+\end{gather*}
+The exponent $\beta=(\lambda D_{30}-D_{11}E_{20}-D_{20}E_{11})/D_{20}^2$ equals the function $\nu_\infty$
+printed in (F.15). The number
+\begin{equation}\label{eq:muplus}
+\mu:=\mu_+^\infty=-\frac{2\sqrt{d-1}\,(\ell-d)}{(1+t)\,\ell^{1/4}\,P}\qquad\text{(F.12)}
+\end{equation}
+is $\partial_b\lambda_+$ at $b=0$ along $r=r_+-b^2$, and $\mu^2=4(d-1)(\ell-d)^2/\bigl((1+t)^2\,t\,P^2\bigr)$.
+\end{lemma}
+\begin{proof}
+Identities between rational functions of $(t,d)$, verified by exact symbolic computation (part~B of
+\texttt{plus\_check.py}): the equilibrium and the double root [PB1, PB2, PB2b]; the entries of the
+Jacobian, its determinant, $\lambda$ and $c_\pm$, which agree with (F.11) [PB3--PB5]; the second- and
+third-order Taylor coefficients, which agree with (F.14) [PB6, PB6b], and the values of $\tilde d_{20}^\infty$,
+$\tilde e_{20}^\infty$ printed on p.~160 [PB8]; the form \eqref{eq:S} with degree at most $3$ [PB7]; $\mu$
+from its definition, which agrees with (F.12), sign included, for every $\ell>0$ [PB11, PB12, PB12b];
+$\beta=$ (F.15) [PB13]; and the closed forms of $q$ and of $\Lambda/a_\infty$ below [PB14]. The lines of (F.2)
+other than the one for $\tilde d_{21}$, with (F.11) and (F.14) inserted, give the same coefficients [PB9]; for
+$\tilde d_{21}$ the expression of p.~35 does [PB10], and the line printed in (F.2) differs from it at $r_+$
+as well [PB10c]. For the two points of Theorem~\ref{thm:plustwo}, \texttt{certify\_plus.py} builds the field
+in exact arithmetic in $\mathbb Q(\sqrt{10})$ and compares it with these closed forms before it starts
+[PC1].
+\end{proof}
+
+\subsection{The absolute values for \texorpdfstring{$\ell<d$}{l < d}}\label{sec:absval}
+
+The definitions of Section~\ref{sec:source} contain $|\mu|$ and $|\lambda|$ ((5.2), (G.1)); on p.~42 the
+source replaces $-\mu_+$, $-\tilde d_{20}$ and $-\lambda_-$ by
+$|\mu_+|$, $|\tilde d_{20}|$ and $|\lambda_-|$, using their signs for $\ell>d$. At $r_+$ with
+$0<\ell<d$, one instead has $\lambda<0$, $\mu>0$ and $D_{20}>0$
+(Lemma~\ref{lem:normalformplus}). The cited passages do not specify how these absolute-value expressions are
+to be evaluated after continuation to this range.
+
+The proof of Lemma~1.4 on p.~155 describes the constants entering the definition, including $\mu_+$,
+$\tilde D_{ij}$, $\tilde E_{ij}$, $a$ and $\nu$, as rational functions of
+$\ell$, $\sqrt\ell$ and $\ell^{1/4}$ and states that they are holomorphic where their denominators do not
+vanish, on a set connected around $\ell=d$. Since $\mu$ has a simple zero at $\ell=d$, its modulus is not
+holomorphic there. This paper therefore calls
+\[
+|\mu|:=-\mu,\qquad|\lambda|:=-\lambda,\qquad|\tilde d_{20}|:=-\tilde d_{20}
+\]
+the \emph{continued reading}: these are the rational functions that equal the moduli for $\ell>d$. In this
+reading $a_\infty=\lambda/\mu<0$ for $0<\ell<d$, whereas (5.2) is written with $a>0$. Reading
+$|\mu|$ as the modulus $+\mu$ for $0<\ell<d$ and $|\lambda|$ as $-\lambda$ is called the
+\emph{literal reading}. Both are treated in Theorem~\ref{thm:relationplus}; parts (a)--(e) concern the
+continued reading and part~(f) the literal reading.
+
+\subsection{Statement}
+
+\begin{theorem}[the relation at $r_+$]\label{thm:relationplus}
+Let $d\ge2$ and $\ell>0$, $\ell\ne d$, be real, $r=r_+(d,\ell)$, let $\lambda$, $\mu$, $D_{ij}$, $E_{ij}$ be as in
+Lemma~\ref{lem:normalformplus}, let $c_n$, $q$, $\beta$, $t_n$ be as in Section~\ref{sec:setting} for this
+field, $K=\lim t_n$ when it exists, and let $a_\infty$, $w_o$, $\psi_o$, $\tilde D_{ij}$, $\tilde E_{ij}$,
+$\nu_\infty$, \eqref{eq:LP}, $\xi$, $\mathcal N=\sum_j\mathcal N_jx^j$, $\mathcal M=1/\mathcal N$ and
+$\mathsf w_k$ be defined as in Section~\ref{sec:source}, with the coefficients of Section~\ref{sec:reading}
+and the continued reading of Section~\ref{sec:absval}. Then:
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] \emph{Closed forms and signs.} $\lambda<0$, $c_+-c_->0$, $E_{20}>0$, $\beta=\nu_\infty>0$, and
+\[
+\frac{\Lambda}{a_\infty}=-\frac{\mu^2}{D_{20}E_{20}}\,q^3=\frac{(d-\ell)^4\,(d-1)^2\,(1+\sqrt\ell)^5}{2\sqrt\ell\,(\ell+1)\,\bigl(\ell+(d+1)\sqrt\ell+1\bigr)^6}>0,
+\qquad\Lambda:=\frac{w_o^2q^3}{\psi_o}=-\frac{\mu D_{20}^2}{E_{20}\lambda^2}.
+\]
+For $0<\ell<d$: $\mu>0$, $D_{20}>0$, $q<0$, $a_\infty=\lambda/\mu<0$, $w_o>0$, $\psi_o>0$ and $\Lambda<0$. For
+$\ell>d$: $\mu<0$, $D_{20}<0$, $q>0$, $a_\infty>0$, $w_o>0$, $\psi_o>0$ and $\Lambda>0$.
+\item[(b)] \emph{Identities.} $\tilde D_{20}=-1$, $\tilde E_{20}=1$, $\nu_\infty=\beta$, $a_\infty w_oq=1$,
+$c_2=\psi_o/w_o$.
+\item[(c)] \emph{Formal dictionary.} \eqref{eq:LP} has exactly one formal solution
+$\widetilde\Psi=\sum_m\widetilde\Psi_mx^m$; $\widetilde\Psi_0=0$ and
+$\widetilde\Psi_m=(-1)^{m+1}c_{m+2}\,w_o^{\,m+1}/\psi_o$ for $m\ge1$.
+\item[(d)] \emph{Exact relation at finite order.} For every $k\ge0$,
+\[
+(-1)^k\mathsf w_k=\Lambda\sum_{j=0}^{k}\mathcal N_j\,(-a_\infty)^j\,t_{k+3-j}\,\frac{\Gamma(\nu_\infty+k+3-j)}{\Gamma(\nu_\infty+k+3)},
+\]
+and the inverse relation holds with $\mathcal M_j$ in place of $\mathcal N_j$ and the roles of $\Lambda t_{k+3}$ and
+$(-1)^k\mathsf w_k$ exchanged.
+\item[(e)] \emph{Limit.} $(t_n)$ is bounded and convergent if and only if $\bigl((-1)^k\mathsf w_k\bigr)$ is,
+and in that case
+\begin{gather*}
+\lim_{k\to\infty}(-1)^k\mathsf w_k=\Lambda K\quad\text{(normalisation (7.23))},\\
+\frac1{a_\infty}\lim_{k\to\infty}(-1)^k\mathsf w_k=\frac{\Lambda}{a_\infty}\,K\quad\text{(normalisation of Appendix~I)};
+\end{gather*}
+under the conditions (i)--(iv) below these are $S_\infty^+(d,\ell)$ in the two normalisations. The limit is
+non-zero if and only if $K\neq0$, in both normalisations; its sign is $\operatorname{sign}K$ in the
+normalisation of Appendix~I for every $\ell\neq d$, and in the normalisation (7.23) it is $\operatorname{sign}K$
+for $\ell>d$ and $-\operatorname{sign}K$ for $0<\ell<d$. Moreover
+$(-1)^k\mathsf w_k-\Lambda t_{k+3}=-a_\infty\xi(0)\Lambda t_{k+2}/(\nu_\infty+k+2)+O(k^{-2})$.
+\item[(f)] \emph{Literal reading.} Let $0<\ell<d$ and read $|\mu_+|$ in (5.2) and (G.1) as $+\mu$ and $|\lambda_-|$
+as $-\lambda$; write $a^L$, $\nu^L$, $\tilde D^L_{ij}$, $\tilde E^L_{ij}$, $\mathsf w^L_k$ for the resulting
+quantities. Then $a^L=-a_\infty$, $\nu^L=\beta+2E_{11}/D_{20}$, $w_o$ and $\psi_o$ are unchanged,
+$\tilde D^L_{ij}=-\tilde D_{ij}$ and $\tilde E^L_{ij}=\tilde E_{ij}$. Let $F'$ be the field \eqref{eq:S} with $D_{20}$
+replaced by $-D_{20}$ (and the other coefficients unchanged), so that $q'=-q$; take $\mu':=-\mu$, and let
+$t'_n$, $K'$, $\mathsf w'_k$, $\tilde D'_{ij}$, \dots\ be its quantities in the continued reading.
+\begin{itemize}[leftmargin=2.2em]
+\item[(f1)] \emph{What coincides and what does not.} The literal constants of the field equal the
+continued-reading constants of $F'$ in $17$ of the $18$ entries $a$, $\nu$, $w_o$, $\psi_o$, $\tilde D_{ij}$,
+$\tilde E_{ij}$, and differ in the entry $(2,0)$: $\tilde D^L_{20}=+1$, whereas $\tilde D'_{20}=-1$. So the
+literal constants are not, entry by entry, the continued constants of $F'$. What coincides is everything
+that enters the limiting problem: $a$, $\nu$ and the eight polynomials of (G.3)--(G.5), which contain neither
+$\tilde D_{20}$ nor $\tilde E_{20}$. Hence the two limiting equations \eqref{eq:LP} coincide term by term,
+\eqref{eq:LP} with the literal constants is the transform of the invariance equation of $F'$ (and not of
+the field itself), and the sequences produced by the recursion (5.16) coincide: $\mathsf w^L_k=\mathsf w'_k$
+for every $k$.
+\item[(f2)] \emph{The limit.} If $\nu^L>-2$ and $(t'_n)$ is bounded and convergent to $K'$, then
+\[
+\lim_{k\to\infty}(-1)^k\mathsf w^L_k=\Lambda'K',\qquad \Lambda'=-\Lambda=\frac{\mu D_{20}^2}{E_{20}\lambda^2}>0,
+\qquad\frac1{a^L}\lim_{k\to\infty}(-1)^k\mathsf w^L_k=\frac{\Lambda}{a_\infty}\,K'.
+\]
+This identifies the literal-reading limit with $K'$; it gives no identification with $K$.
+\end{itemize}
+\end{itemize}
+\emph{Conditions for the identification with the function $S_\infty^+$ of the source.} Parts (a)--(f) concern the
+sequences $(-1)^k\mathsf w_k$ formed at a real $\ell$ from the constants of the source. That the limit in (e)
+is the value at $\ell$ of the holomorphic function $S_\infty^+(d,\cdot)$ of Lemma~1.4\,(4) of the source is not
+proved here. It holds under the following conditions, none of which is verified in this paper:
+\begin{itemize}[leftmargin=2.8em]
+\item[(i)] \emph{coefficientwise continuation} (proof of Lemma~1.4, p.~155): for each finite $k$ the function
+$S_k(d,\cdot)$ of the source is obtained by inserting into the finite-$k$ formulas the constants listed on
+p.~155 as rational functions of $\ell$, $\sqrt\ell$, $\ell^{1/4}$; its value at a real $\ell\in(0,d)$ is then
+formed with the continued reading ($-\mu_+$, $-\lambda_-$, $-\tilde d_{20}$), not with the moduli;
+\item[(ii)] \emph{the coefficients}: these finite-$k$ functions are formed with the coefficients of
+Section~\ref{sec:reading} ($M_{12}=-\tilde E_{03}x^2$ as in (4.35) and $\tilde d_{21}$ in the form of p.~35), not
+with the forms printed in (G.5) and (F.2);
+\item[(iii)] \emph{locally uniform convergence} (Lemma~1.4\,(4), through Lemma~5.4 and Appendices~B and~D of the
+source): $S_k\to S_\infty^+$ uniformly on compact subsets of $\Omega_d^+$, a domain that contains
+$\ell=\tfrac1{10}$ and in which $(0,d)$ and $(d,+\infty)$ lie in one connected component (p.~156); on $(0,d)$
+this includes $a_\infty<0$, whereas (5.2) and Section~5 of the source are written for $a>0$;
+\item[(iv)] \emph{normalisation}: $S_\infty^+$ of the source is $\lim(-1)^k\mathsf w_k$ as in (7.23), or
+$(1/a)\lim(-1)^k\mathsf w_k$ as in Appendix~I with $a=a_\infty$ of the continued reading; the two differ by the
+factor $1/a_\infty\neq0$, so non-vanishing does not depend on the choice, while sign and value do;
+\item[(v)] \emph{Theorems~\ref{thm:tail} and~\ref{thm:second} at $q<0$}: their enclosures of $K$ are valid when
+$q<0$ (Remark~\ref{rem:qneg}).
+\end{itemize}
+Condition (v) is used for $K>0$ at the two points of Theorem~\ref{thm:plustwo}; (i)--(iv) are used for the
+identification of the limit with $S_\infty^+$.
+\end{theorem}
+
+For $0<\ell<d$ the two normalisations of (e) have opposite signs: Lemma~\ref{lem:norm} holds as stated, but
+the factor $1/a_\infty$ is negative there.
+
+\subsection{Proof of Theorem~\ref{thm:relationplus}}
+
+\emph{(a).} The closed forms are those of Lemma~\ref{lem:normalformplus} and the identity for
+$\Lambda/a_\infty$ [PB14]. The signs follow by inspection for $d>1$, $\ell>0$: $D_{20}$ and $\mu$ have the sign
+of $d-\ell$, $q$ the sign of $\ell-d$, and $w_o=\mu/D_{20}$ and $\psi_o=-E_{20}\mu/(D_{20}\lambda)$ are positive.
+For $\beta>0$: the prefactor of (F.15) is positive; in its bracket the terms with a minus sign, $-2\ell d^2$ and
+$-2d^2$, combine with $d^3(\ell+2)$ to $d^2\bigl((d-2)\ell+2(d-1)\bigr)>0$ for $d\ge2$, and every other term is
+positive. At the two points of Theorem~\ref{thm:plustwo} every sign is also verified in exact arithmetic
+[PC2--PC4], and $\mu$ in ball arithmetic against its exact square [PD1].
+
+\emph{(b).} Identities of rational functions in free symbols $D_{ij}$, $E_{ij}$, $\lambda$, $\mu$, with $|\mu|$
+and $|\lambda|$ replaced by $-\mu$ and $-\lambda$ and no assumption on signs [PA1--PA6].
+
+\emph{(c), (d).} Steps~2, 3 and~4 of the proof of Theorem~\ref{thm:relation} apply verbatim. They use:
+$a_\infty\neq0$ (uniqueness of the formal solution of \eqref{eq:LP}); the identity of
+Lemma~\ref{lem:identity}, which is an identity in free symbols once $|\mu|$, $|\lambda|$ are replaced by
+$-\mu$, $-\lambda$, and is rechecked in that form without sign assumptions [PA7, PA7c]; $\mu w_o\psi_o\ne0$;
+the conjugation identities [A11--A15 of \texttt{dict\_check.py}, free symbols]; $1+H_2^0(0)=1$, so that $\xi$,
+$\mathcal M$, $\mathcal N$ are holomorphic in a disc about $0$ with Cauchy estimates for their coefficients; and
+$\nu_\infty>-3$, so that $\Gamma(\nu_\infty+k+3)$ is finite and non-zero. None of these uses the sign of
+$a_\infty$, $\mu$ or $q$.
+
+\emph{(e).} Lemma~\ref{lem:limit} extends to $a$ of either sign:
+
+\begin{lemma}[limit lemma, $a$ of either sign]\label{lem:limitpm}
+Lemma~\ref{lem:limit} holds for every real $a$, with the same definition of $z_k$.
+\end{lemma}
+\begin{proof}
+The proof of Lemma~\ref{lem:limit} applies with $B=|a|/R_1$ and $|a|^j$ in place of $a^j$ in the bound; the
+signed factor $(-a)^j$ stays in the definition of $z_k$, and the term $j=1$ is $-a\,n_1y_{k-1}/(\varsigma+k-1)$
+as before.
+\end{proof}
+
+With $\varsigma=\nu_\infty+3>3$ (by (a)), the proof of Theorem~\ref{thm:relation}(e) applies without change, with
+Lemma~\ref{lem:limitpm} in place of Lemma~\ref{lem:limit}; $\nu_\infty>-2$ makes $t_2$ well defined. The signs
+come from (a).
+
+\emph{(f1).} The literal constants in terms of the continued ones are [PA9, PA9b]. Entry by entry, in exact
+arithmetic with free symbols $D_{ij}$, $E_{ij}$, $\lambda$, $\mu$, the literal constants of the field are
+compared with the continued constants of $F'$ ($D_{20}\to-D_{20}$, $\mu'=-\mu$) [PA14, which prints both sides of
+each of the $18$ entries]: they agree in $a=-\lambda/\mu$, $\nu$, $w_o=\mu/D_{20}$, $\psi_o=-E_{20}\mu/(D_{20}\lambda)$,
+in $\tilde D_{ij}$ for $(i,j)\neq(2,0)$ and in every $\tilde E_{ij}$ [PA10, PA14], and they differ in the entry
+$(2,0)$. Indeed $\tilde D_{20}=D_{20}w_o/|\mu_+|=\mu/|\mu_+|$ by (G.1): the literal reading gives
+$\tilde D^L_{20}=\mu/\mu=+1$, while the continued reading of $F'$ gives $\tilde D'_{20}=\mu'/(-\mu')=-1$, as for
+every field in the continued reading [PA1, PA9, PA10b]. The limiting problem \eqref{eq:LP} with
+(G.3)--(G.5) and the recursion (5.16) take as input $a$, $\nu$ and the eight polynomials
+$H_1^0$, $H_2^0$, $G_1$, $G_2$, $M_{11}$, $M_{12}$, $M_{21}$, $M_{22}$, whose coefficients are built from
+$\tilde D_{ij}$, $\tilde E_{ij}$ with $(i,j)\neq(2,0)$; $\tilde D_{20}$ and $\tilde E_{20}$ do not occur in them
+[PA10c, PA15]. These inputs agree for the two sets of constants, coefficient by coefficient [PA15, $48$
+coefficients]. Hence the two limiting equations coincide term by term [PA10d, $32$ monomials], \eqref{eq:LP}
+with the literal constants is the transform of the invariance equation of $F'$ [PA11] and not of the field
+itself [PA12], and $\mathsf w^L_k=\mathsf w'_k$ for every $k$, since (5.16) produces both from the same inputs.
+At the two points this is also confirmed in ball arithmetic for $0\le k\le300$, with the inputs
+$\tilde D^L_{20}=+1$ and $\tilde D'_{20}=-1$ printed [PD11]; that confirmation is finite, and the statement for
+every $k$ rests on the exact equality of the inputs.
+
+\emph{(f2).} Parts (c)--(e) hold for $F'$ in the continued reading: their proofs use identities in free
+symbols, valid for any coefficients, the non-vanishing of $a'=a^L$, $\mu'$, $w_o$, $\psi_o$ and $q'=-q$, and
+$\nu'=\nu^L>-2$ (so that $t'_2$ is defined and Lemma~\ref{lem:limitpm} applies with $\varsigma=\nu^L+3>1$). By
+[PA13], $\nu^L=\beta'$, $\Lambda'=-\Lambda$ and $\Lambda'/a^L=\Lambda/a_\infty$. With (f1),
+$\lim(-1)^k\mathsf w^L_k=\lim(-1)^k\mathsf w'_k=\Lambda'K'$ whenever $(t'_n)$ is bounded and convergent. \qed
+
+\begin{remark}[Theorems~\ref{thm:tail} and~\ref{thm:second} when $q<0$]\label{rem:qneg}
+For $0<\ell<d$, $q<0$. Theorems~\ref{thm:tail} and~\ref{thm:second} are stated for real $\lambda\neq0$ and
+$D_{20}\neq0$ without a condition on the sign of $q$: the weights $\omega_n=|q|^n\Gamma(n+\beta)$ and the
+hypotheses involve $|q|$ and $q^2$ only, while the signed power $q^n$ enters through the definition of $t_n$
+(Section~\ref{sec:setting}). \texttt{certify.py} computes $t_i=c_i/\omega_i$ for $q>0$ and
+$t_i=(-1)^ic_i/\omega_i$ for $q<0$, which is that definition, and stops if the sign of $q$ is not decided. The
+proofs of Sections~\ref{sec:thm1} and~\ref{sec:thm2} were not separately re-derived for $q<0$; this is
+condition~(v). As a numerical cross-check that does not use those two theorems, the extrapolated limit of
+$(-1)^k\mathsf w_k$, computed from the recursion of the source, lies in $\Lambda\cdot[K]$ for the computed
+enclosures at $N=1000$ and $N=12000$ [PD7, PD8]. This cross-check is not a proof and is not a second
+implementation.
+\end{remark}
+
+At the two points, where $a_\infty<0$ and $q<0$, part~D of \texttt{plus\_check.py} confirms (c)--(e) in ball
+arithmetic at $1600$ bits: the series of the recursion (5.16) of the source and the transform of the curve
+agree for $1\le m\le450$ [PD3] (with the sign of $M_{12}$ printed in (G.5), the smallest index at which their
+difference is certified non-zero is $m=7$ [PD3c]); the
+relation (d) holds for $0\le k\le450$ [PD4]; the partial sums of (7.23) are $(-1)^k\mathsf w_k$ [PD5]; and the
+first-order term behaves as stated, with $-a_\infty\xi(0)=-42.23$ for $d=2$ and $-12.10$ for $d=3$ [PD6]. The
+convergence of $(-1)^k\mathsf w_k$ is slow at these points: to first order
+$(-1)^k\mathsf w_k\approx\Lambda K\bigl(1-42.2/(k+\nu_\infty+2)\bigr)$ for $d=2$ and
+$\Lambda K\bigl(1-12.1/(k+\nu_\infty+2)\bigr)$ for $d=3$.
+
+\subsection{The two points}
+
+\begin{theorem}[the two points of (1.18)]\label{thm:plustwo}
+Assume condition (v) of Theorem~\ref{thm:relationplus}. For $(d,\ell)=(2,\tfrac1{10})$ and $(3,\tfrac1{10})$, at
+$r=r_+(d,\ell)$ and in the continued reading, the limit $K$ exists, $K>0$, and $K$ lies in the enclosures of
+Table~\ref{tab:plus}. Hence $\lim(-1)^k\mathsf w_k=\Lambda K<0$ and
+$(1/a_\infty)\lim(-1)^k\mathsf w_k=(\Lambda/a_\infty)K>0$, with the enclosures of Table~\ref{tab:plus}. Given also
+conditions (i)--(iv), these are $S_\infty^+(2,\tfrac1{10})$ and $S_\infty^+(3,\tfrac1{10})$ in the two
+normalisations of the source, and both are non-zero.
+\end{theorem}
+
+\begin{proof}
+\texttt{certify\_plus.py} builds the field of Lemma~\ref{lem:normalformplus} exactly in $\mathbb Q(\sqrt{10})$,
+checks it against the closed forms (F.11), (F.14), (F.15) and those of Lemma~\ref{lem:normalformplus}, and
+applies the certificate of \texttt{certify.py} at $N=12000$: the hypotheses (H0)--(H4) of
+Theorem~\ref{thm:tail} and (H0$'$), (H2$'$), (H5) of Theorem~\ref{thm:second} are verified
+(Table~\ref{tab:plushyp}), so, given (v), $K$ exists, and both enclosures exclude $0$. The coefficients are
+exactly those of Lemma~\ref{lem:normalformplus} [PC1], $\beta=\nu_\infty>0$ exactly [PC3], and the factor
+$\Lambda/a_\infty$ is enclosed from its exact value [PC4]. Theorem~\ref{thm:relationplus}(e) gives the limits.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The two points at $r_+$: constants (rounded; the exact values and their balls are in the outputs).}\label{tab:plusconst}
+\small
+\input{tables/tab-plus-const.tex}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The two points at $r_+$, $N=12000$: enclosures of $K$ from Theorem~\ref{thm:tail} and
+Theorem~\ref{thm:second}, and the second-order enclosures of the limit in the two normalisations of the
+source (equal to $S_\infty^+$ under (i)--(iv)).}\label{tab:plus}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/tab-plus.tex}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Constants of Theorem~\ref{thm:tail} at the two points, $N=12000$ (rounded; notation as in
+Table~\ref{tab:hyp}).}\label{tab:plushyp}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\input{tables/tab-plus-hyp.tex}
+\end{table}
+
+At $N=1000$ (quick mode) the conditional enclosures already exclude $0$ (Table~\ref{tab:plusquick}). The two
+pointwise conclusions for $K$ are conditional on (v) and have one implementation; the second implementation
+of Section~\ref{sec:independent} is written for $r^*$ and was not extended to $r_+$. The relation of
+Theorem~\ref{thm:relationplus}(e) supplies the numerical cross-check described in
+Remark~\ref{rem:qneg}, but that cross-check does not remove condition~(v).
+
+\begin{table}[ht]
+\centering
+\caption{The two points at $r_+$, $N=1000$ (quick mode): enclosures of $K$.}\label{tab:plusquick}
+\small
+\input{tables/tab-plus-quick.tex}
+\end{table}
+
+\emph{The literal reading at the two points.} There $\nu^L=2.7601786\ldots$ and $1.1348752\ldots$ (printed by
+part~C of \texttt{plus\_check.py}; $\nu^L=\beta'$ by [PA13]), so Theorem~\ref{thm:relationplus}(f2) applies once
+$K'$ exists. For $F'$ one has $q'=-q>0$, so Theorems~\ref{thm:tail} and~\ref{thm:second} are used with $q'>0$
+and (v) is not needed. The certificate verifies (H0)--(H4) for $F'$ and returns $K'>0$ at both points
+(\texttt{certify\_plus.py --field modified}, $N=1000$; rerun inside \texttt{plus\_check.py} [PD12]). So the
+literal-reading limits are $\Lambda'K'\in[7.627\cdot10^{-3},\,7.737\cdot10^{-3}]$ for $d=2$ and
+$[0.4816,\,0.4872]$ for $d=3$, non-zero [PD10]. The relation (d) with the curve of $F'$ holds for
+$0\le k\le300$ [PD9], and it does not hold with the curve of the field itself [PD9c]. No relation between
+$K'$ and $K$ is proved, and none is excluded.
+
+\subsection{What the two values give for \texorpdfstring{$\ell>d$}{l > d}}\label{sec:plusconsequence}
+
+The source uses $S_\infty^+$ in Theorem~1.2 only for $\ell>d$, where nothing is certified here: no certificate
+was run at a real $\ell>d$. The route from the two points to $\ell>d$ is the one the source describes on
+p.~9: a holomorphic function on a connected open set that does not vanish identically has isolated zeros.
+
+\begin{corollary}[conditional]\label{cor:plus}
+Assume (i)--(v) of Theorem~\ref{thm:relationplus}. Then for $d=2$ and $d=3$ the function
+$\ell\mapsto S_\infty^+(d,\ell)$ of the source does not vanish identically on the connected component of
+$\Omega_d^+$ that contains $(0,d)$ and $(d,+\infty)$; its zeros there are isolated and can accumulate only at
+$0$, $d$ and $+\infty$; and the condition (1.16) of Theorem~1.2 of the source holds at $r_o=r_+$ for every
+$\ell>d$ outside this discrete set.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:plustwo} and (i)--(v), $S_\infty^+(d,\tfrac1{10})\neq0$ for the holomorphic function of
+Lemma~1.4\,(4) of the source. The rest is the identity theorem for holomorphic functions, as on p.~9 of the
+source.
+\end{proof}
+
+Through Theorem~1.2 of the source, with $O_d\supset(d,+\infty)$ and $r_o=r_+$ for $\ell>d$, the conclusion of
+that theorem then holds for $d=2,3$ and every $\ell>d$ outside the discrete set; Theorem~1.2 itself is taken
+as stated. Conditions (i)--(iv) are statements about the source that were not checked here, and (v) is the
+re-derivation of the proofs of Theorems~\ref{thm:tail} and~\ref{thm:second} for $q<0$, which was not carried
+out. What is proved here at a real $\ell$ is pointwise: the limit exists if and only if $K$ exists, and then
+equals $\Lambda K$. Nothing is proved about the number of zeros for $\ell>d$ or about non-vanishing at any
+specific real $\ell>d$.
+
+\subsection{The values printed in Appendix~I}\label{sec:pluscompare}
+
+Appendix~I of the source prints, for the ``cases $\ell>d$'',
+$S_\infty=3.0557\cdot10^{-8}$ for $(d,\ell)=(2,0.1)$ and
+$2.8518\cdot10^{-4}$ for $(3,0.1)$ (p.~167). Under condition~(v), these printed values lie outside the
+continued-reading enclosures obtained here in both normalisations (Table~\ref{tab:pluscompare}). None of
+the eight additional, uncertified extrapolations in Table~\ref{tab:plusreadings} agrees with the printed
+value to within $0.2\%$ in absolute value. Those extrapolations combine the four coefficient readings
+A, B, C0 and C (the combinations (i)--(iv) of Section~\ref{sec:comparison}) with the continued and literal
+readings of the absolute values; they are extrapolated from $k\le450$ for A and $k\le300$ otherwise and are
+not certified.
+
+For $d=3$ the printed value is $0.9966$ times the modulus of the continued-reading limit in normalisation
+(7.23), which is negative; for $d=2$ the corresponding factor is $0.558$. For $d=2$ the printed value lies
+between the moduli of the partial sums $(-1)^k\mathsf w_k$ at $k=35$ and $k=36$
+($3.05501\cdot10^{-8}$ and $3.09271\cdot10^{-8}$); for $d=3$ the modulus of the partial sum at $k=450$,
+$2.76162\cdot10^{-4}$, is below the printed value. No claim is made about how the printed values were
+obtained. Under conditions (i)--(v), the sign stated in (1.18) agrees with the normalisation of
+Appendix~I. The published version of the source was not compared.
+
+\begin{table}[ht]
+\centering
+\caption{The two points at $r_+$: the values printed in Appendix~I of the source and, under condition~(v),
+the continued-reading second-order enclosures obtained here. The ratios are given where both end points of
+the enclosure give the same four digits.}\label{tab:pluscompare}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tables/tab-plus-compare.tex}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Extrapolated limits at the two points at $r_+$ for readings A, B, C0 and C and for the two
+readings of the absolute values, in the two normalisations. These values are not certified. Under
+condition~(v), the A continued-reading values lie in the enclosures of Table~\ref{tab:plus}.}
+\label{tab:plusreadings}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\input{tables/tab-plus-readings.tex}
+\end{table}

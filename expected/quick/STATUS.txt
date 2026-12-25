@@ -1,0 +1,51 @@
+identities | exit status 0 | expected 0 | as expected
+certify N=1000 d=2 l=1/10 | exit status 0 | expected 0 | as expected
+certify N=1000 d=3 l=1/10 | exit status 0 | expected 0 | as expected
+certify N=1000 d=5 l=1/2 | exit status 0 | expected 0 | as expected
+certify N=1000 d=5 l=4/9 | exit status 0 | expected 0 | as expected
+certify N=1000 d=6 l=1 | exit status 0 | expected 0 | as expected
+certify N=1000 d=7 l=4/3 | exit status 0 | expected 0 | as expected
+certify N=1000 d=8 l=2 | exit status 0 | expected 0 | as expected
+certify N=1000 d=9 l=2 | exit status 0 | expected 0 | as expected
+certify N=1000 d=5 l=3/5 | exit status 0 | expected 0 | as expected
+zero d=5 | exit status 0 | expected 0 | as expected
+zero d=7 | exit status 0 | expected 0 | as expected
+r_+ certify N=1000 d=2 l=1/10 | exit status 0 | expected 0 | as expected
+r_+ certify N=1000 d=3 l=1/10 | exit status 0 | expected 0 | as expected
+r_+ field with D20 -> -D20, N=1000 d=2 l=1/10 | exit status 0 | expected 0 | as expected
+r_+ field with D20 -> -D20, N=1000 d=3 l=1/10 | exit status 0 | expected 0 | as expected
+NC1a N too small (N=14) | exit status 1 | expected 1 | as expected
+NC1b N too small (N=20) | exit status 1 | expected 1 | as expected
+NC2 U scaled by 0.999 | exit status 1 | expected 1 | as expected
+NC3 Ddelta scaled by 0.9 | exit status 1 | expected 1 | as expected
+NC4 K=0, polynomial curve | exit status 1 | expected 1 | as expected
+NC5 K=0, convergent curve | exit status 1 | expected 1 | as expected
+NC6 d=1 is not a saddle-node input | exit status 1 | expected 1 | as expected
+PC1 closed-form K | exit status 0 | expected 0 | as expected
+PC2 (H2) from (H1) | exit status 0 | expected 0 | as expected
+NC7 interval too wide | exit status 1 | expected 1 | as expected
+NC8 interval, N too small | exit status 1 | expected 1 | as expected
+NC9 interval without sign change | exit status 1 | expected 1 | as expected
+NCP1 r_+, N too small (N=14) | exit status 1 | expected 1 | as expected
+NCP2 r_+, U scaled by 0.999 | exit status 1 | expected 1 | as expected
+NCP3 r_+, Ddelta scaled by 0.9 | exit status 1 | expected 1 | as expected
+NCP4 r_+, l = d is refused | exit status 1 | expected 1 | as expected
+independent N=1000 d=2 l=1/10 | exit status 0 | expected 0 | as expected
+independent N=1000 d=3 l=1/10 | exit status 0 | expected 0 | as expected
+independent N=1000 d=5 l=1/2 | exit status 0 | expected 0 | as expected
+independent N=1000 d=5 l=4/9 | exit status 0 | expected 0 | as expected
+independent N=1000 d=6 l=1 | exit status 0 | expected 0 | as expected
+independent N=1000 d=7 l=4/3 | exit status 0 | expected 0 | as expected
+independent N=1000 d=8 l=2 | exit status 0 | expected 0 | as expected
+independent N=1000 d=9 l=2 | exit status 0 | expected 0 | as expected
+independent N=1000 d=5 l=3/5 | exit status 0 | expected 0 | as expected
+independent NC U too small | exit status 1 | expected 1 | as expected
+independent NC Ddelta too small | exit status 1 | expected 1 | as expected
+independent NC L too large | exit status 1 | expected 1 | as expected
+cross-check of the two implementations, N=1000 | exit status 0 | expected 0 | as expected
+relation theorem checks | exit status 0 | expected 0 | as expected
+r_+ relation checks (python -O) | exit status 0 | expected 0 | as expected
+r_+ relation checks (without -O) | exit status 0 | expected 0 | as expected
+NCP5 r_+ relation checks, displaced K claim (python -O) | exit status 1 | expected 1 | as expected
+NCP5b r_+ relation checks, displaced K claim (without -O) | exit status 1 | expected 1 | as expected
+NCP6 r_+ relation checks, PA14 replaced by the claim that all 18 entries coincide | exit status 1 | expected 1 | as expected

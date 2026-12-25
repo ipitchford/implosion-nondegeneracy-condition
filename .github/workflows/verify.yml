@@ -1,0 +1,33 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          # The interpreter of the reference outputs: five of them print the interpreter version (code/plus_check.py),
+          # and the comparison is exact.
+          python-version: "3.13.5"
+      - name: Dependencies (the pinned versions of requirements.txt, binary wheels only)
+        run: python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
+      - name: Digests of every shipped file
+        run: sha256sum -c --strict SHA256SUMS
+      - name: Quick replay on a clean export (run.sh quick, compared with expected/quick)
+        run: |
+          set -euo pipefail
+          export_dir="$RUNNER_TEMP/export"
+          mkdir "$export_dir"
+          git archive HEAD | tar -x -C "$export_dir"
+          cd "$export_dir"
+          PY=python ./run.sh quick

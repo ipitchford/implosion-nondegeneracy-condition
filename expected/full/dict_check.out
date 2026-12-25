@@ -1,0 +1,475 @@
+dict_check.py  parts = ['A', 'B', 'C', 'D']  K = 450  prec = 1600  sympy 1.14.0
+=== Part A: generic symbols (arbitrary D_ij, E_ij; lam = lambda_-, mu = mu_+, |lam| = -lam, |mu| = -mu)
+  [PASS] A1  Dt20 = -1 and Et20 = 1 at b = 0
+  [PASS] A2  beta = nu   (beta = (lam A3 - D20 E11)/D20^2, nu = -a(Dt11 + Dt30 - Et11))
+  [PASS] A3  a * w_o * q = 1
+  [PASS] A4  w_o^2 q^3 / psi_o = -mu D20^2/(E20 lam^2) =: Lambda
+  [PASS] A5  Lambda / a = -(mu^2/(D20 E20)) q^3
+  [PASS] A6  c_2 = psi_o / w_o  (coefficient of x^2 in the change of variables)
+  [PASS] A6b theta_0 = Psi~_1 = c_3 w_o^2/psi_o = Et11 + Et30 + 2/a   [(H.1), page 162, prints Theta_0 = -Et11 - Et30 - 2/a]
+  [PASS] A7  h'F - lam h - G  =  -mu w_o psi_o x^2 * [LHS - RHS of (5.4)], M12 = -Et03 x^2  (identity in x, Psi, Psi')
+  [PASS] A7c control: the same with M12 = +Et03 x^2 as printed in (G.5) is NOT an identity   residual = -2*E03*E20**3*P**3*mu**6*x**6/(D20**6*lam**3)
+  [PASS] A7d the residual of A7c equals -mu w_o psi_o x^2 * (-2 a Et03 x^4 Psi^3)
+  [PASS] A8  denominator of (5.4) after substitution is free of x, Psi, Psi'
+  [PASS] A9  (5.4) at x = 0 reads -a Psi = 0   x^0 part = -P*lam/mu
+  [PASS] A10 in (5.4) every other monomial x^i Psi^j Psi'^k has i >= 1, k <= 1, and i >= 2 when k = 1 (so [x^m] determines Psi_m from Psi_1..Psi_{m-1})
+  -- conjugation (5.6)-(5.12), free symbols Dt_ij, Et_ij, a
+  [PASS] A11 xi as printed on page 51 = [2x(1+H20) + a(1+G1) - 2xG2]/(x^2(1+H20)) - a/x^2 - (nu+2)/x
+  [PASS] A12 xi*(1+H20) is a polynomial in x (so xi is holomorphic where 1+H20 != 0, in particular at 0)   degree in x = 3
+  [PASS] A13 xi(0) = a[(Dt11+Dt30)^2 + Dt02 + Dt21 - Et11(Dt11+Dt30) - 2Et02 - Et21] + 2 Dt11
+  [PASS] A14 (5.4) with Psi = M x Theta  =  -x(1+H20) M [x^2 Theta' + (a + (nu+3)x) Theta - G],  G = -(F0+F)/(M(1+H20))
+  [PASS] A15 g_0 = G(0) = a(Et11 + Et30) + 2, so theta_0 = Et11 + Et30 + 2/a
+  [PASS] A16 w_{k+1} + w_k = a^k g_{k+1}/Gamma(nu+k+4)  (from (5.16), (5.20); Gamma(z+1) = z Gamma(z))
+  -- finite b chain, pages 42-48 (free symbols)
+  [PASS] A17 G1(Wt,St) = b^2 w_o (c+-c-) |mu+| u F2 in the variables (4.13)-(4.14), with (G.1), |Dt20| = -Dt20  [compare (4.31)]
+  [PASS] A18 G2(Wt,St) = -b^2 |lam-| psi_o w_o (c+-c-) u F1 in the variables (4.13)-(4.14), with (G.1)  [compare (4.31)]
+  [PASS] A19 (4.34): F1(u, u+Phi~) = u(1-u) b H1 + (1+G1(bu)) Phi~ + NL1 with M12 = -Et03 x^2  [the form of (4.35)]
+  [PASS] A19c control: with M12 = +Et03 x^2 [display after (4.39), (G.5)] the identity fails   residual = -2*Et03*Ph**3*b**4*u**2
+  [PASS] A20 (4.36): F2(u, u+Phi~) = (1-u)(1+H2) + G2(bu) Phi~ + NL2
+  [PASS] A21 F2 (u phi' + phi) - gamma F1 = (1-u) * [LHS - RHS of (4.15)]  (phi = u + (1-u)Psi, signs of (4.35))
+  [PASS] A22 b*(4.15) at u = x/b, gamma = a/b is polynomial in b and at b = 0 equals (5.4) with M12 = -Et03 x^2
+  (part A: 1.0 s)
+=== Part B: symbolic in s = sqrt(d) and l; system (1.9)-(1.11) at r = r*, P2
+  [PASS] B1  Delta1 = Delta2 = 0 at P2, r = r*
+  [PASS] B2  on the sonic line: Delta1(w, 1-w) = -(w-1) Q(w), Delta2(w, 1-w) = ((1-w)/l) Q(w); Q(w2, r*) = 0
+  [PASS] B3  the other root of Q at r* is s/(s+1); w2 < s/(s+1) iff l < d  [s/(s+1) - w2 = (d-l)/((s+1)(l+s))]
+  [PASS] B4  (2.41): c1, c2, c3 are the partial derivatives; c4 = -2 sigma^2 + Delta2/sigma (equal at P2)
+  [PASS] B5  (F.3): c1, c2, c3, c4 at r*
+  [PASS] B6  det A(P2) = c1 c4 - c2 c3 = 0 at r*; hence (c1-c4)^2 + 4 c2 c3 = (c1+c4)^2
+  [PASS] B7  lambda_- = c1 + c4 = -(d(d-s) + 2d + l(d+s))/(l+s)^2  (F.3)  [negative for d >= 1, l > 0]
+  [PASS] B8  c+ = c1/c2 = l,  c- = -c4/c2 = -2 l s/(d(s-1)+l(s+1))  (F.3), (F.6); (F.5) c- = -c3/c1
+  [PASS] B9  (2.45): c = (c1 c + c3)/(c2 c + c4) for c = c+;  c2 c- + c4 = 0 = lambda_+,  c2 c+ + c4 = lambda_-
+  [PASS] B10 (F.3): 1 + c- = (s-1)(d-l)/(d(s-1)+l(s+1));  (F.7): 2 sigma2^2 l = c-(2 sigma2^2 + lambda_-)
+  [PASS] B11 c+ - c- = l (d(s-1) + l(s+1) + 2s)/(d(s-1)+l(s+1))  [positive for d > 1]
+  [PASS] B12 mu_+ = -(d/dr)(det A(P2(r)))/lambda_- at r* equals (F.4): -4d/(-d + d^{3/2} + l + sqrt(d)(2+l))  [negative for d >= 1]
+  [PASS] B12b dQ/dw at (w2, r*) = -(d - l)(s - 1)/(l + s)... nonzero for l != d  (P2 is a simple root)   dQ/dw = -(-l + s**2)*(s - 1)/(l + s)
+  [PASS] B13 G1 = -Delta1 + c+ Delta2 has no constant and no linear term; G2 = Delta1 - c- Delta2 = (c+-c-) lambda_- St + O(2)   (3.17), (3.18)
+  [PASS] B13b G1, G2 have total degree 3
+  [PASS] B14 dt20 at r* = -4 l d (s-1)(d-l)(d+l)/((l+s)(d(s-1)+l(1+s))^2)  (page 159)  [negative for d > 1, 0 < l < d]
+  [PASS] B15 et20 at r* = -l(s-1)s(1+s)(l+d) E20cal/((l+s)(d(s-1)+l(1+s))^3)  (page 159)
+  [PASS] B15b E20cal(0) = -3 d^{3/2}(s-1)(s-2/3) and dE20cal/dl = 2(s-1)(l - s(1+s)^2/(s-1))  (page 159)
+  [PASS] B15c s(1+s)^2/(s-1) - d = s(3s+1)/(s-1)  [> 0 for s > 1, so E20cal decreases on [0,d]]
+  [PASS] B16 beta = nu_infty as given in (F.10), second line
+  [PASS] B17 beta = nu_infty as given in (F.10), third line (explicit formula)
+  [PASS] B18 (F.1): d20, d11, d02, e20, e11, e02, e21 and the cubic parts W^3 - d W S^2, e21 W^2 S - S^3
+  [PASS] B19 page 158: values of d20, d11, d02, e20, e11, e02 at r*
+  -- (F.2), page 157, and page 35: generic symbols c+, c-, d_ij, e_ij, e21, d
+  [PASS] B20 (F.2) dt20 = coefficient of Wt^2 St^0
+  [PASS] B20 (F.2) dt11 = coefficient of Wt^1 St^1
+  [PASS] B20 (F.2) dt02 = coefficient of Wt^0 St^2
+  [PASS] B20 (F.2) dt30 = coefficient of Wt^3 St^0
+  [PASS] B20 (F.2) dt12 = coefficient of Wt^1 St^2
+  [PASS] B20 (F.2) et20 = coefficient of Wt^2 St^0
+  [PASS] B20 (F.2) et11 = coefficient of Wt^1 St^1
+  [PASS] B20 (F.2) et02 = coefficient of Wt^0 St^2
+  [PASS] B20 (F.2) et21 = coefficient of Wt^2 St^1
+  [PASS] B21 dt21 as on page 35 = coefficient of Wt^2 St in G1
+  [PASS] B21c control: dt21 as printed in (F.2) (same right-hand side as dt12) differs from the coefficient of Wt^2 St   coefficient - printed = (cm - cp)*(cm*cp*e21 - 3*cm*cp + cp**2*e21 + d)
+  [PASS] B22 coefficients not listed in (F.2): dt03, et30, et12, et03 (formulas in the comparison section of the paper)
+  (part B: 8.0 s)
+=== Part C: the nine cases, exact arithmetic in Q(sqrt d)
+--- case 1: d = 2, l = 1/10
+  [PASS] C1  0 < l < d
+  [PASS] C2  lambda_- < 0   lambda_- = -2.40443629277172
+  [PASS] C3  mu_+ < 0   mu_+ = -2.05218943171735
+  [PASS] C4  D20 < 0 (dt20 < 0) and E20 > 0 (et20 > 0), c+ - c- > 0   D20 = -2.0936556382, E20 = 1.87776520897, c+ - c- = 0.364376421056
+  [PASS] C5  a > 0, w_o > 0, psi_o > 0   a = 1.17164441820539, w_o = 0.980194352057, psi_o = 0.765491212161
+  [PASS] C6  beta = nu exactly; nu > 0 (so nu + 3 >= 1)   nu = 1.01155190574451
+  [PASS] C7  a * w_o * q = 1 exactly
+  [PASS] C8  Lambda = w_o^2 q^3/psi_o = -mu D20^2/(E20 lam^2) exactly, and Lambda > 0   Lambda = 0.828628967249999, Lambda/a = 0.707235876665731
+  [PASS] C9  Dt20 = -1, Et20 = 1 exactly
+  [PASS] C10 nu equals the explicit formula (F.10)
+  [PASS] C11 lam, mu+, D_ij, E_ij equal EXACTLY the coefficients built by certify.py (the field whose K it certifies)
+      exact: lambda_- = (-172420/39601) + (54590/39601)*sqrt(2);  mu_+ = (-1520/3001) + (-3280/3001)*sqrt(2)
+      exact: Lambda = (52271828435841321216/147778955517919834001) + (49626235190736210048/147778955517919834001)*sqrt(2)
+      D: D20=-2.093655638  D11=-2.858529397  D02=0.4069939387  D30=-1.463843072  D21=-3.182842018  D12=-1.284343155  D03=0.3018856151
+      E: E20=1.877765209  E11=-2.127061343  E02=-3.812673167  E30=1.232686884  E21=0.3700577036  E12=-2.187284972  E03=-1.191885615
+--- case 2: d = 3, l = 1/10
+  [PASS] C1  0 < l < d
+  [PASS] C2  lambda_- < 0   lambda_- = -3.06191799080217
+  [PASS] C3  mu_+ < 0   mu_+ = -2.02242903509358
+  [PASS] C4  D20 < 0 (dt20 < 0) and E20 > 0 (et20 > 0), c+ - c- > 0   D20 = -2.94206811908, E20 = 2.38736282683, c+ - c- = 0.24028351951
+  [PASS] C5  a > 0, w_o > 0, psi_o > 0   a = 1.51398043524454, w_o = 0.687417474115, psi_o = 0.535976119917
+  [PASS] C6  beta = nu exactly; nu > 0 (so nu + 3 >= 1)   nu = 0.50897487507923
+  [PASS] C7  a * w_o * q = 1 exactly
+  [PASS] C8  Lambda = w_o^2 q^3/psi_o = -mu D20^2/(E20 lam^2) exactly, and Lambda > 0   Lambda = 0.782119660561641, Lambda/a = 0.51659826134762
+  [PASS] C9  Dt20 = -1, Et20 = 1 exactly
+  [PASS] C10 nu equals the explicit formula (F.10)
+  [PASS] C11 lam, mu+, D_ij, E_ij equal EXACTLY the coefficients built by certify.py (the field whose K it certifies)
+      exact: lambda_- = (-477930/89401) + (117890/89401)*sqrt(3);  mu_+ = (-1740/3481) + (-3060/3481)*sqrt(3)
+      exact: Lambda = (392722847742598016328/1106901956971876067761) + (273090681319665669576/1106901956971876067761)*sqrt(3)
+      D: D20=-2.942068119  D11=-2.825903263  D02=1.200736483  D30=-1.984168438  D21=-3.600734493  D12=-0.6432448278  D03=0.9155850574
+      E: E20=2.387362827  E11=-2.860657973  E02=-5.186313317  E30=1.397437221  E21=0.4248124935  E12=-2.735945954  E03=-1.705585057
+--- case 3: d = 5, l = 1/2
+  [PASS] C1  0 < l < d
+  [PASS] C2  lambda_- < 0   lambda_- = -3.66516763990362
+  [PASS] C3  mu_+ < 0   mu_+ = -1.62992412499988
+  [PASS] C4  D20 < 0 (dt20 < 0) and E20 > 0 (et20 > 0), c+ - c- > 0   D20 = -2.33697469984, E20 = 2.12445010855, c+ - c- = 0.786735159532
+  [PASS] C5  a > 0, w_o > 0, psi_o > 0   a = 2.24867377793055, w_o = 0.697450479508, psi_o = 0.40426493205
+  [PASS] C6  beta = nu exactly; nu > 0 (so nu + 3 >= 1)   nu = 0.139361088409068
+  [PASS] C7  a * w_o * q = 1 exactly
+  [PASS] C8  Lambda = w_o^2 q^3/psi_o = -mu D20^2/(E20 lam^2) exactly, and Lambda > 0   Lambda = 0.311918537589887, Lambda/a = 0.138712222578122
+  [PASS] C9  Dt20 = -1, Et20 = 1 exactly
+  [PASS] C10 nu equals the explicit formula (F.10)
+  [PASS] C11 lam, mu+, D_ij, E_ij equal EXACTLY the coefficients built by certify.py (the field whose K it certifies)
+      exact: lambda_- = (-3510/361) + (978/361)*sqrt(5);  mu_+ = (-10/29) + (-50/87)*sqrt(5)
+      exact: Lambda = (3897906925/26414823507) + (1941517985/26414823507)*sqrt(5)
+      D: D20=-2.3369747  D11=-2.87248207  D02=4.294734955  D30=-1.957614995  D21=-3.700112576  D12=2.689681945  D03=3.813227315
+      E: E20=2.124450109  E11=-5.355778245  E02=-7.757888991  E30=1.697568461  E21=-1.140550394  E12=-6.020298381  E03=-2.563227315
+--- case 4: d = 5, l = 4/9
+  [PASS] C1  0 < l < d
+  [PASS] C2  lambda_- < 0   lambda_- = -3.7627192472144
+  [PASS] C3  mu_+ < 0   mu_+ = -1.6541600755465
+  [PASS] C4  D20 < 0 (dt20 < 0) and E20 > 0 (et20 > 0), c+ - c- > 0   D20 = -2.48326032008, E20 = 2.21684946678, c+ - c- = 0.705334632029
+  [PASS] C5  a > 0, w_o > 0, psi_o > 0   a = 2.27470080002462, w_o = 0.666124313336, psi_o = 0.392454826366
+  [PASS] C6  beta = nu exactly; nu > 0 (so nu + 3 >= 1)   nu = 0.0443264558539088
+  [PASS] C7  a * w_o * q = 1 exactly
+  [PASS] C8  Lambda = w_o^2 q^3/psi_o = -mu D20^2/(E20 lam^2) exactly, and Lambda > 0   Lambda = 0.324999130448294, Lambda/a = 0.142875551125131
+  [PASS] C9  Dt20 = -1, Et20 = 1 exactly
+  [PASS] C10 nu equals the explicit formula (F.10)
+  [PASS] C11 lam, mu+, D_ij, E_ij equal EXACTLY the coefficients built by certify.py (the field whose K it certifies)
+      exact: lambda_- = (-1402155/151321) + (372429/151321)*sqrt(5);  mu_+ = (-1845/5191) + (-3015/5191)*sqrt(5)
+      exact: Lambda = (4954385258182339510825/32379129378236551006981) + (2490444695981021999905/32379129378236551006981)*sqrt(5)
+      D: D20=-2.48326032  D11=-2.723346361  D02=4.162071964  D30=-2.025468309  D21=-3.599619888  D12=2.564030393  D03=3.640685028
+      E: E20=2.216849467  E11=-5.390161755  E02=-7.859078466  E30=1.706105209  E21=-1.038767102  E12=-5.90774564  E03=-2.665376386
+--- case 5: d = 6, l = 1
+  [PASS] C1  0 < l < d
+  [PASS] C2  lambda_- < 0   lambda_- = -3.50891867128022
+  [PASS] C3  mu_+ < 0   mu_+ = -1.40800387080513
+  [PASS] C4  D20 < 0 (dt20 < 0) and E20 > 0 (et20 > 0), c+ - c- > 0   D20 = -1.7048398738, E20 = 1.68782216011, c+ - c- = 1.40332675624
+  [PASS] C5  a > 0, w_o > 0, psi_o > 0   a = 2.4921228869021, w_o = 0.825886285535, psi_o = 0.39725890083
+  [PASS] C6  beta = nu exactly; nu > 0 (so nu + 3 >= 1)   nu = 0.487447607145337
+  [PASS] C7  a * w_o * q = 1 exactly
+  [PASS] C8  Lambda = w_o^2 q^3/psi_o = -mu D20^2/(E20 lam^2) exactly, and Lambda > 0   Lambda = 0.196923591610144, Lambda/a = 0.0790184114295162
+  [PASS] C9  Dt20 = -1, Et20 = 1 exactly
+  [PASS] C10 nu equals the explicit formula (F.10)
+  [PASS] C11 lam, mu+, D_ij, E_ij equal EXACTLY the coefficients built by certify.py (the field whose K it certifies)
+      exact: lambda_- = (-438/25) + (143/25)*sqrt(6);  mu_+ = (-120/461) + (-216/461)*sqrt(6)
+      exact: Lambda = (356542881408000/3708467390285069) + (152579465808000/3708467390285069)*sqrt(6)
+      D: D20=-1.704839874  D11=-3.588559938  D02=7.125924134  D30=-1.694769613  D21=-4.41224733  D12=6.377772402  D03=7.125924134
+      E: E20=1.68782216  E11=-6.209910769  E02=-8.516842597  E30=1.670804446  E21=-2.451638911  E12=-8.217693477  E03=-2.125924134
+--- case 6: d = 7, l = 4/3
+  [PASS] C1  0 < l < d
+  [PASS] C2  lambda_- < 0   lambda_- = -3.6215706127875
+  [PASS] C3  mu_+ < 0   mu_+ = -1.29194414632063
+  [PASS] C4  D20 < 0 (dt20 < 0) and E20 > 0 (et20 > 0), c+ - c- > 0   D20 = -1.54036578442, E20 = 1.5538255162, c+ - c- = 1.76402892274
+  [PASS] C5  a > 0, w_o > 0, psi_o > 0   a = 2.80319441293303, w_o = 0.838725554274, psi_o = 0.359853032472
+  [PASS] C6  beta = nu exactly; nu > 0 (so nu + 3 >= 1)   nu = 0.460876265570815
+  [PASS] C7  a * w_o * q = 1 exactly
+  [PASS] C8  Lambda = w_o^2 q^3/psi_o = -mu D20^2/(E20 lam^2) exactly, and Lambda > 0   Lambda = 0.150416438425438, Lambda/a = 0.0536589391486604
+  [PASS] C9  Dt20 = -1, Et20 = 1 exactly
+  [PASS] C10 nu equals the explicit formula (F.10)
+  [PASS] C11 lam, mu+, D_ij, E_ij equal EXACTLY the coefficients built by certify.py (the field whose K it certifies)
+      exact: lambda_- = (-59997/2209) + (19653/2209)*sqrt(7);  mu_+ = (-238/1073) + (-434/1073)*sqrt(7)
+      exact: Lambda = (59977454341105603400/808002146935843719543) + (23267247599443216600/808002146935843719543)*sqrt(7)
+      D: D20=-1.540365784  D11=-3.888417224  D02=9.938529576  D30=-1.648490692  D21=-4.818836792  D12=10.52328902  D03=10.58183708
+      E: E20=1.553825516  E11=-7.088260472  E02=-9.548727988  E30=1.668733491  E21=-3.477789053  E12=-10.06237989  E03=-1.804059303
+--- case 7: d = 8, l = 2
+  [PASS] C1  0 < l < d
+  [PASS] C2  lambda_- < 0   lambda_- = -3.38982694473357
+  [PASS] C3  mu_+ < 0   mu_+ = -1.1452652472245
+  [PASS] C4  D20 < 0 (dt20 < 0) and E20 > 0 (et20 > 0), c+ - c- > 0   D20 = -1.16769889992, E20 = 1.26137407202, c+ - c- = 2.50769928141
+  [PASS] C5  a > 0, w_o > 0, psi_o > 0   a = 2.95986187736744, w_o = 0.980788152927, psi_o = 0.364956903824
+  [PASS] C6  beta = nu exactly; nu > 0 (so nu + 3 >= 1)   nu = 1.56575448203408
+  [PASS] C7  a * w_o * q = 1 exactly
+  [PASS] C8  Lambda = w_o^2 q^3/psi_o = -mu D20^2/(E20 lam^2) exactly, and Lambda > 0   Lambda = 0.107737990246718, Lambda/a = 0.0363996681975384
+  [PASS] C9  Dt20 = -1, Et20 = 1 exactly
+  [PASS] C10 nu equals the explicit formula (F.10)
+  [PASS] C11 lam, mu+, D_ij, E_ij equal EXACTLY the coefficients built by certify.py (the field whose K it certifies)
+      exact: lambda_- = (-84) + (57/2)*sqrt(8);  mu_+ = (-16/93) + (-32/93)*sqrt(8)
+      exact: Lambda = (834795520/15534546741) + (296583680/15534546741)*sqrt(8)
+      D: D20=-1.1676989  D11=-4.787881124  D02=14.18574922  D30=-1.439926788  D21=-6.231643111  D12=18.24525904  D03=16.74841968
+      E: E20=1.261374072  E11=-7.523748678  E02=-10.01417635  E30=1.59984031  E21=-4.747030433  E12=-12.38384611  E03=0.2515803185
+--- case 8: d = 9, l = 2
+  [PASS] C1  0 < l < d
+  [PASS] C2  lambda_- < 0   lambda_- = -3.84
+  [PASS] C3  mu_+ < 0   mu_+ = -1.125
+  [PASS] C4  D20 < 0 (dt20 < 0) and E20 > 0 (et20 > 0), c+ - c- > 0   D20 = -1.33269230769, E20 = 1.37174556213, c+ - c- = 2.46153846154
+  [PASS] C5  a > 0, w_o > 0, psi_o > 0   a = 3.41333333333333, w_o = 0.844155844156, psi_o = 0.301553914835
+  [PASS] C6  beta = nu exactly; nu > 0 (so nu + 3 >= 1)   nu = 0.365285508142651
+  [PASS] C7  a * w_o * q = 1 exactly
+  [PASS] C8  Lambda = w_o^2 q^3/psi_o = -mu D20^2/(E20 lam^2) exactly, and Lambda > 0   Lambda = 0.0987816535705349, Lambda/a = 0.0289399375694927
+  [PASS] C9  Dt20 = -1, Et20 = 1 exactly
+  [PASS] C10 nu equals the explicit formula (F.10)
+  [PASS] C11 lam, mu+, D_ij, E_ij equal EXACTLY the coefficients built by certify.py (the field whose K it certifies)
+      exact: lambda_- = (-96/25) + (0)*sqrt(9);  mu_+ = (-9/8) + (0)*sqrt(9)
+      exact: Lambda = (1819125/18415616) + (0)*sqrt(9)
+      D: D20=-1.332692308  D11=-4.45  D02=16.575  D30=-1.594674556  D21=-5.653846154  D12=21.5  D03=19.5
+      E: E20=1.371745562  E11=-8.688461538  E02=-11.575  E30=1.659763314  E21=-5.51183432  E12=-13.73076923  E03=-0.5
+--- case 9: d = 5, l = 3/5
+  [PASS] C1  0 < l < d
+  [PASS] C2  lambda_- < 0   lambda_- = -3.50122032200573
+  [PASS] C3  mu_+ < 0   mu_+ = -1.58804309894584
+  [PASS] C4  D20 < 0 (dt20 < 0) and E20 > 0 (et20 > 0), c+ - c- > 0   D20 = -2.09974596704, E20 = 1.97106277253, c+ - c- = 0.93037280938
+  [PASS] C5  a > 0, w_o > 0, psi_o > 0   a = 2.20473885395798, w_o = 0.756302487954, psi_o = 0.425771457286
+  [PASS] C6  beta = nu exactly; nu > 0 (so nu + 3 >= 1)   nu = 0.33762050196573
+  [PASS] C7  a * w_o * q = 1 exactly
+  [PASS] C8  Lambda = w_o^2 q^3/psi_o = -mu D20^2/(E20 lam^2) exactly, and Lambda > 0   Lambda = 0.289772027704155, Lambda/a = 0.131431451477327
+  [PASS] C9  Dt20 = -1, Et20 = 1 exactly
+  [PASS] C10 nu equals the explicit formula (F.10)
+  [PASS] C11 lam, mu+, D_ij, E_ij equal EXACTLY the coefficients built by certify.py (the field whose K it certifies)
+      exact: lambda_- = (-17975/1682) + (5405/1682)*sqrt(5);  mu_+ = (-275/842) + (-475/842)*sqrt(5)
+      exact: Lambda = (1250182804543750/9045485711375221) + (613105659311530/9045485711375221)*sqrt(5)
+      D: D20=-2.099745967  D11=-3.121388541  D02=4.529617419  D30=-1.841984854  D21=-3.892822989  D12=2.942133145  D03=4.127377715
+      E: E20=1.971062773  E11=-5.292593255  E02=-7.582660243  E30=1.678772335  E21=-1.309819376  E12=-6.221562991  E03=-2.367377715
+  (part C: 0.6 s)
+=== Part D: ball arithmetic, prec = 1600 bits, theta_k for k <= 450
+--- case 1: d = 2, l = 1/10
+  [PASS] D1  Psi~_m (paper: (5.16) then Psi~ = x M Theta) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 6.48e-478; every difference ball contains 0
+  [PASS] D2  (-1)^k w_k = Lambda * sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 8.29e-478
+  [PASS] D2b Lambda t_(k+3) = sum_j M_j (-a)^j [(-1)^(k-j) w_(k-j)] Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 8.29e-478
+  [PASS] D3  partial sums of (7.23), (1/a) sum_{j<=k} (-1)^j a^j g_j/Gamma(nu+j+3), equal (-1)^k w_k for all k
+      a = 1.17164441821  nu = 1.01155190574  xi(0) = N_1 = 1.07193147802  predicted first-order constant -a*xi(0) = -1.255922533
+      k =   25   (-1)^k w_k = +2.379038339364e-01   Lambda t_(k+3) = +2.484632674051e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.19229972
+      k =   50   (-1)^k w_k = +2.471700063684e-01   Lambda t_(k+3) = +2.530000879967e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.22203116
+      k =  100   (-1)^k w_k = +2.521797561205e-01   Lambda t_(k+3) = +2.552481074944e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.23841752
+      k =  200   (-1)^k w_k = +2.547959921317e-01   Lambda t_(k+3) = +2.563707480129e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.24702476
+      k =  400   (-1)^k w_k = +2.561342412598e-01   Lambda t_(k+3) = +2.569320656207e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.25143662
+      k =  450   (-1)^k w_k = +2.562842193500e-01   Lambda t_(k+3) = +2.569944396685e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.25193137
+  [PASS] D4  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   k*deviation: 25: 1.591, 50: 1.695, 100: 1.751, 200: 1.78, 400: 1.794, 450: 1.796
+      S(7.23) at k = 450: +2.562842193500e-01;  extrapolated (uncertified): +2.574934952456e-01;  /a: +2.197710254447e-01
+      K enclosure of certify.py (Theorem 1, N = 12000): [0.310563083281228, 0.310884594185854]
+      Lambda * K     in [+2.573415669639e-01, +2.576079802156e-01]   (S_infty, normalisation (7.23))
+      (Lambda/a) * K in [+2.196413544634e-01, +2.198687385119e-01]   (S_infty, normalisation Appendix I)
+  [PASS] D5  the extrapolated value of (-1)^k w_k lies in Lambda * [K enclosure of certify.py]; the enclosure excludes 0
+      second-order enclosure of certify.py: K in [0.310746393580959457, 0.310746459866991454];  (Lambda/a) K in [+2.19770998084944e-01, +2.19771044964804e-01]
+  [PASS] D1c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+      reading B: (G.5) as printed: extrapolated (uncertified) S(7.23) = +2.5754316881e-01,  /a = +2.1981342189e-01
+      reading C0: dt21 as printed in (F.2), M12 = -: extrapolated (uncertified) S(7.23) = +1.9907136377e-01,  /a = +1.6990766198e-01
+  [PASS] D6  reading C0 (modified coefficient D21 := D12): identity D2 holds for the modified vector field as well
+      reading C: (G.5) and (F.2) as printed: extrapolated (uncertified) S(7.23) = +1.9911537511e-01,  /a = +1.6994522571e-01
+      time 3.5 s
+--- case 2: d = 3, l = 1/10
+  [PASS] D1  Psi~_m (paper: (5.16) then Psi~ = x M Theta) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 6.82e-478; every difference ball contains 0
+  [PASS] D2  (-1)^k w_k = Lambda * sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 8.19e-478
+  [PASS] D2b Lambda t_(k+3) = sum_j M_j (-a)^j [(-1)^(k-j) w_(k-j)] Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 8.05e-478
+  [PASS] D3  partial sums of (7.23), (1/a) sum_{j<=k} (-1)^j a^j g_j/Gamma(nu+j+3), equal (-1)^k w_k for all k
+      a = 1.51398043524  nu = 0.508974875079  xi(0) = N_1 = 0.753566273453  predicted first-order constant -a*xi(0) = -1.140884595
+      k =   25   (-1)^k w_k = +2.587332646479e-01   Lambda t_(k+3) = +2.695222900144e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.10156256
+      k =   50   (-1)^k w_k = +2.647404895526e-01   Lambda t_(k+3) = +2.705111810509e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.12022600
+      k =  100   (-1)^k w_k = +2.679514844165e-01   Lambda t_(k+3) = +2.709388829941e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.13029112
+      k =  200   (-1)^k w_k = +2.696168424336e-01   Lambda t_(k+3) = +2.711371727317e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.13551982
+      k =  400   (-1)^k w_k = +2.704655210134e-01   Lambda t_(k+3) = +2.712324914094e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.13818494
+      k =  450   (-1)^k w_k = +2.705604965145e-01   Lambda t_(k+3) = +2.712429256272e-01   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -1.13848318
+  [PASS] D4  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   k*deviation: 25: 0.9831, 50: 1.033, 100: 1.059, 200: 1.073, 400: 1.08, 450: 1.081
+      S(7.23) at k = 450: +2.705604965145e-01;  extrapolated (uncertified): +2.713252730181e-01;  /a: +1.792131963543e-01
+      K enclosure of certify.py (Theorem 1, N = 12000): [0.346792121215992, 0.347020434634890]
+      Lambda * K     in [+2.712329361303e-01, +2.714115045452e-01]   (S_infty, normalisation (7.23))
+      (Lambda/a) * K in [+1.791522068689e-01, +1.792701531848e-01]   (S_infty, normalisation Appendix I)
+  [PASS] D5  the extrapolated value of (-1)^k w_k lies in Lambda * [K enclosure of certify.py]; the enclosure excludes 0
+      second-order enclosure of certify.py: K in [0.346910161868427602, 0.346910194925797999];  (Lambda/a) K in [+1.79213186465051e-01, +1.79213203542431e-01]
+  [PASS] D1c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+      reading B: (G.5) as printed: extrapolated (uncertified) S(7.23) = +2.7138654412e-01,  /a = +1.7925366656e-01
+      reading C0: dt21 as printed in (F.2), M12 = -: extrapolated (uncertified) S(7.23) = +1.9603612780e-01,  /a = +1.2948392412e-01
+  [PASS] D6  reading C0 (modified coefficient D21 := D12): identity D2 holds for the modified vector field as well
+      reading C: (G.5) and (F.2) as printed: extrapolated (uncertified) S(7.23) = +1.9609008271e-01,  /a = +1.2951956191e-01
+      time 3.5 s
+--- case 3: d = 5, l = 1/2
+  [PASS] D1  Psi~_m (paper: (5.16) then Psi~ = x M Theta) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 1.51e-476; every difference ball contains 0
+  [PASS] D2  (-1)^k w_k = Lambda * sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 1.53e-476
+  [PASS] D2b Lambda t_(k+3) = sum_j M_j (-a)^j [(-1)^(k-j) w_(k-j)] Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 1.52e-476
+  [PASS] D3  partial sums of (7.23), (1/a) sum_{j<=k} (-1)^j a^j g_j/Gamma(nu+j+3), equal (-1)^k w_k for all k
+      a = 2.24867377793  nu = 0.139361088409  xi(0) = N_1 = 1.85279736806  predicted first-order constant -a*xi(0) = -4.166336857
+      k =   25   (-1)^k w_k = +1.789469050817e-03   Lambda t_(k+3) = +2.087795703758e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -3.85982835
+      k =   50   (-1)^k w_k = +1.819577860619e-03   Lambda t_(k+3) = +1.971184789034e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.00531919
+      k =  100   (-1)^k w_k = +1.836931479088e-03   Lambda t_(k+3) = +1.913457695182e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.08368753
+      k =  200   (-1)^k w_k = +1.846234670277e-03   Lambda t_(k+3) = +1.884692878218e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.12445022
+      k =  400   (-1)^k w_k = +1.851050168393e-03   Lambda t_(k+3) = +1.870329885913e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.14524955
+      k =  450   (-1)^k w_k = +1.851592110310e-03   Lambda t_(k+3) = +1.868734703796e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.14757824
+  [PASS] D4  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   k*deviation: 25: 7.663, 50: 8.051, 100: 8.265, 200: 8.377, 400: 8.435, 450: 8.441
+      S(7.23) at k = 450: +1.851592110310e-03;  extrapolated (uncertified): +1.855977905964e-03;  /a: +8.253655662195e-04
+      K enclosure of certify.py (Theorem 1, N = 12000): [0.00594839840359911, 0.00595507021902343]
+      Lambda * K     in [+1.855415731044e-03, +1.857496793971e-03]   (S_infty, normalisation (7.23))
+      (Lambda/a) * K in [+8.251155633409e-04, +8.260410256921e-04]   (S_infty, normalisation Appendix I)
+  [PASS] D5  the extrapolated value of (-1)^k w_k lies in Lambda * [K enclosure of certify.py]; the enclosure excludes 0
+      second-order enclosure of certify.py: K in [0.00595019999115604936, 0.00595020202347715937];  (Lambda/a) K in [+8.25365465557573e-04, +8.25365747465354e-04]
+  [PASS] D1c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+      reading B: (G.5) as printed: extrapolated (uncertified) S(7.23) = +1.8777941827e-03,  /a = +8.3506740778e-04
+      reading C0: dt21 as printed in (F.2), M12 = -: extrapolated (uncertified) S(7.23) = -2.8102912146e-02,  /a = -1.2497549632e-02
+  [PASS] D6  reading C0 (modified coefficient D21 := D12): identity D2 holds for the modified vector field as well
+      reading C: (G.5) and (F.2) as printed: extrapolated (uncertified) S(7.23) = -2.8094627214e-02,  /a = -1.2493865269e-02
+      time 3.4 s
+--- case 4: d = 5, l = 4/9
+  [PASS] D1  Psi~_m (paper: (5.16) then Psi~ = x M Theta) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 6.03e-477; every difference ball contains 0
+  [PASS] D2  (-1)^k w_k = Lambda * sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 6.24e-477
+  [PASS] D2b Lambda t_(k+3) = sum_j M_j (-a)^j [(-1)^(k-j) w_(k-j)] Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 6.22e-477
+  [PASS] D3  partial sums of (7.23), (1/a) sum_{j<=k} (-1)^j a^j g_j/Gamma(nu+j+3), equal (-1)^k w_k for all k
+      a = 2.27470080002  nu = 0.0443264558539  xi(0) = N_1 = 1.67032417941  predicted first-order constant -a*xi(0) = -3.799487747
+      k =   25   (-1)^k w_k = +3.992328333785e-03   Lambda t_(k+3) = +4.598462129251e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -3.54934017
+      k =   50   (-1)^k w_k = +4.053217510129e-03   Lambda t_(k+3) = +4.360971499656e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -3.66872593
+      k =  100   (-1)^k w_k = +4.088294333424e-03   Lambda t_(k+3) = +4.243557170163e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -3.73254717
+      k =  200   (-1)^k w_k = +4.107083384870e-03   Lambda t_(k+3) = +4.185088612227e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -3.76560928
+      k =  400   (-1)^k w_k = +4.116803675757e-03   Lambda t_(k+3) = +4.155903215608e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -3.78244411
+      k =  450   (-1)^k w_k = +4.117897367750e-03   Lambda t_(k+3) = +4.152662215348e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -3.78432745
+  [PASS] D4  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   k*deviation: 25: 6.254, 50: 6.538, 100: 6.694, 200: 6.776, 400: 6.817, 450: 6.822
+      S(7.23) at k = 450: +4.117897367750e-03;  extrapolated (uncertified): +4.126746465237e-03;  /a: +1.814193086490e-03
+      K enclosure of certify.py (Theorem 1, N = 12000): [0.0126943220996337, 0.0127070884413237]
+      Lambda * K     in [+4.125643643989e-03, +4.129792693982e-03]   (S_infty, normalisation (7.23))
+      (Lambda/a) * K in [+1.813708266139e-03, +1.815532264256e-03]   (S_infty, normalisation Appendix I)
+  [PASS] D5  the extrapolated value of (-1)^k w_k lies in Lambda * [K enclosure of certify.py]; the enclosure excludes 0
+      second-order enclosure of certify.py: K in [0.0126977141399386081, 0.0126977177763528681];  (Lambda/a) K in [+1.81419290577310e-03, +1.81419342532779e-03]
+  [PASS] D1c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+      reading B: (G.5) as printed: extrapolated (uncertified) S(7.23) = +4.1548985470e-03,  /a = +1.8265692556e-03
+      reading C0: dt21 as printed in (F.2), M12 = -: extrapolated (uncertified) S(7.23) = -3.3276448717e-02,  /a = -1.4628934371e-02
+  [PASS] D6  reading C0 (modified coefficient D21 := D12): identity D2 holds for the modified vector field as well
+      reading C: (G.5) and (F.2) as printed: extrapolated (uncertified) S(7.23) = -3.3264033128e-02,  /a = -1.4623476251e-02
+      time 3.5 s
+--- case 5: d = 6, l = 1
+  [PASS] D1  Psi~_m (paper: (5.16) then Psi~ = x M Theta) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 1.63e-476; every difference ball contains 0
+  [PASS] D2  (-1)^k w_k = Lambda * sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 1.67e-476
+  [PASS] D2b Lambda t_(k+3) = sum_j M_j (-a)^j [(-1)^(k-j) w_(k-j)] Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 1.67e-476
+  [PASS] D3  partial sums of (7.23), (1/a) sum_{j<=k} (-1)^j a^j g_j/Gamma(nu+j+3), equal (-1)^k w_k for all k
+      a = 2.4921228869  nu = 0.487447607145  xi(0) = N_1 = 3.82000442112  predicted first-order constant -a*xi(0) = -9.519920446
+      k =   25   (-1)^k w_k = -7.956533421542e-03   Lambda t_(k+3) = -1.123807421813e-02   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -7.92792520
+      k =   50   (-1)^k w_k = -8.044845531849e-03   Lambda t_(k+3) = -9.638333996589e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -8.64952783
+      k =  100   (-1)^k w_k = -8.099645230804e-03   Lambda t_(k+3) = -8.886087617685e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -9.06281173
+      k =  200   (-1)^k w_k = -8.130016629379e-03   Lambda t_(k+3) = -8.520837112117e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -9.28539775
+      k =  400   (-1)^k w_k = -8.145990407989e-03   Lambda t_(k+3) = -8.340821623996e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -9.40109992
+      k =  450   (-1)^k w_k = -8.147798592452e-03   Lambda t_(k+3) = -8.320925472080e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -9.41414565
+  [PASS] D4  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   k*deviation: 25: 39.8, 50: 43.52, 100: 45.71, 200: 46.9, 400: 47.53, 450: 47.6
+      S(7.23) at k = 450: -8.147798592452e-03;  extrapolated (uncertified): -8.162508261764e-03;  /a: -3.275323341663e-03
+      K enclosure of certify.py (Theorem 1, N = 12000): [-0.0415241927329543, -0.0414361708885772]
+      Lambda * K     in [-8.177093171761e-03, -8.159759593874e-03]   (S_infty, normalisation (7.23))
+      (Lambda/a) * K in [-3.281175745673e-03, -3.274220399315e-03]   (S_infty, normalisation Appendix I)
+  [PASS] D5  the extrapolated value of (-1)^k w_k lies in Lambda * [K enclosure of certify.py]; the enclosure excludes 0
+      second-order enclosure of certify.py: K in [-0.0414501688792370260, -0.0414501109044067562];  (Lambda/a) K in [-3.27532649832249e-03, -3.27532191724347e-03]
+  [PASS] D1c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+      reading B: (G.5) as printed: extrapolated (uncertified) S(7.23) = -8.1625044032e-03,  /a = -3.2753217934e-03
+      reading C0: dt21 as printed in (F.2), M12 = -: extrapolated (uncertified) S(7.23) = +3.0287546408e-03,  /a = +1.2153311768e-03
+  [PASS] D6  reading C0 (modified coefficient D21 := D12): identity D2 holds for the modified vector field as well
+      reading C: (G.5) and (F.2) as printed: extrapolated (uncertified) S(7.23) = +3.0287378007e-03,  /a = +1.2153244194e-03
+      time 3.4 s
+--- case 6: d = 7, l = 4/3
+  [PASS] D1  Psi~_m (paper: (5.16) then Psi~ = x M Theta) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 5.55e-475; every difference ball contains 0
+  [PASS] D2  (-1)^k w_k = Lambda * sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 1.70e-474
+  [PASS] D2b Lambda t_(k+3) = sum_j M_j (-a)^j [(-1)^(k-j) w_(k-j)] Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 5.55e-475
+  [PASS] D3  partial sums of (7.23), (1/a) sum_{j<=k} (-1)^j a^j g_j/Gamma(nu+j+3), equal (-1)^k w_k for all k
+      a = 2.80319441293  nu = 0.460876265571  xi(0) = N_1 = 5.06596588262  predicted first-order constant -a*xi(0) = -14.20088726
+      k =   25   (-1)^k w_k = -7.547053943955e-04   Lambda t_(k+3) = -1.264101858646e-03   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -10.84568552
+      k =   50   (-1)^k w_k = -7.515578833498e-04   Lambda t_(k+3) = -9.838963160317e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -12.32253353
+      k =  100   (-1)^k w_k = -7.500336897836e-04   Lambda t_(k+3) = -8.611266941833e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -13.20015941
+      k =  200   (-1)^k w_k = -7.492872284268e-04   Lambda t_(k+3) = -8.036191323358e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -13.68336666
+      k =  400   (-1)^k w_k = -7.489179360614e-04   Lambda t_(k+3) = -7.757865232653e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -13.93758859
+      k =  450   (-1)^k w_k = -7.488770631033e-04   Lambda t_(k+3) = -7.727311043494e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -13.96638613
+  [PASS] D4  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   k*deviation: 25: 83.88, 50: 93.92, 100: 100.1, 200: 103.5, 400: 105.3, 450: 105.5
+      S(7.23) at k = 450: -7.488770631033e-04;  extrapolated (uncertified): -7.485512082553e-04;  /a: -2.670350671369e-04
+      K enclosure of certify.py (Theorem 1, N = 12000): [-0.00498905240192910, -0.00497594596296630]
+      Lambda * K     in [-7.504354934255e-04, -7.484640695374e-04]   (S_infty, normalisation (7.23))
+      (Lambda/a) * K in [-2.677072592475e-04, -2.670039816309e-04]   (S_infty, normalisation Appendix I)
+  [PASS] D5  the extrapolated value of (-1)^k w_k lies in Lambda * [K enclosure of certify.py]; the enclosure excludes 0
+      second-order enclosure of certify.py: K in [-0.00497653507045470178, -0.00497652225749334320];  (Lambda/a) K in [-2.67035592516706e-04, -2.67034904986786e-04]
+  [PASS] D1c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+      reading B: (G.5) as printed: extrapolated (uncertified) S(7.23) = -7.4872864557e-04,  /a = -2.6709836539e-04
+      reading C0: dt21 as printed in (F.2), M12 = -: extrapolated (uncertified) S(7.23) = -3.1958377231e-04,  /a = -1.1400699532e-04
+  [PASS] D6  reading C0 (modified coefficient D21 := D12): identity D2 holds for the modified vector field as well
+      reading C: (G.5) and (F.2) as printed: extrapolated (uncertified) S(7.23) = -3.1983088019e-04,  /a = -1.1409514756e-04
+      time 3.3 s
+--- case 7: d = 8, l = 2
+  [PASS] D1  Psi~_m (paper: (5.16) then Psi~ = x M Theta) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 5.00e-471; every difference ball contains 0
+  [PASS] D2  (-1)^k w_k = Lambda * sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 5.00e-471
+  [PASS] D2b Lambda t_(k+3) = sum_j M_j (-a)^j [(-1)^(k-j) w_(k-j)] Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 5.00e-471
+  [PASS] D3  partial sums of (7.23), (1/a) sum_{j<=k} (-1)^j a^j g_j/Gamma(nu+j+3), equal (-1)^k w_k for all k
+      a = 2.95986187737  nu = 1.56575448203  xi(0) = N_1 = 10.6260830553  predicted first-order constant -a*xi(0) = -31.45173814
+      k =   25   (-1)^k w_k = +7.892313922436e-05   Lambda t_(k+3) = +2.297590643757e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -17.98625634
+      k =   50   (-1)^k w_k = +7.562057990782e-05   Lambda t_(k+3) = +1.342544025891e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -23.12083640
+      k =  100   (-1)^k w_k = +7.365363146263e-05   Lambda t_(k+3) = +9.937478636921e-05   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -26.72094902
+      k =  200   (-1)^k w_k = +7.256720795969e-05   Lambda t_(k+3) = +8.459265016231e-05   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -28.91431612
+      k =  400   (-1)^k w_k = +7.199567967209e-05   Lambda t_(k+3) = +7.780694205436e-05   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -30.13521075
+      k =  450   (-1)^k w_k = +7.193095660982e-05   Lambda t_(k+3) = +7.707688413842e-05   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -30.27657316
+  [PASS] D4  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   k*deviation: 25: 336.6, 50: 416.5, 100: 473.1, 200: 507.5, 400: 526.6, 450: 528.8
+      S(7.23) at k = 450: +7.193095660982e-05;  extrapolated (uncertified): +7.140411389616e-05;  /a: +2.412413715726e-05
+      K enclosure of certify.py (Theorem 1, N = 12000): [0.000662735143865764, 0.000666630331815327]
+      Lambda * K     in [+7.140175246403e-05, +7.182141218922e-05]   (S_infty, normalisation (7.23))
+      (Lambda/a) * K in [+2.412333933880e-05, +2.426512288926e-05]   (S_infty, normalisation Appendix I)
+  [PASS] D5  the extrapolated value of (-1)^k w_k lies in Lambda * [K enclosure of certify.py]; the enclosure excludes 0
+      second-order enclosure of certify.py: K in [0.000662755734992970247, 0.000662763320178783033];  (Lambda/a) K in [+2.41240888497584e-05, +2.41243649480081e-05]
+  [PASS] D1c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+      reading B: (G.5) as printed: extrapolated (uncertified) S(7.23) = +7.1423460903e-05,  /a = +2.4130673613e-05
+      reading C0: dt21 as printed in (F.2), M12 = -: extrapolated (uncertified) S(7.23) = +1.4325364013e-05,  /a = +4.8398758478e-06
+  [PASS] D6  reading C0 (modified coefficient D21 := D12): identity D2 holds for the modified vector field as well
+      reading C: (G.5) and (F.2) as printed: extrapolated (uncertified) S(7.23) = +1.4324859844e-05,  /a = +4.8397055124e-06
+      time 3.3 s
+--- case 8: d = 9, l = 2
+  [PASS] D1  Psi~_m (paper: (5.16) then Psi~ = x M Theta) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 9.26e-472; every difference ball contains 0
+  [PASS] D2  (-1)^k w_k = Lambda * sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 9.26e-472
+  [PASS] D2b Lambda t_(k+3) = sum_j M_j (-a)^j [(-1)^(k-j) w_(k-j)] Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 9.26e-472
+  [PASS] D3  partial sums of (7.23), (1/a) sum_{j<=k} (-1)^j a^j g_j/Gamma(nu+j+3), equal (-1)^k w_k for all k
+      a = 3.41333333333  nu = 0.365285508143  xi(0) = N_1 = 7.62669726258  predicted first-order constant -a*xi(0) = -26.03245999
+      k =   25   (-1)^k w_k = +3.223297084791e-04   Lambda t_(k+3) = +8.341609994098e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -16.12951958
+      k =   50   (-1)^k w_k = +3.083039302200e-04   Lambda t_(k+3) = +5.050090223464e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -20.18004173
+      k =  100   (-1)^k w_k = +2.996835740903e-04   Lambda t_(k+3) = +3.859040347085e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -22.80710989
+      k =  200   (-1)^k w_k = +2.949618111348e-04   Lambda t_(k+3) = +3.353080152851e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -24.33229602
+      k =  400   (-1)^k w_k = +2.924955880892e-04   Lambda t_(k+3) = +3.120079968379e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -25.15860734
+      k =  450   (-1)^k w_k = +2.922171673105e-04   Lambda t_(k+3) = +3.094973368270e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -25.25327885
+  [PASS] D4  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   k*deviation: 25: 247.6, 50: 292.6, 100: 322.5, 200: 340, 400: 349.5, 450: 350.6
+      S(7.23) at k = 450: +2.922171673105e-04;  extrapolated (uncertified): +2.899578237721e-04;  /a: +8.494858118324e-05
+      K enclosure of certify.py (Theorem 1, N = 12000): [0.00293527046901953, 0.00294990108480875]
+      Lambda * K     in [+2.899508706017e-04, +2.913961070318e-04]   (S_infty, normalisation (7.23))
+      (Lambda/a) * K in [+8.494654412177e-05, +8.536995323177e-05]   (S_infty, normalisation Appendix I)
+  [PASS] D5  the extrapolated value of (-1)^k w_k lies in Lambda * [K enclosure of certify.py]; the enclosure excludes 0
+      second-order enclosure of certify.py: K in [0.00293533657168154605, 0.00293536137542105280];  (Lambda/a) K in [+8.49484571299101e-05, +8.49491749485878e-05]
+  [PASS] D1c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+      reading B: (G.5) as printed: extrapolated (uncertified) S(7.23) = +2.8917800667e-04,  /a = +8.4720119140e-05
+      reading C0: dt21 as printed in (F.2), M12 = -: extrapolated (uncertified) S(7.23) = +1.5342702029e-04,  /a = +4.4949322351e-05
+  [PASS] D6  reading C0 (modified coefficient D21 := D12): identity D2 holds for the modified vector field as well
+      reading C: (G.5) and (F.2) as printed: extrapolated (uncertified) S(7.23) = +1.5344015053e-04,  /a = +4.4953169101e-05
+      time 3.3 s
+--- case 9: d = 5, l = 3/5
+  [PASS] D1  Psi~_m (paper: (5.16) then Psi~ = x M Theta) = (-1)^(m+1) c_(m+2) w_o^(m+1)/psi_o (curve), 1 <= m <= 450   max relative width of the difference 6.24e-476; every difference ball contains 0
+  [PASS] D2  (-1)^k w_k = Lambda * sum_j N_j (-a)^j t_(k+3-j) Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 2.06e-475
+  [PASS] D2b Lambda t_(k+3) = sum_j M_j (-a)^j [(-1)^(k-j) w_(k-j)] Gamma(nu+k+3-j)/Gamma(nu+k+3), 0 <= k <= 450   max relative width 6.26e-476
+  [PASS] D3  partial sums of (7.23), (1/a) sum_{j<=k} (-1)^j a^j g_j/Gamma(nu+j+3), equal (-1)^k w_k for all k
+      a = 2.20473885396  nu = 0.337620501966  xi(0) = N_1 = 2.26469717681  predicted first-order constant -a*xi(0) = -4.993065858
+      k =   25   (-1)^k w_k = -5.724265754039e-04   Lambda t_(k+3) = -6.871582354501e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.53938525
+      k =   50   (-1)^k w_k = -5.836248202332e-04   Lambda t_(k+3) = -6.420001838000e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.75213683
+      k =  100   (-1)^k w_k = -5.901065423670e-04   Lambda t_(k+3) = -6.195941979060e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.86866477
+      k =  200   (-1)^k w_k = -5.935920473988e-04   Lambda t_(k+3) = -6.084171001571e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.92982391
+      k =  400   (-1)^k w_k = -5.953993850916e-04   Lambda t_(k+3) = -6.028330193385e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.96117698
+      k =  450   (-1)^k w_k = -5.956029248776e-04   Lambda t_(k+3) = -6.022127142215e-04   [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) = -4.96469344
+  [PASS] D4  rate: [(-1)^k w_k - Lambda t_(k+3)] (nu+k+2)/(Lambda t_(k+2)) -> -a xi(0) with deviation O(1/k)   k*deviation: 25: 11.34, 50: 12.05, 100: 12.44, 200: 12.65, 400: 12.76, 450: 12.77
+      S(7.23) at k = 450: -5.956029248776e-04;  extrapolated (uncertified): -5.972511790611e-04;  /a: -2.708942957072e-04
+      K enclosure of certify.py (Theorem 1, N = 12000): [-0.00206316869915293, -0.00206032977181236]
+      Lambda * K     in [-5.978485774535e-04, -5.970259357130e-04]   (S_infty, normalisation (7.23))
+      (Lambda/a) * K in [-2.711652567739e-04, -2.707921324296e-04]   (S_infty, normalisation Appendix I)
+  [PASS] D5  the extrapolated value of (-1)^k w_k lies in Lambda * [K enclosure of certify.py]; the enclosure excludes 0
+      second-order enclosure of certify.py: K in [-0.00206110770736778887, -0.00206110671738563359];  (Lambda/a) K in [-2.70894377630455e-04, -2.70894247515662e-04]
+  [PASS] D1c control: with M12 = +Et03 x^2 the series of (5.4) is NOT the transform of the curve   first index with a difference ball excluding 0: m = 7
+      reading B: (G.5) as printed: extrapolated (uncertified) S(7.23) = -5.8472588874e-04,  /a = -2.6521321910e-04
+      reading C0: dt21 as printed in (F.2), M12 = -: extrapolated (uncertified) S(7.23) = -1.8235695615e-02,  /a = -8.2711363217e-03
+  [PASS] D6  reading C0 (modified coefficient D21 := D12): identity D2 holds for the modified vector field as well
+      reading C: (G.5) and (F.2) as printed: extrapolated (uncertified) S(7.23) = -1.8232376483e-02,  /a = -8.2696308680e-03
+      time 3.4 s
+=== summary (reading A = M12 as in (4.35), dt21 as on page 35)
+case  (d, l)       a            nu           Lambda        Lambda/a      S(7.23) extrap.   S(App. I) extrap.  printed App. I
+  1   (2, 1/10)  1.171644418  1.011551906  0.828628967  0.707235877  +2.574934952e-01  +2.197710254e-01   0.1236
+  2   (3, 1/10)  1.513980435  0.508974875  0.782119661  0.516598261  +2.713252730e-01  +1.792131964e-01   0.0948
+  3   (5,  1/2)  2.248673778  0.139361088  0.311918538  0.138712223  +1.855977906e-03  +8.253655662e-04   -0.0098
+  4   (5,  4/9)  2.274700800  0.044326456  0.324999130  0.142875551  +4.126746465e-03  +1.814193086e-03   -0.0119
+  5   (6,    1)  2.492122887  0.487447607  0.196923592  0.079018411  -8.162508262e-03  -3.275323342e-03   0.0012
+  6   (7,  4/3)  2.803194413  0.460876266  0.150416438  0.053658939  -7.485512083e-04  -2.670350671e-04   -0.0006
+  7   (8,    2)  2.959861877  1.565754482  0.107737990  0.036399668  +7.140411390e-05  +2.412413716e-05   6.1871e-6
+  8   (9,    2)  3.413333333  0.365285508  0.098781654  0.028939938  +2.899578238e-04  +8.494858118e-05   -0.00024
+  9   (5,  3/5)  2.204738854  0.337620502  0.289772028  0.131431451  -5.972511791e-04  -2.708942957e-04   n/a
+=== enclosures  Lambda*K and (Lambda/a)*K  from the K enclosures of certify.py (Theorem 1, N = 12000)
+  1   (2, 1/10)  S(7.23) in [+2.573415670e-01, +2.576079802e-01]   S(App. I) in [+2.196413545e-01, +2.198687385e-01]
+  2   (3, 1/10)  S(7.23) in [+2.712329361e-01, +2.714115045e-01]   S(App. I) in [+1.791522069e-01, +1.792701532e-01]
+  3   (5,  1/2)  S(7.23) in [+1.855415731e-03, +1.857496794e-03]   S(App. I) in [+8.251155633e-04, +8.260410257e-04]
+  4   (5,  4/9)  S(7.23) in [+4.125643644e-03, +4.129792694e-03]   S(App. I) in [+1.813708266e-03, +1.815532264e-03]
+  5   (6,    1)  S(7.23) in [-8.177093172e-03, -8.159759594e-03]   S(App. I) in [-3.281175746e-03, -3.274220399e-03]
+  6   (7,  4/3)  S(7.23) in [-7.504354934e-04, -7.484640695e-04]   S(App. I) in [-2.677072592e-04, -2.670039816e-04]
+  7   (8,    2)  S(7.23) in [+7.140175246e-05, +7.182141219e-05]   S(App. I) in [+2.412333934e-05, +2.426512289e-05]
+  8   (9,    2)  S(7.23) in [+2.899508706e-04, +2.913961070e-04]   S(App. I) in [+8.494654412e-05, +8.536995323e-05]
+  9   (5,  3/5)  S(7.23) in [-5.978485775e-04, -5.970259357e-04]   S(App. I) in [-2.711652568e-04, -2.707921324e-04]
+=== other readings, extrapolated, uncertified: S(7.23) | S(App. I)
+  1   (2, 1/10)  B: +2.575432e-01 | +2.198134e-01   C0: +1.990714e-01 | +1.699077e-01   C: +1.991154e-01 | +1.699452e-01
+  2   (3, 1/10)  B: +2.713865e-01 | +1.792537e-01   C0: +1.960361e-01 | +1.294839e-01   C: +1.960901e-01 | +1.295196e-01
+  3   (5,  1/2)  B: +1.877794e-03 | +8.350674e-04   C0: -2.810291e-02 | -1.249755e-02   C: -2.809463e-02 | -1.249387e-02
+  4   (5,  4/9)  B: +4.154899e-03 | +1.826569e-03   C0: -3.327645e-02 | -1.462893e-02   C: -3.326403e-02 | -1.462348e-02
+  5   (6,    1)  B: -8.162504e-03 | -3.275322e-03   C0: +3.028755e-03 | +1.215331e-03   C: +3.028738e-03 | +1.215324e-03
+  6   (7,  4/3)  B: -7.487286e-04 | -2.670984e-04   C0: -3.195838e-04 | -1.140070e-04   C: -3.198309e-04 | -1.140951e-04
+  7   (8,    2)  B: +7.142346e-05 | +2.413067e-05   C0: +1.432536e-05 | +4.839876e-06   C: +1.432486e-05 | +4.839706e-06
+  8   (9,    2)  B: +2.891780e-04 | +8.472012e-05   C0: +1.534270e-04 | +4.494932e-05   C: +1.534402e-04 | +4.495317e-05
+  9   (5,  3/5)  B: -5.847259e-04 | -2.652132e-04   C0: -1.823570e-02 | -8.271136e-03   C: -1.823238e-02 | -8.269631e-03
+  (part D: 30.7 s)
+checks run: 232   failed: 0   total time 40.3 s
+ALL CHECKS PASSED

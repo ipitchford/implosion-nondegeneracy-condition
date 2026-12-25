@@ -1,0 +1,196 @@
+% Section: the certificate and how to read it
+\section{The certificate and how to read it}\label{sec:certificate}
+
+The verification bundle contains the scripts described here, the outputs of a reference run, and a
+comparator. All certificate scripts are free of \texttt{assert} statements: every refusal is an explicit
+exception and a non-zero exit status, so the behaviour does not depend on interpreter options.
+
+\subsection{The main script}\label{sec:certify}
+
+\texttt{certify.py} implements Theorems~\ref{thm:tail} and~\ref{thm:second} for one pair $(d,\ell)$ with
+$d$ an integer and $\ell$ rational. It proceeds as follows.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Exact coefficients.} With exact arithmetic in $\mathbb Q(\sqrt d)$ it forms $r^*$, $P_2$, the
+Jacobian at $P_2$, the numbers $c_\pm$, $\lambda$, $\mu$ and the fourteen coefficients $D_{ij}$, $E_{ij}$ of
+Lemma~\ref{lem:normalform}. It verifies exactly that $P_2$ is an equilibrium, that the determinant of the
+Jacobian vanishes, that the transformed field has no constant term and linear part exactly
+$\operatorname{diag}(0,\lambda)$, that $\lambda\ne0$, and that $\lambda$, $\mu$, $c_\pm$ agree with the closed
+forms (F.3), (F.4), (F.6) of the source.
+\item \emph{The coefficients $c_n$.} The exact numbers are converted to balls (1024 bits by default) and
+$c_2,\dots,c_N$ are computed from the recursion \eqref{eq:R} in ball arithmetic.
+\item \emph{The constants.} The head length is $L=\lfloor(N-2)/4\rfloor$. The script computes $\gamma$, the
+$\sigma_i$, and proposes numbers $U$ and $D_\delta$ by a short loop. How these two numbers are found is not
+part of the proof: once chosen, they are fixed exact rational numbers.
+\item \emph{The hypotheses.} With $U$ and $D_\delta$ fixed, (H0)--(H4) are tested as inequalities between
+balls. An inequality counts as verified only if it holds for every pair of points of the two balls. If a
+hypothesis is not verified the script stops with exit status~$1$.
+\item \emph{The enclosure.} The script prints $e=D_\delta U/(q^2(N-1+\beta))$ and the enclosure
+$K\in[t_N-e,\,t_N+e]$ of Theorem~\ref{thm:tail}, then the factor $\Lambda/a_\infty=-(\mu^2/(D_{20}E_{20}))q^3$
+and the resulting enclosure of $S_\infty^{(\mathrm I)}$. The exit status is $0$ only if all hypotheses are
+verified and the enclosure of $K$ does not contain $0$.
+\item \emph{Second order.} If (H0$'$), (H2$'$) and (H5) are verified as well, the enclosure of
+Theorem~\ref{thm:second} is printed. It does not change the verdict, which rests on
+Theorem~\ref{thm:tail} alone. The script reports an inconsistency, and fails, if the two enclosures are
+disjoint.
+\end{enumerate}
+
+\subsection{An output, line by line}\label{sec:reading-output}
+
+The output for $(d,\ell)=(5,\tfrac12)$ at $N=12000$ follows (the line with the running time is omitted).
+
+\lstinputlisting{tables/example-output.txt}
+
+\begin{itemize}[leftmargin=2em]
+\item Lines 1--3: the exact construction of step~1 succeeded; the equilibrium, the two slopes, and the
+agreement with the closed forms of the source.
+\item Lines 4--6: $\lambda$, $\mu$ (printed as \texttt{mu+}) and the coefficients of the field \eqref{eq:S},
+shown to nine decimals for information; the computation uses the exact values.
+\item Line 7: $q$, $\beta$ ($=\nu_\infty$), $A_3/D_{20}$ and $c_2$ as balls.
+\item Line 8: $N$, $L$, the precision, the ball $t_N$, an upper bound for $\max_{L<i\le N}u_i$, and the
+relative radius of the ball $c_N$, which shows how much precision is left after $N$ steps.
+\item Lines 9--12: the four hypotheses with the numbers that enter them. In (H3), $C$ is the sum of the three
+displayed terms; the last one, $\varepsilon_{\mathrm{NL}}/|\lambda|$, is the contribution of all terms of the
+recursion that are at least quadratic in the tail, and it is far below the others. The weights $\omega_i$ are
+printed as \texttt{w\_i}.
+\item Line 13: conclusion (d) of Theorem~\ref{thm:tail}: the bound $e$, the number $\rho=D_\delta/q^2$, and
+$e$ relative to $|t_N|$.
+\item Lines 14--16: the enclosure of $K$, the positive factor, and the enclosure of $S_\infty^{(\mathrm I)}$.
+\item Lines 17--20: Theorem~\ref{thm:second}: the constants $g$ and $C_2$, the bound $\bar R$, and the
+second-order enclosures.
+\item Lines 21--22: the verdict.
+\end{itemize}
+Every number printed after a hypothesis is part of the statement that was verified: the comparator of the
+bundle compares these lines exactly (Section~\ref{sec:comparator}).
+
+\subsection{The continuity certificate}\label{sec:continuity}
+
+\texttt{continuity.py} implements Theorem~\ref{thm:cont} for an interval $[a,b]$ of $\ell$ with rational end
+points and fixed integer $d$.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Step 0.} The identities $\Delta_1(P_2)=\Delta_2(P_2)=0$ and $\det=0$ at $r=r^*$ are verified as
+identities in $(\sqrt d,\ell)$, twice: by exact polynomial arithmetic and by a computer algebra system. Given
+these identities and $m_{21}\ne0$, $\lambda\ne0$, the proof of Lemma~\ref{lem:normalform} shows that the
+transformed field has no constant term and linear part exactly $\operatorname{diag}(0,\lambda)$ for every
+$\ell$ in the interval.
+\item \emph{Step 1.} The interval of $\ell$ is taken as one ball (or cut into pieces). All coefficients are
+enclosed by balls valid on the piece, and the script checks that the balls of $m_{21}$, $\lambda$,
+$c_+-c_-$, $D_{20}$ exclude $0$. Theorem~\ref{thm:tail} is then verified on these balls, with (H2) replaced by
+the sufficient condition of Lemma~\ref{lem:H2}, and with $U$ and $D_\delta$ exact numbers that do not depend
+on $\ell$. A verified ball inequality holds for every $\ell$ of the piece, so the hypotheses of
+Theorem~\ref{thm:cont} hold: $K$ exists and is continuous on the piece. The factor $\Lambda/a_\infty$ is
+checked to be finite and non-zero on the piece.
+\item \emph{Step 2} (option \texttt{-{}-zero}). At the two end points, which are rational, the certificate of
+Section~\ref{sec:certify} is run with exact coefficients and a larger $N$; the signs of $K$ at $a$ and $b$ must
+be certified and opposite.
+\end{itemize}
+In step~1 the enclosure of $K$ on the whole piece contains $0$, as it must if there is a zero; only
+continuity is taken from this step.
+
+\subsection{The second implementation}\label{sec:independent}
+
+The directory \texttt{code/independent} contains a second implementation (\texttt{lib.py}, \texttt{cert.py}),
+written separately from the statements of the theorems and without use of the first script. It covers the
+nine pointwise cases at $r^*$ only. The continuity and zero certificates of \texttt{continuity.py}, the grid,
+and the certificates at $r_+$ each have one implementation. It builds the
+coefficients, the recursion, the constants and the hypothesis tests in its own way, and chooses $U$ and
+$D_\delta$ by its own rule, so that the two enclosures need not coincide. The script
+\texttt{compare\_enclosures.py} checks, with exact rational arithmetic on the printed decimals, that in each
+of the nine cases the two Theorem~\ref{thm:tail} enclosures intersect, the two Theorem~\ref{thm:second}
+enclosures intersect, each second-order enclosure meets its first-order one, all four exclude $0$, and the
+signs agree. Table~\ref{tab:cross} gives the result at $N=12000$.
+
+\subsection{The machine check of the relation}\label{sec:dictcheck}
+
+\texttt{dict\_check.py} checks the algebra of Section~\ref{sec:source}. It runs \DictChecks\ checks in four
+parts and exits with status $0$ only if none fails.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Part A} (free symbols, exact computer algebra): the constants and identities of
+Theorem~\ref{thm:relation}(a),(b) [A1--A6]; the key identity of Lemma~\ref{lem:identity} and its residual for
+the other sign of $M_{12}$ [A7]; the structure of \eqref{eq:LP} used in Step~2 [A8--A10]; the formula for
+$\xi$, the conjugation and the value of $\theta_0$ [A11--A15]; the telescoping relation \eqref{eq:T} [A16]; and
+the chain of changes of variables of the source from (3.16) to (5.4) [A17--A22].
+\item \emph{Part B} (symbolic in $\sqrt d$ and $\ell$): the equilibrium, slopes, eigenvalues and $\mu$
+[B1--B12]; the form \eqref{eq:S} [B13]; the signs of Theorem~\ref{thm:relation}(a) [B14, B15];
+$\nu_\infty=\beta$ against both forms of (F.10) [B16, B17]; (F.1) and the lines of (F.2) [B18--B22].
+\item \emph{Part C} (the nine cases, exact in $\mathbb Q(\sqrt d)$): signs, identities, $\Lambda$, and equality
+of the coefficients with those used by \texttt{certify.py} [C1--C11].
+\item \emph{Part D} (the nine cases, ball arithmetic, $k\le450$): the two series of
+Theorem~\ref{thm:relation}(c) agree [D1]; both formulas of (d) [D2]; relation \eqref{eq:T} [D3]; the rate in
+(e) [D4]; an extrapolated limit lies in the certified enclosure [D5].
+\end{itemize}
+Four of the checks are controls that must detect a deliberately altered formula [A7c, A19c, B21c, D1c]. The
+numbers printed by part~D for other choices of the printed formulas (Section~\ref{sec:comparison}) are
+extrapolations and are not certified.
+
+\subsection{The second critical speed}\label{sec:plusscripts}
+
+\texttt{certify\_plus.py} builds the field of Lemma~\ref{lem:normalformplus} at $r=r_+(d,\ell)$ for rational
+$\ell=p/q$, exactly in $\mathbb Q(\sqrt{pq})$; it checks exactly that $P_2$ is an equilibrium, that the
+determinant vanishes, that the linear part is $\operatorname{diag}(0,\lambda)$ and the degree at most three, and
+compares the result with the closed forms (F.11), (F.14) and (F.15) of the source and with those of
+Lemma~\ref{lem:normalformplus}. It then applies the certificate of \texttt{certify.py} unchanged and prints the
+enclosures of $K$, $(\Lambda/a_\infty)K$ and $\Lambda K$. With \texttt{-{}-field modified} it certifies the
+constant $K'$ of the field $F'$ of Theorem~\ref{thm:relationplus}(f) and applies no factor. The second
+implementation of Section~\ref{sec:independent} is written for $r^*$ and was not adapted.
+
+\texttt{plus\_check.py} checks the algebra of Section~\ref{sec:plus}. It runs \PlusChecks\ checks in four
+parts and exits with status $0$ only if none fails: part~A in free symbols $D_{ij}$, $E_{ij}$, $\lambda$, $\mu$
+with no sign assumption (the relation, the two readings of the absolute values, and the entry-by-entry
+comparison of part~(f) [PA14, PA15]); part~B symbolic in $\sqrt\ell$ and $d$ (the closed forms at $r_+$ and
+their signs); part~C exact at the two points in $\mathbb Q(\sqrt{10})$ (the coefficients against
+\texttt{certify\_plus.py} [PC1] and the exact constants); and part~D in ball arithmetic with $k\le450$ (a
+rerun of the certificate at $N=1000$ [PD0], the series of the relation and the formula of part~(d) [PD3--PD5],
+the rate of part~(e) [PD6], the extrapolated limit against the certified enclosures [PD7, PD8], the literal
+reading [PD9--PD12], and the extrapolated limits of Table~\ref{tab:plusreadings}, which are printed for
+information and are not checks). Part~D does not rerun the certificate at $N=12000$: it reads the enclosures
+from the output files of the run (in quick mode, from the reference outputs) [PD8].
+
+\subsection{Controls}\label{sec:controls}
+
+Each run includes controls whose expected exit status is fixed in the run script.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Must be refused} (exit status $1$): $N$ too small for the hypotheses ($N=14$, $N=20$); the chosen
+$U$ multiplied by $0.999$; the chosen $D_\delta$ multiplied by $0.9$; two synthetic fields with $K=0$ (one
+with a polynomial invariant curve, one with a convergent one), where no sign can be certified; $d=1$, where
+the construction degenerates; a continuity request on an interval that is too long for one piece; a
+continuity request with $N$ too small; and a request for a zero on an interval where the sign does not
+change. The second implementation has its own three controls. At $r_+$: $N=14$, $U$ multiplied by
+$0.999$ and $D_\delta$ multiplied by $0.9$ (NCP1--NCP3); $\ell=d$, which is refused (NCP4); the relation
+checks with the enclosures of $K$ at $N=12000$ replaced by copies whose lines for $K$ are multiplied by
+$1.03$, with and without \texttt{python -O} (NCP5, NCP5b), which must fail PD8; and a copy of
+\texttt{plus\_check.py} in which the condition of PA14 is replaced by the claim that all eighteen entries
+coincide (NCP6), which must fail PA14.
+\item \emph{Must pass} (exit status $0$): a synthetic field for which $K$ is known in closed form; and a run
+with (H2) derived from Lemma~\ref{lem:H2}.
+\end{itemize}
+
+\subsection{The comparator}\label{sec:comparator}
+
+\texttt{compare\_outputs.py} compares the outputs of a run with the reference outputs of the bundle, line by
+line. Everything is compared exactly, including every digit of every printed threshold, enclosure, label and
+inequality sign; the only parts of a line that are masked are measured running times. The comparator has a
+self-test with two positive and eight negative controls; among the negative controls, a printed bound is
+weakened by one unit in its last digit, an inequality sign is changed, an end point of an enclosure is
+moved by one unit in its last digit, a run parameter is changed, a verdict is changed, an exit status is
+changed, a file is removed, and an end point of a certified enclosure at $r_+$ is moved by one unit in its
+last digit. Each must be reported as a mismatch.
+
+\subsection{What is trusted}\label{sec:trust}
+
+The proof relies on the correctness of: the ball arithmetic of Arb~\cite{Arb}, now part of
+FLINT~\cite{FLINT}, through its Python interface; the rational arithmetic of the Python standard library;
+the computer algebra system SymPy~\cite{SymPy} for the exact polynomial identities of
+\texttt{dict\_check.py} and \texttt{plus\_check.py} and for the second verification in step~0 of \texttt{continuity.py}; the Python
+interpreter; and the scripts themselves. The second implementation reduces the risk of a programming
+error in the certificate of Theorems~\ref{thm:tail} and~\ref{thm:second} for the nine pointwise cases at
+$r^*$ only, and it uses the same arithmetic library.
+Versions are recorded in the file \texttt{ENVIRONMENT.md} of the bundle.
+
+\subsection{Run modes}\label{sec:modes}
+
+The bundle has two modes. The quick mode runs the nine cases at $N=1000$, the two zero certificates, the
+two points at $r_+$ at $N=1000$ (for $F$ and $F'$), all controls, the second implementation at $N=1000$
+and the machine checks of both relations. The full mode adds the nine cases at $N=12000$ in both
+implementations, the two points at $r_+$ at $N=12000$ and the grid of Section~\ref{sec:grid}. On the
+reference machine the quick mode took \QuickSeconds\ seconds and the full mode \FullSeconds\ seconds, each on
+one thread. Table~\ref{tab:quick} shows what the quick mode certifies.

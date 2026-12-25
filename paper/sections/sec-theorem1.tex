@@ -1,0 +1,353 @@
+% Section: Theorem 1 (tail bound)
+\section{Theorem 1: an explicit tail bound}\label{sec:thm1}
+
+The method is a direct induction on the recursion \eqref{eq:R}. The series $h$ is split into a computed head
+$p$ and a tail $v$, so that for a large index $n$ the recursion becomes an exact \emph{linear} recursion
+with computed polynomial coefficients, plus a remainder that is at least quadratic in the tail. The proof
+needs only the logarithmic convexity of $\Gamma$ and telescoping sums.
+
+\subsection{Three facts about the weights}
+
+\begin{fact}[$\log\Gamma$ is convex on $(0,\infty)$]\label{fact:convex}
+For $a,b>0$ and $0\le\theta\le1$, $\Gamma(\theta a+(1-\theta)b)\le\Gamma(a)^{\theta}\,\Gamma(b)^{1-\theta}$.
+\end{fact}
+\begin{proof}
+For $\theta=0$ and $\theta=1$ the statement is an equality. For $0<\theta<1$, H\"older's inequality with
+exponents $1/\theta$ and $1/(1-\theta)$ gives
+\[
+\Gamma(\theta a+(1-\theta)b)=\int_0^\infty\bigl(t^{a-1}e^{-t}\bigr)^{\theta}\bigl(t^{b-1}e^{-t}\bigr)^{1-\theta}\,dt
+\le\Gamma(a)^{\theta}\,\Gamma(b)^{1-\theta}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[two indices]\label{lem:two}
+Let $m$ be an integer with $m+\beta>0$ and let $a,b\ge m$ be integers. Then
+$\omega_a\,\omega_b\le\omega_m\,\omega_{a+b-m}$.
+\end{lemma}
+\begin{proof}
+If $a=b=m$ there is nothing to prove. Otherwise $T:=a+b-2m>0$; put $\theta:=(b-m)/T\in[0,1]$,
+$z_0:=m+\beta>0$ and $z_1:=a+b-m+\beta>0$. Then $a+\beta=\theta z_0+(1-\theta)z_1$ and
+$b+\beta=(1-\theta)z_0+\theta z_1$ (indeed $\theta z_0+(1-\theta)z_1=z_1-\theta T=a+\beta$). By
+Fact~\ref{fact:convex}, $\Gamma(a+\beta)\le\Gamma(z_0)^{\theta}\Gamma(z_1)^{1-\theta}$ and
+$\Gamma(b+\beta)\le\Gamma(z_0)^{1-\theta}\Gamma(z_1)^{\theta}$. Multiply the two inequalities, then multiply
+by $|q|^{a+b}=|q|^{m}|q|^{a+b-m}$.
+\end{proof}
+
+\begin{lemma}[$b$ indices]\label{lem:bindices}
+Let $m+\beta>0$, $b\ge1$, and let $i_1,\dots,i_b\ge m$ be integers with sum $k$. Then
+$\omega_{i_1}\cdots\omega_{i_b}\le\omega_m^{\,b-1}\,\omega_{k-(b-1)m}$.
+\end{lemma}
+\begin{proof}
+Induction on $b$; for $b=1$ the statement is an equality. For $b\ge2$ the first $b-1$ indices have sum
+$k-i_b\ge(b-1)m$, so by induction their product is at most $\omega_m^{\,b-2}\omega_{k'}$ with
+$k':=k-i_b-(b-2)m\ge m$. By Lemma~\ref{lem:two},
+$\omega_{k'}\omega_{i_b}\le\omega_m\omega_{k'+i_b-m}=\omega_m\omega_{k-(b-1)m}$.
+\end{proof}
+
+\begin{lemma}[powers of a tail]\label{lem:powers}
+Let $m+\beta>0$, $U>0$, $b\ge1$, $k$ an integer, and let $\phi=\sum_{i\ge m}\phi_ix^i$ be a formal series with
+$|\phi_i|\le U\omega_i$ for all $m\le i\le k-(b-1)m$. Then $(\phi^b)_k=0$ if $k<bm$, and for $k\ge bm$
+\[
+\bigl|(\phi^b)_k\bigr|\le U^b\,\frac{(k-bm+b-1)^{b-1}}{(b-1)!}\,\omega_m^{\,b-1}\,\omega_{k-(b-1)m}.
+\]
+\end{lemma}
+\begin{proof}
+$(\phi^b)_k=\sum\phi_{i_1}\cdots\phi_{i_b}$ over integer $b$-tuples with all $i_s\ge m$ and sum $k$. There are
+none if $k<bm$. Each index satisfies $i_s\le k-(b-1)m$, so each term is at most
+$U^b\omega_{i_1}\cdots\omega_{i_b}\le U^b\omega_m^{\,b-1}\omega_{k-(b-1)m}$ by Lemma~\ref{lem:bindices}. The
+number of tuples is the number of $(j_1,\dots,j_b)\in\mathbb{Z}_{\ge0}^b$ with sum $k-bm$ (put $j_s=i_s-m$),
+which is the binomial coefficient $\binom{k-bm+b-1}{b-1}\le(k-bm+b-1)^{b-1}/(b-1)!$.
+\end{proof}
+
+\subsection{Head and tail: an exact linear recursion with a small remainder}
+
+Fix an integer $L\ge2$ and write $h=p+v$,
+\[
+p=\sum_{i=2}^{L}c_ix^i\quad\text{(the head, a polynomial)},\qquad v=\sum_{i>L}c_ix^i\quad\text{(the tail)}.
+\]
+$F$ and $G$ are cubic in $y$, so Taylor's formula in $y$ is exact:
+\begin{gather*}
+F(x,p+v)=F_0+F_1v+F_2v^2+F_3v^3,\qquad G(x,p+v)=G_0+G_1v+G_2v^2+G_3v^3,\\
+F_0=F(x,p),\qquad F_1=D_{11}x+D_{21}x^2+2(D_{02}+D_{12}x)p+3D_{03}p^2,\\
+F_2=D_{02}+D_{12}x+3D_{03}p,\qquad F_3=D_{03},
+\end{gather*}
+and $G_0,G_1,G_2,G_3$ are the same expressions with $E$ in place of $D$. Define the polynomials
+\begin{align*}
+A&=F_0=F(x,p(x)) && (\deg\le3L;\ A_2=D_{20},\ A_3=D_{30}+D_{11}c_2),\\
+B&=p'F_1-G_1 && (\deg\le3L-1;\ B_0=0,\ B_1=-E_{11},\ B_2=2c_2D_{11}-E_{21}-2c_2E_{02}),\\
+\Pi_1&=F_1 && (\deg\le2L,\ \text{no constant term}),\\
+\Pi_2&=p'F_2-G_2 && (\deg\le2L-1),\\
+\Pi_3&=F_2 && (\deg\le L),\\
+\Pi_4&=D_{03}p'-E_{03} && (\deg\le L-1),\\
+\Pi_5&=D_{03} && (\deg 0),
+\end{align*}
+(the coefficient $A_3$ of $A$ is the number $A_3$ of Section~\ref{sec:setting}), and for integers $n$, $i$ put
+\[
+\alpha_i(n)=A_{i+1}\,(n-i)+B_i\qquad(1\le i\le3L-1).
+\]
+
+\begin{lemma}[linear recursion]\label{lem:linrec}
+For every $n\ge4L$,
+\begin{equation}\tag{L}\label{eq:L}
+\lambda c_n=\sum_{i=1}^{3L-1}\alpha_i(n)\,c_{n-i}+\mathrm{NL}_n,
+\end{equation}
+where
+\begin{align*}
+\mathrm{NL}_n:={}&\sum_j(\Pi_1)_j\,\frac{n-j+1}{2}\,(v^2)_{n-j+1}+\sum_j(\Pi_2)_j\,(v^2)_{n-j}\\
+&+\sum_j(\Pi_3)_j\,\frac{n-j+1}{3}\,(v^3)_{n-j+1}+\sum_j(\Pi_4)_j\,(v^3)_{n-j}+D_{03}\,\frac{n+1}{4}\,(v^4)_{n+1}.
+\end{align*}
+Moreover $\mathrm{NL}_n$ is a polynomial in the $c_i$ with $L<i\le n-L-1$ only.
+\end{lemma}
+\begin{proof}
+Substitute $h=p+v$ in \eqref{eq:IC} and collect by powers of $v$:
+\begin{multline*}
+0=\bigl[p'F_0-\lambda p-G_0\bigr]+\bigl[F_0v'+(p'F_1-G_1)v-\lambda v\bigr]\\
++\bigl[F_1vv'+(p'F_2-G_2)v^2\bigr]+\bigl[F_2v^2v'+(p'F_3-G_3)v^3\bigr]+F_3v^3v'.
+\end{multline*}
+Take $[x^n]$ with $n\ge4L$. The first bracket is a polynomial of degree at most
+$\max(L-1+3L,\;L,\;3L)=4L-1<n$; it contributes $0$. In the second bracket,
+$[x^n](F_0v')=\sum_{j=2}^{3L}A_j\,(n-j+1)\,v_{n-j+1}$ and
+$[x^n]\bigl((p'F_1-G_1)v\bigr)=\sum_{j=1}^{3L-1}B_j\,v_{n-j}$; every index $n-j+1$ ($j\le3L$) and $n-j$
+($j\le3L-1$) is at least $n-3L+1>L$, so these coefficients of $v$ are the $c$'s themselves. Re-indexing the
+first sum by $i=j-1$ gives $\sum_{i=1}^{3L-1}\bigl(A_{i+1}(n-i)+B_i\bigr)c_{n-i}-\lambda c_n$ for the second
+bracket. For the remaining brackets use $vv'=(v^2)'/2$, $v^2v'=(v^3)'/3$, $v^3v'=(v^4)'/4$ and
+$[x^n]\bigl(\Pi\cdot(v^b)'/b\bigr)=\sum_j\Pi_j\,(n-j+1)\,(v^b)_{n-j+1}/b$; their sum is $\mathrm{NL}_n$ as
+displayed ($p'F_3-G_3=\Pi_4$, $F_3=\Pi_5$). This is \eqref{eq:L}. Finally, $(v^b)_k$ involves only $c_i$ with
+$L<i\le k-(b-1)(L+1)$; in $\mathrm{NL}_n$ one has $b\ge2$, and $k\le n$ for $b=2$ ($\Pi_1$ has no constant
+term), $k\le n+1$ for $b=3,4$, so $i\le\max(n-L-1,\,n-2L-1,\,n-3L-2)=n-L-1$.
+\end{proof}
+
+\subsection{The identity for \texorpdfstring{$\delta_n$}{delta\_n}}
+
+\begin{lemma}[identity for $\delta_n$]\label{lem:delta}
+Let $L\ge2$ and $n\ge4L$. With $\gamma:=B_2/\lambda-(A_3/D_{20})\,q\beta$,
+\begin{equation}\tag{E}\label{eq:E}
+\delta_n=-\frac{A_3}{D_{20}}\,\delta_{n-1}+\gamma\,c_{n-2}+\frac1\lambda\sum_{i=3}^{3L-1}\alpha_i(n)\,c_{n-i}+\frac{\mathrm{NL}_n}{\lambda}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$\alpha_1(n)=D_{20}(n-1)-E_{11}$ and $\alpha_2(n)=A_3(n-2)+B_2$. Divide \eqref{eq:L} by $\lambda$ and write $T_n$
+for the last two terms of \eqref{eq:E}:
+$c_n=\bigl(q(n-1)-E_{11}/\lambda\bigr)c_{n-1}+\bigl((A_3/\lambda)(n-2)+B_2/\lambda\bigr)c_{n-2}+T_n$. By
+\eqref{eq:B},
+\[
+\delta_n=c_n-q(n-1)c_{n-1}-\Bigl(\frac{A_3}{D_{20}}-\frac{E_{11}}{\lambda}\Bigr)c_{n-1}
+=-\frac{A_3}{D_{20}}c_{n-1}+\Bigl(\frac{A_3}{\lambda}(n-2)+\frac{B_2}{\lambda}\Bigr)c_{n-2}+T_n .
+\]
+Insert $c_{n-1}=\delta_{n-1}+q(n-2+\beta)c_{n-2}$ and use $(A_3/D_{20})\,q=A_3/\lambda$:
+\[
+-\frac{A_3}{D_{20}}c_{n-1}=-\frac{A_3}{D_{20}}\delta_{n-1}-\frac{A_3}{\lambda}(n-2)c_{n-2}-\frac{A_3}{D_{20}}q\beta\,c_{n-2}.
+\]
+The terms $(A_3/\lambda)(n-2)c_{n-2}$ cancel, and \eqref{eq:E} follows.
+\end{proof}
+
+\subsection{Bounds for the terms of \texorpdfstring{\eqref{eq:E}}{(E)}}
+
+\emph{Standing assumptions for this subsection.} Integers $L\ge3$ and $N\ge4L+2$ with $L+\beta>0$; a real
+$U>0$; an integer $n>N$; and
+\[
+(\mathrm I_n)\qquad |c_i|\le U\omega_i\quad\text{for all integers $i$ with $L<i<n$.}
+\]
+All arguments of $\Gamma$ and all linear factors below are positive: the smallest index that occurs is
+$n-3L-2\ge N-3L-1\ge L+1$, and $L+1+\beta>1$.
+
+\begin{lemma}[linear terms]\label{lem:linear}
+For $3\le i\le3L-1$,
+\[
+|\alpha_i(n)\,c_{n-i}|\le\sigma_i\,U\omega_{n-2},\qquad
+\sigma_i:=|q|^{2-i}\Bigl[\frac{|A_{i+1}|\,\tau_i}{P_{i-1}}+\frac{|B_i|}{P_i}\Bigr],
+\]
+where $P_m:=\prod_{j=3}^{m}(N+1-j+\beta)$ (so $P_2=1$) and $\tau_i:=\max\bigl(1,\,(N+1-i)/(N+1-i+\beta)\bigr)$.
+\end{lemma}
+\begin{proof}
+$L<n-i<n$, so $|c_{n-i}|\le U\omega_{n-i}$ by $(\mathrm I_n)$. By \eqref{eq:W},
+$\omega_{n-i}/\omega_{n-2}=|q|^{2-i}/\prod_{j=3}^{i}(n-j+\beta)$. Hence
+\[
+|\alpha_i(n)|\,\frac{\omega_{n-i}}{\omega_{n-2}}\le|q|^{2-i}\Bigl[|A_{i+1}|\cdot\frac{n-i}{n-i+\beta}\cdot\frac{1}{\prod_{j=3}^{i-1}(n-j+\beta)}+\frac{|B_i|}{\prod_{j=3}^{i}(n-j+\beta)}\Bigr].
+\]
+Each product is increasing in $n$, so it is at least its value at $n=N+1$, which is $P_{i-1}$, respectively
+$P_i$. The factor $(n-i)/(n-i+\beta)$ is at most $1$ if $\beta\ge0$; if $\beta<0$ it equals
+$1+|\beta|/(n-i+\beta)$, which decreases in $n$, so it is at most its value at $n=N+1$. In both cases it is
+at most $\tau_i$.
+\end{proof}
+
+\begin{lemma}[the remainder]\label{lem:remainder}
+$|\mathrm{NL}_n|\le\varepsilon_{\mathrm{NL}}\,U\omega_{n-2}$, where
+\[
+\varepsilon_{\mathrm{NL}}:=\sum_{(b,e,\Pi)}\sum_j|\Pi_j|\;U^{b-1}\,\omega_{L+1}^{\,b-1}\,\frac{(\tau^{(b)})^b}{b!}\,|q|^{2-s}\,\frac{\Gamma(N+1-s+\beta)}{\Gamma(N-1-b+\beta)},
+\]
+\[
+s=s(b,e,j):=j-e+(b-1)(L+1),\qquad\tau^{(b)}:=\max\Bigl(1,\frac{N+2}{N-1-b+\beta}\Bigr),
+\]
+the outer sum running over $(b,e,\Pi)\in\{(2,1,\Pi_1),(2,0,\Pi_2),(3,1,\Pi_3),(3,0,\Pi_4),(4,1,\Pi_5)\}$ and $j$
+over the degrees of the monomials of $\Pi$ (so $j\ge1$ for $\Pi_1$).
+\end{lemma}
+\begin{proof}
+Every term of $\mathrm{NL}_n$ has the form $\Pi_j\cdot\varkappa\cdot(v^b)_k$ with $k=n-j+e$, where
+$\varkappa=(n-j+1)/b$ if $e=1$ and $\varkappa=1$ if $e=0$. In both cases $0\le\varkappa\le(n+1)/b$ (for $e=0$
+because $b\le4\le n+1$), and $k\le n+1$. By Lemma~\ref{lem:linrec} the coefficients of $v$ entering
+$(v^b)_k$ have index less than $n$, so $(\mathrm I_n)$ applies, and Lemma~\ref{lem:powers} with $m=L+1$ (note
+$k-bm+b-1=k-bL-1\le n+1$ and $k-(b-1)(L+1)=n-s$) gives, whether or not $k\ge b(L+1)$,
+\[
+|(v^b)_k|\le U^b\,\frac{(n+1)^{b-1}}{(b-1)!}\,\omega_{L+1}^{\,b-1}\,\omega_{n-s},\qquad\text{so}\qquad
+|\Pi_j\,\varkappa\,(v^b)_k|\le|\Pi_j|\,U^b\,\frac{(n+1)^b}{b!}\,\omega_{L+1}^{\,b-1}\,\omega_{n-s}.
+\]
+\emph{Range of $s$.} From the degrees listed above, $s\le3L+2$ in every case, so $n-s\ge L+1$ and
+$\omega_{n-s}$ is defined. From below: for $b=2$, $s\ge L+1$ (as $j\ge1$ when $e=1$); for $b=3$,
+$s\ge2L+1$; for $b=4$, $s=3L+2$. Since $L\ge3$, in every case $s\ge b+2$.
+
+It remains to bound $(n+1)^b\,\omega_{n-s}/\omega_{n-2}=|q|^{2-s}(n+1)^b\,\Gamma(n-s+\beta)/\Gamma(n-2+\beta)$
+for $n>N$.
+
+(i) For $1\le i\le b$: $n+1\le\tau^{(b)}(n-2-i+\beta)$. Indeed $n-2-i+\beta\ge N-1-b+\beta>0$, and
+$(n+1)/(n-2-i+\beta)=1+(3+i-\beta)/(n-2-i+\beta)$ is either at most $1$ or decreasing in $n$, hence at most
+$\max\bigl(1,(N+2)/(N-1-i+\beta)\bigr)\le\tau^{(b)}$. Multiplying over $i=1,\dots,b$:
+$(n+1)^b\le(\tau^{(b)})^b\prod_{i=1}^{b}(n-2-i+\beta)=(\tau^{(b)})^b\,\Gamma(n-2+\beta)/\Gamma(n-2-b+\beta)$.
+
+(ii) Since $s\ge b+2$, $\Gamma(n-s+\beta)/\Gamma(n-2-b+\beta)=1/\prod_{i=b+3}^{s}(n-i+\beta)$ (an empty
+product if $s=b+2$), which is non-increasing in $n$, hence at most its value at $n=N+1$.
+
+Together: $(n+1)^b\,\Gamma(n-s+\beta)/\Gamma(n-2+\beta)\le(\tau^{(b)})^b\,\Gamma(N+1-s+\beta)/\Gamma(N-1-b+\beta)$.
+Summing over all terms gives the claim.
+\end{proof}
+
+\subsection{The theorem}
+
+\begin{theorem}[tail bound]\label{thm:tail}
+Let $\lambda\ne0$, $D_{20}\ne0$ and let $c_n$, $q$, $\beta$, $A_3$, $\delta_n$, $\omega_n$, $t_n$, $u_n$ be as in
+Section~\ref{sec:setting}. Let $L$, $N$ be integers and $U>0$, $D_\delta\ge0$ real numbers such that
+\begin{itemize}[leftmargin=3.2em]
+\item[(H0)] $L\ge3$, $N\ge4L+2$, $L+\beta>0$;
+\item[(H1)] $|c_i|\le U\omega_i$ for all $L<i\le N$;
+\item[(H2)] $|\delta_N|\le D_\delta\,U\omega_{N-2}$;
+\item[(H3)] $\kappa D_\delta+C\le D_\delta$, where
+\[
+\kappa:=\frac{|A_3|}{|D_{20}|\,|q|\,(N-2+\beta)},\qquad C:=|\gamma|+\frac{\sum_{i=3}^{3L-1}\sigma_i+\varepsilon_{\mathrm{NL}}}{|\lambda|},
+\]
+with $\gamma$ of Lemma~\ref{lem:delta}, $\sigma_i$ of Lemma~\ref{lem:linear} and $\varepsilon_{\mathrm{NL}}$ of
+Lemma~\ref{lem:remainder} ($\varepsilon_{\mathrm{NL}}$ depends on $U$);
+\item[(H4)] $u_N+\dfrac{D_\delta U}{q^2(N-1+\beta)}\le U$.
+\end{itemize}
+Then for every $n\ge N$:
+\begin{itemize}[leftmargin=3.2em]
+\item[(a)] $|c_n|\le U\omega_n$;
+\item[(b)] $|\delta_n|\le D_\delta\,U\omega_{n-2}$;
+\item[(c)] $u_n\le u_N+\dfrac{D_\delta U}{q^2}\Bigl(\dfrac{1}{N-1+\beta}-\dfrac{1}{n-1+\beta}\Bigr)$;
+\end{itemize}
+for every $n>N$, $|t_n-t_{n-1}|\le\dfrac{D_\delta U}{q^2}\Bigl(\dfrac{1}{n-2+\beta}-\dfrac{1}{n-1+\beta}\Bigr)$; the
+limit $K=\lim t_n$ exists; and
+\begin{itemize}[leftmargin=3.2em]
+\item[(d)] $|K-t_n|\le\dfrac{D_\delta U}{q^2(n-1+\beta)}$ for every $n\ge N$; in particular
+$|K-t_N|\le\dfrac{D_\delta U}{q^2(N-1+\beta)}$.
+\end{itemize}
+All quantities in \textup{(H0)}--\textup{(H4)} are explicit functions of the coefficients of the field, of
+$c_2,\dots,c_N$ and of $(L,N,U,D_\delta)$: the hypotheses are a finite list of inequalities between computable
+numbers.
+\end{theorem}
+
+\begin{proof}
+Induction on $n\ge N$ for the statement $\mathcal S(n):=$ (a) and (b) and (c) at $n$.
+
+$\mathcal S(N)$: (a) is (H1) at $i=N$; (b) is (H2); (c) is an equality.
+
+Let $n>N$ and assume $\mathcal S(N),\dots,\mathcal S(n-1)$. Then $(\mathrm I_n)$ holds: for $L<i\le N$ by (H1),
+for $N<i<n$ by (a). Since $n>N\ge4L+2$, Lemma~\ref{lem:delta} applies. Bound the four terms of \eqref{eq:E}.
+\begin{itemize}
+\item By (b) at $n-1$ and \eqref{eq:W},
+\[
+\Bigl|\frac{A_3}{D_{20}}\Bigr|\,|\delta_{n-1}|\le\Bigl|\frac{A_3}{D_{20}}\Bigr|\,D_\delta U\omega_{n-3}=\Bigl|\frac{A_3}{D_{20}}\Bigr|\,\frac{D_\delta U\omega_{n-2}}{|q|(n-3+\beta)}\le\kappa D_\delta U\omega_{n-2},
+\]
+because $n-3+\beta\ge N-2+\beta>0$.
+\item By $(\mathrm I_n)$ (as $L<n-2<n$), $|\gamma c_{n-2}|\le|\gamma|\,U\omega_{n-2}$.
+\item By Lemma~\ref{lem:linear},
+$\frac{1}{|\lambda|}\sum_{i=3}^{3L-1}|\alpha_i(n)c_{n-i}|\le\frac{\sum\sigma_i}{|\lambda|}\,U\omega_{n-2}$.
+\item By Lemma~\ref{lem:remainder}, $|\mathrm{NL}_n|/|\lambda|\le(\varepsilon_{\mathrm{NL}}/|\lambda|)\,U\omega_{n-2}$.
+\end{itemize}
+Adding and using (H3): $|\delta_n|\le(\kappa D_\delta+C)\,U\omega_{n-2}\le D_\delta U\omega_{n-2}$. This is (b) at $n$.
+
+From $c_n=q(n-1+\beta)c_{n-1}+\delta_n$ and \eqref{eq:W} (twice),
+\[
+u_n\le u_{n-1}+\frac{|\delta_n|}{\omega_n}\le u_{n-1}+\frac{D_\delta U}{q^2(n-1+\beta)(n-2+\beta)}=u_{n-1}+\frac{D_\delta U}{q^2}\Bigl(\frac{1}{n-2+\beta}-\frac{1}{n-1+\beta}\Bigr).
+\]
+With (c) at $n-1$ the sum telescopes to (c) at $n$. Then (c) and (H4) give
+$u_n\le u_N+D_\delta U/(q^2(N-1+\beta))\le U$, which is (a) at $n$. This completes the induction.
+
+By \eqref{eq:D} and (b), for $n>N$:
+$|t_n-t_{n-1}|=|\delta_n|/\omega_n\le(D_\delta U/q^2)\bigl(1/(n-2+\beta)-1/(n-1+\beta)\bigr)$. The right sides are
+the terms of a convergent telescoping series, so $(t_n)$ is a Cauchy sequence and $K=\lim t_n$ exists; and
+for $n\ge N$, $|K-t_n|\le\sum_{k>n}|t_k-t_{k-1}|\le(D_\delta U/q^2)\cdot1/(n-1+\beta)$.
+\end{proof}
+
+\begin{corollary}[enclosure, sign, existence]\label{cor:enclosure}
+Under \textup{(H0)}--\textup{(H4)}, $K$ exists and $K\in[t_N-e,\,t_N+e]$ with
+$e:=D_\delta U/\bigl(q^2(N-1+\beta)\bigr)$. If $|t_N|>e$ then $K\ne0$ and $\operatorname{sign}K=\operatorname{sign}t_N$.
+\end{corollary}
+
+\begin{remark}[what ``$K$ exists'' means here]\label{rem:exists}
+Existence of the limit is proved \emph{under the hypotheses}, that is, for every coefficient set for which
+(H0)--(H4) are verified at one $N$; nothing beyond the verified inequalities is used. The hypotheses force
+$\sup_nu_n\le U<\infty$. Proposition~\ref{prop:poly} below shows that the hypotheses do hold for all large $N$
+as soon as $u_n$ grows at most polynomially. That $u_n$ is bounded for \emph{every} coefficient set is not
+proved by the present induction: the remainder $\mathrm{NL}_n$ has degree up to $4$ in the unknown bound $U$,
+so the induction cannot start without some a priori bound.
+\end{remark}
+
+\begin{remark}\label{rem:kappa}
+If $D_\delta>0$ and $C>0$, then (H3) implies $\kappa<1$. For $N\to\infty$ the proved bound behaves like
+$\rho_\infty U/N$ with $\rho_\infty=\bigl(|\gamma|+|A_4|/(|\lambda||q|)\bigr)/q^2$. By
+Theorem~\ref{thm:second} the first-order behaviour is $t_N-K\approx-gK/N$ with
+$g=\bigl(\gamma+A_4/(\lambda q)\bigr)/q^2$. So $\rho_\infty\ge|g|$, with near-equality when $\gamma$ and
+$A_4/(\lambda q)$ have the same sign and a pessimistic Theorem~\ref{thm:tail} when they nearly cancel.
+Theorem~\ref{thm:second} removes this loss.
+\end{remark}
+
+\subsection{Hypothesis (H2) from (H1), and polynomial growth}
+
+\begin{lemma}[(H2) from (H1)]\label{lem:H2}
+Let $L\ge3$, $N\ge4L+5$, $L+\beta>0$, $U>0$, and assume \textup{(H1)}. Let $\kappa^-$ and $C^-$ be the numbers
+$\kappa$ and $C$ of \textup{(H3)} computed with $N-3$ in place of $N$ (same $L$, same $U$). Then
+\[
+|\delta_N|\le D_0\,U\omega_{N-2},\qquad D_0:=C^-\bigl(1+\kappa^-+(\kappa^-)^2\bigr)+(\kappa^-)^3\cdot2q^2(N-4+\beta)(N-5+\beta).
+\]
+So \textup{(H2)} holds for every $D_\delta\ge D_0$, and Theorem~\ref{thm:tail} remains true with \textup{(H2)}
+replaced by ``$N\ge4L+5$ and $D_0\le D_\delta$''. This form needs no evaluation of $\delta_N$.
+\end{lemma}
+\begin{proof}
+Put $d_m:=|\delta_m|/(U\omega_{m-2})$. For $m=N-3$: both $m$ and $m-1$ lie in $(L,N]$, so by (H1) and
+\eqref{eq:W}, $|\delta_m|\le|c_m|+|q|(m-1+\beta)|c_{m-1}|\le U\omega_m+U\omega_m$, and
+$\omega_m=q^2(m-1+\beta)(m-2+\beta)\,\omega_{m-2}$; hence $d_{N-3}\le2q^2(N-4+\beta)(N-5+\beta)$. Now let
+$n\in\{N-2,N-1,N\}$. Then $n>N-3\ge4L+2$, $(\mathrm I_n)$ holds by (H1) (only indices $i<n\le N$ occur), and
+Lemmas~\ref{lem:delta}, \ref{lem:linear} and~\ref{lem:remainder} apply with $N-3$ in the role of $N$. Exactly
+as in the proof of Theorem~\ref{thm:tail}, $|\delta_n|\le|A_3/D_{20}|\,|\delta_{n-1}|+C^-U\omega_{n-2}$, and
+$|A_3/D_{20}|\,|\delta_{n-1}|=|A_3/D_{20}|\,d_{n-1}U\omega_{n-2}/\bigl(|q|(n-3+\beta)\bigr)\le\kappa^-d_{n-1}U\omega_{n-2}$,
+because $n-3+\beta\ge(N-3)-2+\beta>0$. So $d_n\le\kappa^-d_{n-1}+C^-$ for $n=N-2,N-1,N$, and three
+applications give $d_N\le C^-(1+\kappa^-+(\kappa^-)^2)+(\kappa^-)^3d_{N-3}$.
+\end{proof}
+
+\begin{proposition}[polynomial growth is enough]\label{prop:poly}
+Suppose there are $a\ge0$ and $C_0$ with $u_n\le C_0n^a$ for all large $n$. Then $K=\lim t_n$ exists and
+$\sup_nu_n<\infty$.
+\end{proposition}
+\begin{proof}
+Fix an integer $L\ge3$ with $L>a+3$ and $L+\beta>0$; then $A$, $B$, $\Pi_1,\dots,\Pi_5$ are fixed polynomials.
+For $N\ge4L+5$ put $M_N:=\max_{L<i\le N}u_i$. If $M_N=0$ for all $N$, then $c_n=0$ for all $n>L$ and $K=0$.
+Otherwise $M_N>0$ for all large $N$, and $M_N\le C_1N^a$ for a constant $C_1$. Take $U:=2M_N$ and let
+$N\to\infty$.
+\begin{itemize}
+\item $\kappa$ and $\kappa^-$ are $O(1/N)$.
+\item $\sigma_3=\bigl(|A_4|\tau_3+|B_3|/(N-2+\beta)\bigr)/|q|\to|A_4|/|q|$, and $\sigma_i=O(1/N)$ for
+$4\le i\le3L-1$ ($\tau_i\to1$, and $P_{i-1}$ contains the factor $N-2+\beta$).
+\item $\varepsilon_{\mathrm{NL}}$ is a sum of finitely many terms
+$c\cdot U^{b-1}(\tau^{(b)})^b\,\Gamma(N+1-s+\beta)/\Gamma(N-1-b+\beta)$ with $c$ independent of $N$ and
+$\tau^{(b)}\to1$. The quotient of Gamma functions is $1/\prod_{k=1}^{s-b-2}(N-1-b-k+\beta)=O(N^{-(s-b-2)})$,
+and by the proof of Lemma~\ref{lem:remainder}, $s\ge(b-1)L+1$, so $s-b-2\ge(b-1)(L-1)-2$. Hence each term is
+$O\bigl(N^{(b-1)a-(b-1)(L-1)+2}\bigr)=O\bigl(N^{2-(b-1)(L-1-a)}\bigr)$, which tends to $0$ because $L-1-a>2$ and
+$b\ge2$.
+\end{itemize}
+The same holds with $N-3$ in place of $N$. Therefore $C$ and $C^-$ tend to
+$C_\infty:=|\gamma|+|A_4|/(|\lambda||q|)$, $D_0\to C_\infty$ (the last term of $D_0$ is $O(1/N)$),
+$D_\delta:=\max\bigl(D_0,\,C/(1-\kappa)\bigr)$ stays bounded, and $\eta:=D_\delta/(q^2(N-1+\beta))\to0$. Choose
+$N$ so large that $\kappa<1$, $\eta\le1/2$ and $M_N>0$. Then (H0) holds; (H1) holds because $U\ge M_N$; (H2)
+holds by Lemma~\ref{lem:H2}; (H3) holds because $D_\delta\ge C/(1-\kappa)$; and (H4) holds because
+$u_N+\eta U\le M_N+M_N=U$. Theorem~\ref{thm:tail} applies.
+\end{proof}

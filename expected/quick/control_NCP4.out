@@ -1,0 +1,1 @@
+RESULT: REFUSED -- l = d is excluded (the second speed is used for l != d)

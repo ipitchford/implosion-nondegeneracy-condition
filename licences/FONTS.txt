@@ -1,0 +1,17 @@
+Fonts embedded in the PDF of the paper
+
+The PDF embeds subsets of the following fonts. They are not covered by LICENSE and keep their own licences.
+Everything else in the archive is under CC0-1.0 (see ../LICENSE).
+
+1. Latin Modern (LMRoman, LMSans, LMMono, LMMathItalic, LMMathSymbols, LMMathExtension), the text and
+   mathematics fonts. Copyright 2003--2009 by B. Jackowski and J. M. Nowacki (on behalf of TeX Users Groups).
+   Released under the GUST Font License, a licence based on the LaTeX Project Public License (LPPL); the font
+   files state this in their headers. The licence text is distributed with the fonts, in the Latin Modern
+   package on CTAN (fonts/lm/doc/fonts/lm/GUST-FONT-LICENSE.TXT). It is not copied into this archive.
+
+2. MSBM10, the AMS blackboard-bold symbol font. Copyright (c) 1997, 2009 American Mathematical Society, with
+   Reserved Font Name MSBM10. Licensed under the SIL Open Font License, Version 1.1: see OFL-1.1.txt.
+
+3. DejaVu Sans and DejaVu Sans Oblique, embedded in the grid figure (paper/fig-grid.pdf) by matplotlib.
+   Bitstream Vera Fonts copyright Bitstream, Inc.; DejaVu changes are in the public domain. Licence text:
+   DejaVu-LICENSE.txt (the copy distributed with matplotlib).

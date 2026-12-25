@@ -1,0 +1,82 @@
+identities | 1 s
+certify N=1000 d=2 l=1/10 | 1 s
+certify N=1000 d=3 l=1/10 | 1 s
+certify N=1000 d=5 l=1/2 | 0 s
+certify N=1000 d=5 l=4/9 | 1 s
+certify N=1000 d=6 l=1 | 1 s
+certify N=1000 d=7 l=4/3 | 0 s
+certify N=1000 d=8 l=2 | 1 s
+certify N=1000 d=9 l=2 | 1 s
+certify N=1000 d=5 l=3/5 | 0 s
+zero d=5 | 19 s
+zero d=7 | 18 s
+r_+ certify N=1000 d=2 l=1/10 | 1 s
+r_+ certify N=1000 d=3 l=1/10 | 1 s
+r_+ field with D20 -> -D20, N=1000 d=2 l=1/10 | 1 s
+r_+ field with D20 -> -D20, N=1000 d=3 l=1/10 | 1 s
+NC1a N too small (N=14) | 0 s
+NC1b N too small (N=20) | 0 s
+NC2 U scaled by 0.999 | 1 s
+NC3 Ddelta scaled by 0.9 | 1 s
+NC4 K=0, polynomial curve | 0 s
+NC5 K=0, convergent curve | 0 s
+NC6 d=1 is not a saddle-node input | 0 s
+PC1 closed-form K | 0 s
+PC2 (H2) from (H1) | 2 s
+NC7 interval too wide | 0 s
+NC8 interval, N too small | 0 s
+NC9 interval without sign change | 2 s
+NCP1 r_+, N too small (N=14) | 0 s
+NCP2 r_+, U scaled by 0.999 | 1 s
+NCP3 r_+, Ddelta scaled by 0.9 | 1 s
+NCP4 r_+, l = d is refused | 0 s
+independent N=1000 d=2 l=1/10 | 1 s
+independent N=1000 d=3 l=1/10 | 0 s
+independent N=1000 d=5 l=1/2 | 0 s
+independent N=1000 d=5 l=4/9 | 1 s
+independent N=1000 d=6 l=1 | 0 s
+independent N=1000 d=7 l=4/3 | 1 s
+independent N=1000 d=8 l=2 | 0 s
+independent N=1000 d=9 l=2 | 1 s
+independent N=1000 d=5 l=3/5 | 0 s
+independent NC U too small | 0 s
+independent NC Ddelta too small | 1 s
+independent NC L too large | 0 s
+cross-check of the two implementations, N=1000 | 0 s
+certify N=12000 d=2 l=1/10 | 97 s
+certify N=12000 d=3 l=1/10 | 97 s
+certify N=12000 d=5 l=1/2 | 77 s
+certify N=12000 d=5 l=4/9 | 76 s
+certify N=12000 d=6 l=1 | 79 s
+certify N=12000 d=7 l=4/3 | 80 s
+certify N=12000 d=8 l=2 | 79 s
+certify N=12000 d=9 l=2 | 79 s
+certify N=12000 d=5 l=3/5 | 80 s
+independent N=12000 d=2 l=1/10 | 47 s
+independent N=12000 d=3 l=1/10 | 47 s
+independent N=12000 d=5 l=1/2 | 48 s
+independent N=12000 d=5 l=4/9 | 46 s
+independent N=12000 d=6 l=1 | 48 s
+independent N=12000 d=7 l=4/3 | 47 s
+independent N=12000 d=8 l=2 | 46 s
+independent N=12000 d=9 l=2 | 48 s
+independent N=12000 d=5 l=3/5 | 46 s
+cross-check of the two implementations, N=12000 | 0 s
+r_+ certify N=12000 d=2 l=1/10 | 98 s
+r_+ certify N=12000 d=3 l=1/10 | 100 s
+grid scan d=2 n=40 | 10 s
+grid scan d=3 n=30 | 7 s
+grid scan d=4 n=80 | 18 s
+grid scan d=5 n=40 | 8 s
+grid scan d=6 n=80 | 16 s
+grid scan d=7 n=80 | 15 s
+grid scan d=8 n=40 | 7 s
+grid scan d=9 n=80 | 15 s
+grid scan d=10 n=80 | 16 s
+relation theorem checks | 42 s
+r_+ relation checks (python -O) | 23 s
+r_+ relation checks (without -O) | 22 s
+NCP5 r_+ relation checks, displaced K claim (python -O) | 21 s
+NCP5b r_+ relation checks, displaced K claim (without -O) | 22 s
+NCP6 r_+ relation checks, PA14 replaced by the claim that all 18 entries coincide | 22 s
+total | 1697 s

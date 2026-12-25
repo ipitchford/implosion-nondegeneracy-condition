@@ -1,0 +1,60 @@
+=== continuity of K(5, l) for l in [141795001449737/250000000000000, 567180005798951/1000000000000000]   (N = 400, pieces = 1, prec = 1024)
+step 0: identities (I1)-(I4)
+  [A: exact polynomial arithmetic]  w_2 = 1 - sigma_2 = l/(l+s)        VERIFIED
+  [A: exact polynomial arithmetic]  (I1) Delta_1(P2) = 0               VERIFIED
+  [A: exact polynomial arithmetic]  (I2) l Delta_2(P2) = 0             VERIFIED
+  [A: exact polynomial arithmetic]  (I3) l det A(P2) = 0               VERIFIED
+  [A: exact polynomial arithmetic]  (I4) Q(w_2, r*) = 0                VERIFIED
+  [B: sympy]                        (I1) Delta_1(P2) = 0               VERIFIED
+  [B: sympy]                        (I2) Delta_2(P2) = 0               VERIFIED
+  [B: sympy]                        (I3) det A(P2) = 0                 VERIFIED
+  [B: sympy]                        (I4) Q(w_2, r*) = 0                VERIFIED
+step 1, piece 1/1: l in [141795001449737/250000000000000, 567180005798951/1000000000000000]
+  coefficient balls: largest radius 4.812e-13;  lam = [-3.55346209491 +/- 4.81e-12]  mu+ = [-1.60154915970 +/- 1.09e-12]
+  q = [0.6118421282104 +/- 7.70e-14]   beta = [0.26852209438 +/- 1.12e-12]   A3/D20 = [1.659584293 +/- 2.53e-10]   c_2 = [0.5683657581 +/- 4.27e-11]
+  N = 400  L = 98  prec = 1024   t_N = [+/- 6.47e-13]   max_{L<i<=N} u_i <= 6.46901280339e-13   rel. radius of c_N: nan
+  (H1) |c_i| <= U w_i for L < i <= N               VERIFIED   [max u_i <= 6.46901280339e-13, U = 6.59943501512e-13]
+  (H2) from (H1): D0 <= Ddelta                     VERIFIED   [D0 <= 2.953850650, Ddelta = 2.953850650]
+  (H3) kappa Ddelta + C <= Ddelta                  VERIFIED   [kappa = 0.00681058, C = 2.895850464 = |gamma| 2.0966836 + sigma/|lam| 0.79916683 + eps_NL/|lam| 4.17e-100]
+  (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U        VERIFIED   [u_N = 0e-12, eta = Ddelta/(q^2 (N-1+beta)) = 0.019762629]
+  proved: |K - t_N| <= Ddelta U/(q^2 (N-1+beta)) = 1.3042218e-14   (rho := Ddelta/q^2 = 7.8905955; relative: nan)
+  K in [-6.58530107235576e-13, 6.59943498598617e-13]
+  factor -(mu+^2/(D20 E20)) q^3 = [0.133791345685 +/- 1.65e-13]   (mu+ = [-1.601549159701 +/- 2.20e-13])
+  S_infinity in [-8.81056296376655e-14, 8.82947291701061e-14]
+  zero is not excluded on this parameter set (not required in this mode)
+  uniform bound on the piece: |K - t_n| <= 5.20735e-12 / (n - 1 + beta)  for all n >= 400;  factor in [0.1337913457 +/- 1.52e-11]
+CONTINUITY CERTIFIED: K(5, .) is continuous on [141795001449737/250000000000000, 567180005798951/1000000000000000]
+step 2: l = a = 141795001449737/250000000000000 (exact coefficients)
+  q = [0.611842128210393 +/- 3.51e-16]   beta = [0.268522094380142 +/- 3.69e-16]   A3/D20 = [1.659584293 +/- 2.52e-10]   c_2 = [0.5683657581 +/- 4.26e-11]
+  N = 4000  L = 999  prec = 1024   t_N = [1.0401848642526317882e-16 +/- 3.43e-36]   max_{L<i<=N} u_i <= 1.04292293787e-16   rel. radius of c_N: 3.42e-291
+  (H1) |c_i| <= U w_i for L < i <= N               VERIFIED   [max u_i <= 1.04292293787e-16, U = 1.04292293787e-16]
+  (H2) |delta_N| <= Ddelta U w_(N-2)               VERIFIED   [|delta_N|/(U w_(N-2)) = 1.306905823, Ddelta = 2.886605698]
+  (H3) kappa Ddelta + C <= Ddelta                  VERIFIED   [kappa = 0.000678403, C = 2.884647415 = |gamma| 2.0966836 + sigma/|lam| 0.78796378 + eps_NL/|lam| 8.13e-980]
+  (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U        VERIFIED   [u_N = 1.04018486425e-16, eta = Ddelta/(q^2 (N-1+beta)) = 0.0019280937]
+  proved: |K - t_N| <= Ddelta U/(q^2 (N-1+beta)) = 2.0108532e-19   (rho := Ddelta/q^2 = 7.7109646; relative: 0.001933)
+  K in [1.03817401105846e-16, 1.04219571744680e-16]
+  factor -(mu+^2/(D20 E20)) q^3 = [0.133791345684933 +/- 3.17e-16]   (mu+ = [-1.60154915970093 +/- 3.48e-15])
+  S_infinity in [1.38898697992327e-17, 1.39436767506590e-17]
+  (H0'),(H2'),(H5) VERIFIED   [g = (gamma + A_4/(lam q))/q^2 = -3.499259937, C2 = 7.9318425]
+  proved (Theorem 2): |K (1 - g/(N-1+beta)) - t_N| <= 2.0092856e-22
+  K in [1.03927351216678099e-16, 1.03927753743443683e-16]   (second order; relative half-width 1.94e-6)
+  S_infinity in [1.39045801727498018e-17, 1.39046340273478177e-17]   (second order)
+  ZERO EXCLUDED: sign(K) = +1,  sign(S_infinity) = +1
+step 2: l = b = 567180005798951/1000000000000000 (exact coefficients)
+  q = [0.611842128210392 +/- 2.29e-16]   beta = [0.268522094380148 +/- 2.37e-16]   A3/D20 = [1.659584293 +/- 2.52e-10]   c_2 = [0.5683657581 +/- 4.26e-11]
+  N = 4000  L = 999  prec = 1024   t_N = [-1.0915802411913382075e-16 +/- 4.54e-38]   max_{L<i<=N} u_i <= 1.09445360261e-16   rel. radius of c_N: 3.43e-291
+  (H1) |c_i| <= U w_i for L < i <= N               VERIFIED   [max u_i <= 1.09445360261e-16, U = 1.09445360261e-16]
+  (H2) |delta_N| <= Ddelta U w_(N-2)               VERIFIED   [|delta_N|/(U w_(N-2)) = 1.306905823, Ddelta = 2.886605698]
+  (H3) kappa Ddelta + C <= Ddelta                  VERIFIED   [kappa = 0.000678403, C = 2.884647415 = |gamma| 2.0966836 + sigma/|lam| 0.78796378 + eps_NL/|lam| 8.53e-980]
+  (H4) u_N + Ddelta U/(q^2 (N-1+beta)) <= U        VERIFIED   [u_N = 1.09158024119e-16, eta = Ddelta/(q^2 (N-1+beta)) = 0.0019280937]
+  proved: |K - t_N| <= Ddelta U/(q^2 (N-1+beta)) = 2.1102091e-19   (rho := Ddelta/q^2 = 7.7109646; relative: 0.001933)
+  K in [-1.09369045033793e-16, -1.08947003204475e-16]
+  factor -(mu+^2/(D20 E20)) q^3 = [0.133791345684932 +/- 4.67e-16]   (mu+ = [-1.60154915970093 +/- 2.24e-15])
+  S_infinity in [-1.46326317116585e-17, -1.45761661667559e-17]
+  (H0'),(H2'),(H5) VERIFIED   [g = (gamma + A_4/(lam q))/q^2 = -3.499259937, C2 = 7.9318425]
+  proved (Theorem 2): |K (1 - g/(N-1+beta)) - t_N| <= 2.1085641e-22
+  K in [-1.09062808371509200e-16, -1.09062385992408915e-16]   (second order; relative half-width 1.94e-6)
+  S_infinity in [-1.45916598962023376e-17, -1.45916033855337140e-17]   (second order)
+  ZERO EXCLUDED: sign(K) = -1,  sign(S_infinity) = -1
+ZERO CERTIFIED: K(5, .) and S_infinity(5, .) each have a zero in (141795001449737/250000000000000, 567180005798951/1000000000000000)   [sign(S_infinity) = +1 at a, -1 at b]
+RESULT: CERTIFIED

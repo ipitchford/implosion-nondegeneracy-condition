@@ -1,0 +1,127 @@
+% Section: setting, recursion, notation
+\section{Setting: a planar polynomial field at a saddle-node}\label{sec:setting}
+
+\subsection{The field and its formal invariant curve}
+
+Let $\lambda\neq0$, $D_{ij}$, $E_{ij}$ be real numbers with $D_{20}\neq 0$, and put
+\begin{align*}
+F(x,y) &= D_{20}x^2 + D_{11}xy + D_{02}y^2 + D_{30}x^3 + D_{21}x^2y + D_{12}xy^2 + D_{03}y^3,\\
+G(x,y) &= E_{20}x^2 + E_{11}xy + E_{02}y^2 + E_{30}x^3 + E_{21}x^2y + E_{12}xy^2 + E_{03}y^3 .
+\end{align*}
+The vector field is
+\begin{equation}\tag{S}\label{eq:S}
+x' = F(x,y),\qquad y' = \lambda y + G(x,y).
+\end{equation}
+The origin is an equilibrium whose linear part is $\operatorname{diag}(0,\lambda)$, and the flow along
+the direction of the zero eigenvalue starts with the quadratic term $D_{20}x^2$: a saddle-node. A \emph{formal invariant curve} $y=h(x)=\sum_{n\ge2}c_nx^n$ is a formal power series solution of
+\begin{equation}\tag{IC}\label{eq:IC}
+h'(x)\,F\bigl(x,h(x)\bigr) = \lambda\,h(x) + G\bigl(x,h(x)\bigr).
+\end{equation}
+Throughout, $[x^n]f$ or $f_n$ denotes the coefficient of $x^n$ in a formal power series $f$, and $[P]$ is $1$
+if the statement $P$ holds and $0$ otherwise.
+
+\begin{lemma}[the recursion]\label{lem:recursion}
+Equation \eqref{eq:IC} has exactly one solution $h=\sum_{n\ge 2}c_nx^n$. It is given by $c_0=c_1=0$ and, for
+$n\ge2$,
+\begin{equation}\tag{R}\label{eq:R}
+\begin{aligned}
+\lambda c_n ={}& \bigl(D_{20}(n-1)-E_{11}\bigr)c_{n-1} + \bigl(D_{30}(n-2)-E_{21}\bigr)c_{n-2}\\
+&+ \bigl(D_{11}\tfrac n2-E_{02}\bigr)(h^2)_n + \bigl(D_{21}\tfrac{n-1}{2}-E_{12}\bigr)(h^2)_{n-1}\\
+&+ D_{02}\tfrac{n+1}{3}(h^3)_{n+1} + \bigl(D_{12}\tfrac n3-E_{03}\bigr)(h^3)_n + D_{03}\tfrac{n+1}{4}(h^4)_{n+1}\\
+&- E_{20}[n=2] - E_{30}[n=3].
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $hh'=(h^2)'/2$, $h^2h'=(h^3)'/3$ and $h^3h'=(h^4)'/4$, the left side of \eqref{eq:IC} equals
+\[
+D_{20}x^2h' + D_{30}x^3h' + (D_{11}x+D_{21}x^2)\frac{(h^2)'}{2} + (D_{02}+D_{12}x)\frac{(h^3)'}{3} + D_{03}\frac{(h^4)'}{4},
+\]
+and $[x^n]\bigl(x^af'\bigr)=(n-a+1)f_{n-a+1}$. Taking $[x^n]$ of both sides of \eqref{eq:IC} gives
+\eqref{eq:R}. Because $h$ starts at order $2$, $(h^2)_n$ involves only $c_i$ with $i\le n-2$, $(h^3)_{n+1}$
+only $i\le n-3$, and $(h^4)_{n+1}$ only $i\le n-5$. So the right side of \eqref{eq:R} involves only
+$c_2,\dots,c_{n-1}$, and \eqref{eq:R} determines $c_n$ uniquely because $\lambda\ne0$.
+\end{proof}
+
+In particular $c_2=-E_{20}/\lambda$.
+
+\subsection{The normalised coefficients and the constant \texorpdfstring{$K$}{K}}
+
+Define
+\begin{gather*}
+q=\frac{D_{20}}{\lambda},\qquad A_3 = D_{30}+D_{11}c_2,\qquad \beta=\frac{\lambda A_3-D_{20}E_{11}}{D_{20}^2},\\
+\delta_n = c_n - q\,(n-1+\beta)\,c_{n-1},\qquad
+\omega_n = |q|^n\,\Gamma(n+\beta)\quad(n+\beta>0),\\
+t_n=\frac{c_n}{q^n\,\Gamma(n+\beta)},\qquad u_n=|t_n|=\frac{|c_n|}{\omega_n}.
+\end{gather*}
+Three identities are used throughout. Whenever $n-1+\beta>0$,
+\begin{equation}\tag{W}\label{eq:W}
+\omega_n = |q|\,(n-1+\beta)\,\omega_{n-1},\qquad\text{hence}\qquad
+\frac{\omega_{n-s}}{\omega_n}=\frac{|q|^{-s}}{\prod_{j=1}^{s}(n-j+\beta)}
+\end{equation}
+for integers $s\ge0$ with $n-s+\beta>0$; this is $\Gamma(z+1)=z\Gamma(z)$. Dividing the definition of
+$\delta_n$ by $q^n\Gamma(n+\beta)=q\,(n-1+\beta)\cdot q^{n-1}\Gamma(n-1+\beta)$ gives
+\begin{equation}\tag{D}\label{eq:D}
+t_n-t_{n-1}=\frac{\delta_n}{q^n\,\Gamma(n+\beta)},\qquad\text{so}\qquad |t_n-t_{n-1}|=\frac{|\delta_n|}{\omega_n}.
+\end{equation}
+Finally, from the definition of $\beta$,
+\begin{equation}\tag{B}\label{eq:B}
+q\beta=\frac{A_3}{D_{20}}-\frac{E_{11}}{\lambda}.
+\end{equation}
+
+\begin{definition}\label{def:K}
+$K:=\lim_{n\to\infty}t_n$, when the limit exists.
+\end{definition}
+
+The number $K$ records the normalised factorial growth of the coefficients:
+\[
+\frac{c_n}{q^n\Gamma(n+\beta)}\longrightarrow K.
+\]
+When $K\ne0$, this is equivalently $c_n\sim Kq^n\Gamma(n+\beta)$. Kristiansen~\cite{Kristiansen2025}
+proves convergence of a limit of this kind for analytic saddle-nodes written in the form
+$\dot x=x^2$, $\dot y=-(1+ax)y+f(x,y)$: the coefficients $\phi_n$ of the formal centre manifold satisfy
+$(-1)^n\phi_n/\Gamma(n+a)\to S_\infty$ (see Section~\ref{sec:related}). That result is cited here only as
+context for existence; the reduction of \eqref{eq:S} to that form is not carried out. The theorems below
+instead turn finitely many computed coefficients into a two-sided bound for $K$ and prove existence of the
+limit whenever their explicit hypotheses are verified. No certified statement of this paper relies on the
+cited general theorem.
+
+\subsection{Notation}
+
+Table~\ref{tab:notation} collects the notation. Two points need care. First, the letter $w$ is used by the
+source paper both for a phase variable and for a sequence; the weights of the present paper are therefore
+written $\omega_n$. The certificate scripts print the weights as \texttt{w\_i}. Second, the symbols
+$\sigma_i$ ($i\ge3$) of Lemma~\ref{lem:linear} are constants of the estimate and have nothing to do with the
+phase variable $\sigma$ of Section~\ref{sec:source}.
+
+\begin{table}[ht]
+\centering
+\caption{Notation.}\label{tab:notation}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$F$, $G$, $\lambda$, $D_{ij}$, $E_{ij}$ & the field \eqref{eq:S}; $\lambda\neq0$, $D_{20}\ne0$\\
+$h=\sum_{n\ge2}c_nx^n$ & the formal invariant curve, \eqref{eq:IC}, \eqref{eq:R}\\
+$q=D_{20}/\lambda$, $A_3$, $\beta$ & growth rate and exponent of the coefficients\\
+$\omega_n=|q|^n\Gamma(n+\beta)$ & weights; $t_n=c_n/(q^n\Gamma(n+\beta))$, $u_n=|t_n|$\\
+$\delta_n=c_n-q(n-1+\beta)c_{n-1}$ & first difference, \eqref{eq:D}\\
+$K=\lim t_n$ & the constant to be enclosed\\
+$L$, $N$ & head length and truncation index, $N\ge4L+2$\\
+$p$, $v$ & head $\sum_{i\le L}c_ix^i$ and tail $\sum_{i>L}c_ix^i$ of $h$\\
+$A$, $B$, $\Pi_1,\dots,\Pi_5$, $\alpha_i(n)$ & polynomials and coefficients of the linear recursion \eqref{eq:L}\\
+$\mathrm{NL}_n$ & remainder of \eqref{eq:L}, at least quadratic in the tail\\
+$\gamma$, $\sigma_i$, $\varepsilon_{\mathrm{NL}}$, $\kappa$, $C$ & constants of Theorem~\ref{thm:tail}\\
+$U$, $D_\delta$ & the two numbers chosen by the certificate, (H1)--(H4)\\
+$g$, $C_2$, $\bar R$ & constants of Theorem~\ref{thm:second}\\
+$d$, $\ell$, $r$ & dimension, parameter and similarity speed of the source system\\
+$r^*(d,\ell)$, $P_2=(\bar\sigma,\bar w)$ & limiting speed and the equilibrium studied\\
+$\mu$ & $-\partial_r\lambda_+$ at $r=r^*$ (written $\mu_+$ in the script output)\\
+$a_\infty$, $w_o$, $\psi_o$, $\nu_\infty$ & constants of the source paper at $r=r^*$; $\nu_\infty=\beta$\\
+$\Lambda$ & the factor of Theorems~\ref{thm:relation} ($\Lambda>0$) and~\ref{thm:relationplus}\\
+$S_\infty^{(7.23)}$, $S_\infty^{(\mathrm I)}$ & the two normalisations of $S_\infty$ in the source paper\\
+\bottomrule
+\end{tabular}
+\end{table}

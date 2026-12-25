@@ -1,0 +1,364 @@
+% Section: the source system and the relation between S_infinity and K
+\section{The implosion system and the relation \texorpdfstring{$S_\infty=\Lambda K$}{S\_infinity = Lambda K}}\label{sec:source}
+
+This section identifies the field to which Theorems~\ref{thm:tail}--\ref{thm:cont} are applied, fixes the
+reading of the definition of $S_\infty$ used in this paper, and proves that whenever the relevant limits
+exist, $S_\infty$ is a positive multiple of $K$. All equation numbers of the form (1.9), (5.4), (F.2),
+\dots\ and all page numbers in this section refer to the arXiv version~\cite{MRRS1arxiv} of the source
+paper.
+
+\subsection{The field at the equilibrium \texorpdfstring{$P_2$}{P2} for \texorpdfstring{$r=r^*$}{r = r*}}
+
+The source paper studies the system $dw/dx=-\Delta_1/\Delta$, $d\sigma/dx=-\Delta_2/\Delta$ (1.9) with
+\begin{gather*}
+\Delta=(w-1)^2-\sigma^2,\qquad \Delta_1=w(w-1)(w-r)-d\,(w-w_e)\,\sigma^2,\qquad w_e=\frac{\ell(r-1)}{d},\\
+\Delta_2=\frac{\sigma}{\ell}\Bigl[(\ell+d-1)w^2-w(\ell+d+\ell r-r)+\ell r-\ell\sigma^2\Bigr]
+\end{gather*}
+((1.10), (1.11)); $d$ is the dimension, $\ell>0$ a parameter and $r$ the similarity speed. Throughout this
+section $d>1$ and $0<\ell<d$ are real numbers, $s:=\sqrt d$, and
+\[
+r=r^*(d,\ell)=\frac{d+\ell}{\ell+\sqrt d}\qquad\text{(1.12)},\qquad P_2=(\bar\sigma,\bar w)=\Bigl(\frac{s}{\ell+s},\ \frac{\ell}{\ell+s}\Bigr)\qquad\text{(F.3)}.
+\]
+With the time $t$ defined by $dt/dx=-1/\Delta$ the system is $w'=\Delta_1$, $\sigma'=\Delta_2$. Let
+\[
+m_{11}=\partial_w\Delta_1,\quad m_{12}=\partial_\sigma\Delta_1,\quad m_{21}=\partial_w\Delta_2,\quad m_{22}=\partial_\sigma\Delta_2\qquad\text{at }P_2
+\]
+(the numbers $c_1,c_3,c_2,c_4$ of (2.41)). A direct computation gives
+\[
+m_{21}=-\frac{s\,\bigl(d(s-1)+\ell(s+1)\bigr)}{\ell\,(\ell+s)^2}<0,\qquad m_{22}=-2\bar\sigma^2=-\frac{2d}{(\ell+s)^2},
+\]
+so that the following are well defined:
+\[
+\lambda:=m_{11}+m_{22},\qquad c_+:=\frac{m_{11}}{m_{21}},\qquad c_-:=-\frac{m_{22}}{m_{21}} .
+\]
+New coordinates $(x,y)$ (written $(\widetilde W,\widetilde\Sigma)$ in Lemma~3.4 of the source) are defined by
+\[
+w-\bar w=c_-x+c_+y,\qquad \sigma-\bar\sigma=x+y,
+\]
+so that
+\begin{equation}\label{eq:xy}
+x'=\frac{-\Delta_1+c_+\Delta_2}{c_+-c_-},\qquad y'=\frac{\Delta_1-c_-\Delta_2}{c_+-c_-}.
+\end{equation}
+
+\begin{lemma}[normal form at $r^*$]\label{lem:normalform}
+Let $d>1$, $0<\ell<d$, $r=r^*$. Then $\Delta_1(P_2)=\Delta_2(P_2)=0$, $m_{11}m_{22}-m_{12}m_{21}=0$,
+$\lambda\ne0$ and $c_+-c_-=\lambda/m_{21}\neq0$. In the coordinates $(x,y)$ the right sides of
+\eqref{eq:xy} are polynomials of degree $3$ without constant term whose linear parts are $0$ and
+$\lambda y$: the system has the form \eqref{eq:S},
+\[
+x'=F(x,y),\qquad y'=\lambda y+G(x,y),
+\]
+with $D_{ij}=\tilde d_{ij}/(c_+-c_-)$ and $E_{ij}=\tilde e_{ij}/(c_+-c_-)$, where $\tilde d_{ij}$,
+$\tilde e_{ij}$ are the Taylor coefficients of $-\Delta_1+c_+\Delta_2$ and $\Delta_1-c_-\Delta_2$ in $(x,y)$.
+Moreover, with $s=\sqrt d$,
+\begin{gather*}
+\lambda=-\frac{d(d-s)+2d+\ell(d+s)}{(\ell+s)^2},\qquad c_+=\ell,\qquad c_-=-\frac{2\ell s}{d(s-1)+\ell(s+1)},\\
+c_+-c_-=\frac{\ell\,\bigl(d(s-1)+\ell(s+1)+2s\bigr)}{d(s-1)+\ell(s+1)},\qquad
+\tilde d_{20}=-\frac{4\ell d\,(s-1)(d-\ell)(d+\ell)}{(\ell+s)\,\bigl(d(s-1)+\ell(1+s)\bigr)^2},\\
+\tilde e_{20}=-\frac{\ell\,(s-1)\,s\,(1+s)(\ell+d)\;\mathcal P(\ell)}{(\ell+s)\,\bigl(d(s-1)+\ell(1+s)\bigr)^3},\qquad
+\mathcal P(\ell)=\ell^2(s-1)-2\ell s(1+s)^2+s^3(-2+5s-3s^2).
+\end{gather*}
+\end{lemma}
+\begin{proof}
+The equalities $\Delta_1(P_2)=\Delta_2(P_2)=0$ and $m_{11}m_{22}-m_{12}m_{21}=0$ at $r=r^*$, and the closed
+forms, are identities between rational functions of $(s,\ell)$; they are verified by exact symbolic
+computation (script \texttt{identities.py}, and checks B1--B15 of \texttt{dict\_check.py};
+Section~\ref{sec:certificate}). From the closed form, $\lambda<0$ for $s>1$, $\ell>0$, and
+$c_+-c_-=(m_{11}+m_{22})/m_{21}=\lambda/m_{21}$ by the definition of $c_\pm$. The matrix $M=\bigl(\begin{smallmatrix}m_{11}&m_{12}\\ m_{21}&m_{22}\end{smallmatrix}\bigr)$ of the linear
+part of $(w',\sigma')=(\Delta_1,\Delta_2)$ satisfies, using $m_{12}=m_{11}m_{22}/m_{21}$,
+\[
+M\binom{c_+}{1}=\binom{m_{11}^2/m_{21}+m_{12}}{m_{11}+m_{22}}=\lambda\binom{c_+}{1},\qquad
+M\binom{c_-}{1}=\binom{-m_{11}m_{22}/m_{21}+m_{12}}{0}=0 .
+\]
+So in the coordinates $(x,y)$ the field has no constant term and linear part exactly
+$\operatorname{diag}(0,\lambda)$. $\Delta_1$ and $\Delta_2$ are polynomials of degree $3$ in $(\sigma,w)$, and
+the change of coordinates is linear.
+\end{proof}
+
+For rational $\ell$ and integer $d$ the certificate script performs the same verification again in exact
+arithmetic in $\mathbb Q(\sqrt d)$ before it starts (Section~\ref{sec:certificate}). We also need the number
+\begin{equation}\label{eq:mu}
+\mu:=-\frac{4d}{d(s-1)+\ell+s(2+\ell)}<0\qquad\text{(F.4)},
+\end{equation}
+which the source defines as $\mu_+^\infty=-\partial_r\lambda_+(r^*)$, $\lambda_+(r)$ being the eigenvalue at
+$P_2(r)$ that vanishes at $r=r^*$ (check B12 confirms the closed form from this definition). In the
+statements below $\mu$ enters only through positive factors.
+
+\subsection{The definition of \texorpdfstring{$S_\infty$}{S\_infinity} in the source paper}
+
+Put, at $r=r^*$ (the values at $b=0$ of (4.16), (5.2) and (G.1), where $b=r^*-r$),
+\begin{gather*}
+a_\infty:=\frac{|\lambda|}{|\mu|},\qquad w_o:=\frac{\mu}{D_{20}},\qquad \psi_o:=-\frac{E_{20}\,\mu}{D_{20}\,\lambda},\\
+\tilde D_{ij}:=\frac{D_{ij}\,\psi_o^{\,j}\,w_o^{\,i+j-1}}{|\mu|},\qquad
+\tilde E_{ij}:=\frac{E_{ij}\,\psi_o^{\,j-1}\,w_o^{\,i+j-1}}{|\lambda|},\qquad
+\nu_\infty:=-a_\infty\bigl(\tilde D_{11}+\tilde D_{30}-\tilde E_{11}\bigr),
+\end{gather*}
+and define the polynomials in $x$ ((G.3), (G.4), and the display after (4.39))
+\begin{align*}
+H_1^0&=-(\tilde E_{11}+\tilde E_{30})+(\tilde E_{02}+\tilde E_{21})x-\tilde E_{12}x^2+\tilde E_{03}x^3,\\
+H_2^0&=(\tilde D_{11}+\tilde D_{30})x-(\tilde D_{02}+\tilde D_{21})x^2+\tilde D_{12}x^3-\tilde D_{03}x^4,\\
+G_1&=\tilde E_{11}x-(2\tilde E_{02}+\tilde E_{21})x^2+2\tilde E_{12}x^3-3\tilde E_{03}x^4,\\
+G_2&=-\tilde D_{11}x+(2\tilde D_{02}+\tilde D_{21})x^2-2\tilde D_{12}x^3+3\tilde D_{03}x^4,\\
+M_{11}&=-\tilde E_{02}x+\tilde E_{12}x^2-3\tilde E_{03}x^3,\qquad M_{12}=-\tilde E_{03}x^2,\\
+M_{21}&=\tilde D_{02}x-\tilde D_{12}x^2+3\tilde D_{03}x^3,\qquad M_{22}=\tilde D_{03}x^2 .
+\end{align*}
+For a function or formal series $\Psi$ put
+$\widetilde{\mathrm{NL}}_1^0=-xM_{11}\Psi^2+x^2M_{12}\Psi^3$ and
+$\widetilde{\mathrm{NL}}_2^0=-xM_{21}\Psi^2+x^2M_{22}\Psi^3$. The \emph{limiting problem} (5.4) is
+\begin{multline}\tag{LP}\label{eq:LP}
+\bigl[1+H_2^0+G_2\widetilde\Psi+\widetilde{\mathrm{NL}}_2^0\bigr](-x^2)\,\widetilde\Psi'
++\bigl[-2x\bigl(1+H_2^0+G_2\widetilde\Psi+\widetilde{\mathrm{NL}}_2^0\bigr)-a_\infty(1+G_1)+2xG_2\bigr]\widetilde\Psi\\
+=x\Bigl[a_\infty H_1^0-2(1+H_2^0)+a_\infty\frac{\widetilde{\mathrm{NL}}_1^0}{x}-2\,\widetilde{\mathrm{NL}}_2^0\Bigr].
+\end{multline}
+The source then conjugates (pp.~50--52). Let
+\begin{equation}\label{eq:xi}
+\xi(x):=\frac{2x(1+H_2^0)+a_\infty(1+G_1)-2xG_2}{x^2\,(1+H_2^0)}-\frac{a_\infty}{x^2}-\frac{\nu_\infty+2}{x},\qquad
+\mathcal M(x):=\exp\Bigl(-\int_0^x\xi\Bigr)
+\end{equation}
+(this $\xi$ equals the expression printed on p.~51; check A11), and write
+$\widetilde\Psi=\mathcal M\cdot x\,\Theta$. With $F_0:=a_\infty H_1^0-2(1+H_2^0)$,
+$\mathcal F:=a_\infty\widetilde{\mathrm{NL}}_1^0/x-2\widetilde{\mathrm{NL}}_2^0+\bigl[G_2\widetilde\Psi+\widetilde{\mathrm{NL}}_2^0\bigr]\bigl(2\widetilde\Psi+x\widetilde\Psi'\bigr)$
+and $\mathcal G:=-(\mathcal F+F_0)/\bigl(\mathcal M\,(1+H_2^0)\bigr)$, the equation for $\Theta$ is ((5.7), (5.15))
+\begin{equation}\label{eq:Theta}
+x^2\Theta'+\bigl[a_\infty+(\nu_\infty+3)x\bigr]\Theta=\mathcal G,\qquad \Theta=\sum_{k\ge0}\theta_kx^k,\quad \mathcal G=\sum_{k\ge0}\mathsf g_kx^k,
+\end{equation}
+that is ((5.16)) $a_\infty\theta_0=\mathsf g_0$ and $(k+\nu_\infty+3)\theta_k+a_\infty\theta_{k+1}=\mathsf g_{k+1}$
+for $k\ge0$. The source defines ((5.20), (7.23), Appendix~I)
+\[
+\mathsf w_k:=\frac{a_\infty^{\,k}\,\theta_k}{\Gamma(\nu_\infty+k+3)},\qquad
+S_\infty^{(7.23)}:=\frac{1}{a_\infty}\sum_{j=0}^{\infty}\frac{(-1)^j\,a_\infty^{\,j}\,\mathsf g_j}{\Gamma(\nu_\infty+j+3)},\qquad
+S_\infty^{(\mathrm I)}:=\frac{1}{a_\infty}\lim_{k\to\infty}(-1)^k\,\mathsf w_k .
+\]
+\begin{lemma}[the two normalisations]\label{lem:norm}
+Assume $\nu_\infty>-3$. For every $k\ge0$,
+\begin{equation}\tag{T}\label{eq:T}
+(-1)^k\,\mathsf w_k=\frac{1}{a_\infty}\sum_{j=0}^{k}\frac{(-1)^j\,a_\infty^{\,j}\,\mathsf g_j}{\Gamma(\nu_\infty+j+3)} .
+\end{equation}
+Hence $S_\infty^{(7.23)}=\lim_k(-1)^k\mathsf w_k$ and $S_\infty^{(\mathrm I)}=S_\infty^{(7.23)}/a_\infty$ whenever
+the limit exists: the two normalisations differ by the positive factor $1/a_\infty$, and they vanish
+together and have the same sign.
+\end{lemma}
+\begin{proof}
+$\mathsf w_0=\theta_0/\Gamma(\nu_\infty+3)=\mathsf g_0/(a_\infty\Gamma(\nu_\infty+3))$, and by the recursion for
+$\theta_k$,
+$\mathsf w_{k+1}+\mathsf w_k=a_\infty^{\,k}\bigl[a_\infty\theta_{k+1}+(\nu_\infty+k+3)\theta_k\bigr]/\Gamma(\nu_\infty+k+4)=a_\infty^{\,k}\mathsf g_{k+1}/\Gamma(\nu_\infty+k+4)$.
+So $(-1)^{k+1}\mathsf w_{k+1}=(-1)^k\mathsf w_k+\frac{1}{a_\infty}(-1)^{k+1}a_\infty^{\,k+1}\mathsf g_{k+1}/\Gamma(\nu_\infty+k+4)$,
+and \eqref{eq:T} follows by induction.
+\end{proof}
+
+\subsection{Which coefficients are used}\label{sec:reading}
+
+The function $S_\infty$ is taken here for the limiting problem obtained from the system (1.9)--(1.11) by
+the changes of variables of the source paper: the definitions of the two cubic polynomials
+$-\Delta_1+c_+\Delta_2$ and $\Delta_1-c_-\Delta_2$ in (3.16)--(3.18), the renormalisation (4.13)--(4.14), the
+definition of $F_1$ on p.~44, and (4.34)--(4.35). This fixes every coefficient above; in particular
+$\tilde d_{21}$ is the Taylor coefficient of $x^2y$ in $-\Delta_1+c_+\Delta_2$ (it equals the expression
+printed for $\tilde d_{21}$ in the proof of Lemma~3.4, p.~35), and $M_{12}=-\tilde E_{03}x^2$ (the sign given
+by (4.35)). The text of the source also refers the reader to the lists (F.2) and (G.5) for these
+coefficients, and each of the two lists differs from the above in one line: the line printed for
+$\tilde d_{21}$ in (F.2) coincides with the line printed for $\tilde d_{12}$; and (G.5), like the display
+after (4.39), prints $M_{12}=\tilde E_{03}x^2$, with the opposite sign to (4.35). Section~\ref{sec:comparison}
+gives the details and the numerical consequences. Among the four combinations of these two choices, the one
+used here is the only one for which \eqref{eq:LP} is the transform of the invariance equation \eqref{eq:IC}
+of the field of Lemma~\ref{lem:normalform} (Lemma~\ref{lem:identity} below gives the residual for the other
+sign of $M_{12}$). Nothing is certified in this paper for the other three combinations. The journal version
+of the source paper was not compared.
+
+\subsection{Statement}
+
+\begin{theorem}[the relation]\label{thm:relation}
+Let $d>1$ and $0<\ell<d$ be real, $r=r^*(d,\ell)$, and let $\lambda$, $\mu$, $D_{ij}$, $E_{ij}$ be as in
+Lemma~\ref{lem:normalform} and \eqref{eq:mu}; let $c_n$, $q$, $\beta$, $t_n$ be as in
+Section~\ref{sec:setting} for this field, and let the limiting problem \eqref{eq:LP} be taken with the
+coefficients of Section~\ref{sec:reading}.
+\begin{itemize}[leftmargin=2.2em]
+\item[(a)] \emph{Signs.} $\lambda<0$, $\mu<0$, $c_+-c_->0$, $D_{20}<0$, $E_{20}>0$. Hence
+$a_\infty=\lambda/\mu>0$, $w_o>0$, $\psi_o>0$, $q>0$, and
+\[
+\Lambda:=\frac{w_o^2\,q^3}{\psi_o}=-\frac{\mu\,D_{20}^2}{E_{20}\,\lambda^2}>0,\qquad
+\frac{\Lambda}{a_\infty}=-\frac{\mu^2}{D_{20}E_{20}}\,q^3>0 .
+\]
+\item[(b)] \emph{Identities.} $\tilde D_{20}=-1$, $\tilde E_{20}=1$; $\nu_\infty=\beta$; $a_\infty w_oq=1$;
+$c_2=\psi_o/w_o$.
+\item[(c)] \emph{Formal dictionary.} \eqref{eq:LP} has exactly one formal power series solution
+$\widetilde\Psi=\sum_{m\ge0}\widetilde\Psi_mx^m$; it has $\widetilde\Psi_0=0$ and
+\[
+\widetilde\Psi_m=(-1)^{m+1}\,\frac{c_{m+2}\,w_o^{\,m+1}}{\psi_o}\quad(m\ge1),\qquad\text{that is}\qquad
+w_o\psi_o\,x^2\bigl(1-\widetilde\Psi(x)\bigr)=h(-w_ox).
+\]
+The series of the source paper is the transform, under $x_{\mathrm{field}}=-w_ox$,
+$y=w_o\psi_ox^2(1-\widetilde\Psi)$, of the unique formal invariant curve of the field.
+\item[(d)] \emph{Exact relation at finite order.} Assume $\nu_\infty>-3$. Let
+$\mathcal N:=1/\mathcal M=\exp\bigl(\int_0^x\xi\bigr)=\sum_j\mathcal N_jx^j$ and
+$\mathcal M=\sum_j\mathcal M_jx^j$. For every $k\ge0$,
+\begin{align*}
+(-1)^k\mathsf w_k&=\Lambda\sum_{j=0}^{k}\mathcal N_j\,(-a_\infty)^j\,t_{k+3-j}\,\frac{\Gamma(\nu_\infty+k+3-j)}{\Gamma(\nu_\infty+k+3)},\\
+\Lambda\,t_{k+3}&=\sum_{j=0}^{k}\mathcal M_j\,(-a_\infty)^j\,\bigl[(-1)^{k-j}\mathsf w_{k-j}\bigr]\,\frac{\Gamma(\nu_\infty+k+3-j)}{\Gamma(\nu_\infty+k+3)} .
+\end{align*}
+\item[(e)] \emph{Limit.} Assume $\nu_\infty>-2$ (the source assumes $\nu_\infty>0$, (5.3)). Then $(t_n)$ is
+bounded and convergent if and only if $\bigl((-1)^k\mathsf w_k\bigr)$ is bounded and convergent, and in that
+case
+\[
+S_\infty^{(7.23)}=\lim_{k\to\infty}(-1)^k\mathsf w_k=\Lambda\,K,\qquad
+S_\infty^{(\mathrm I)}=\frac{\Lambda}{a_\infty}\,K=-\frac{\mu^2}{D_{20}E_{20}}\,q^3\,K .
+\]
+In particular $S_\infty\ne0$ if and only if $K\ne0$, and $\operatorname{sign}S_\infty=\operatorname{sign}K$, in
+both normalisations. Moreover
+\[
+(-1)^k\mathsf w_k-\Lambda t_{k+3}=-\frac{a_\infty\,\xi(0)\,\Lambda\,t_{k+2}}{\nu_\infty+k+2}+O(k^{-2}).
+\]
+\end{itemize}
+\end{theorem}
+
+Existence of $K$ is an input of part~(e). For the nine cases of Section~\ref{sec:results} it is supplied by
+Theorem~\ref{thm:tail} and the certificates. Parts (b)--(e) rest only on polynomial identities in free
+symbols and on Lemma~\ref{lem:limit}; they hold for any real coefficients $D_{ij}$, $E_{ij}$, $\lambda$, $\mu$
+with $\lambda<0$, $\mu<0$ and $D_{20}$, $E_{20}$ non-zero.
+
+\subsection{Proof}
+
+Several steps are polynomial identities in finitely many indeterminates. Each is verified by expansion in
+exact rational arithmetic by the script \texttt{dict\_check.py} of the bundle; the label of the check is
+given in brackets.
+
+\paragraph{Step 0: signs (a).} By Lemma~\ref{lem:normalform}, each term of the numerator of $-\lambda$ is
+positive for $s>1$, $\ell>0$; the denominator in \eqref{eq:mu} is positive; $c_+-c_->0$; and
+$\tilde d_{20}<0$ for $0<\ell<d$, so $D_{20}<0$. For $\tilde e_{20}$:
+$\mathcal P(0)=-3s^3(s-1)(s-\tfrac23)<0$, and
+$\mathcal P'(\ell)=2(s-1)\bigl(\ell-s(1+s)^2/(s-1)\bigr)<0$ on $[0,d]$ because
+$s(1+s)^2/(s-1)-d=s(3s+1)/(s-1)>0$. So $\mathcal P<0$ on $[0,d]$, $\tilde e_{20}>0$ and $E_{20}>0$. (This is
+the argument of Appendix~F of the source, p.~159.) The signs of $a_\infty$, $w_o$, $\psi_o$, $q$ and
+$\Lambda$ follow, and the two expressions for $\Lambda$ and for $\Lambda/a_\infty$ are identities [A4, A5].
+Since $\mu<0$ and $\lambda<0$, $|\mu|=-\mu$ and $|\lambda|=-\lambda$ in the definitions of $\tilde D_{ij}$,
+$\tilde E_{ij}$, $a_\infty$.
+
+\paragraph{Step 1: identities (b).} $\tilde D_{20}=D_{20}w_o/|\mu|=-1$ and
+$\tilde E_{20}=E_{20}w_o/(|\lambda|\psi_o)=1$ [A1];
+$a_\infty w_oq=(\lambda/\mu)(\mu/D_{20})(D_{20}/\lambda)=1$ [A3];
+$\nu_\infty=-a_\infty(\tilde D_{11}+\tilde D_{30}-\tilde E_{11})=(\lambda D_{30}-D_{11}E_{20}-D_{20}E_{11})/D_{20}^2=\beta$
+[A2]; $c_2=-E_{20}/\lambda=\psi_o/w_o$ [A6]. These are identities of rational functions in free symbols
+$D_{ij}$, $E_{ij}$, $\lambda$, $\mu$. In $(s,\ell)$, $\beta$ equals both forms of (F.10) [B16, B17].
+
+\paragraph{Step 2: uniqueness of the formal solution of \eqref{eq:LP}.} Write \eqref{eq:LP} as
+$\mathcal E[\widetilde\Psi]:=(\text{left side})-(\text{right side})=0$. $\mathcal E$ is a polynomial in
+$(x,\widetilde\Psi,\widetilde\Psi')$ [A8] of the form
+\[
+\mathcal E=-a_\infty\widetilde\Psi+\sum c_{ijk}\,x^i\,\widetilde\Psi^{\,j}\,(\widetilde\Psi')^k,\qquad\text{with $i\ge1$, $k\le1$, and $i\ge2$ whenever $k=1$}
+\]
+[A9, A10]. For a formal series $\widetilde\Psi=\sum_{m\ge0}\widetilde\Psi_mx^m$: the coefficient of $x^0$ in
+$\mathcal E$ is $-a_\infty\widetilde\Psi_0$, so $\widetilde\Psi_0=0$. For $m\ge1$, a monomial
+$x^i\widetilde\Psi^{\,j}$ with $i\ge1$ contributes to $x^m$ only through $\widetilde\Psi_n$ with $n\le m-1$; a
+monomial $x^i\widetilde\Psi^{\,j}\widetilde\Psi'$ with $i\ge2$ contributes through $n\widetilde\Psi_nx^{n-1+i}$
+with $n\le m+1-i\le m-1$ and through $\widetilde\Psi^{\,j}$ with indices at most $m-2$. Hence the coefficient
+of $x^m$ is $-a_\infty\widetilde\Psi_m+(\text{polynomial in }\widetilde\Psi_1,\dots,\widetilde\Psi_{m-1})$, and
+since $a_\infty\neq0$ the series exists and is unique.
+
+\paragraph{Step 3: the formal dictionary (c).}
+\begin{lemma}[the key identity]\label{lem:identity}
+For free symbols $D_{ij}$, $E_{ij}$, $\lambda<0$, $\mu<0$ and indeterminates $x$, $P$, $P_1$, put
+$X:=-w_ox$, $H:=w_o\psi_ox^2(1-P)$ and $H_1:=-\psi_o\bigl(2x(1-P)-x^2P_1\bigr)$. Then
+\[
+H_1\cdot F(X,H)-\lambda H-G(X,H)=-\mu\,w_o\,\psi_o\,x^2\cdot\mathcal E(x,P,P_1),
+\]
+where $\mathcal E$ is the polynomial of Step~2. If $M_{12}$ is replaced by $+\tilde E_{03}x^2$, the two sides
+differ by $-\mu w_o\psi_ox^2\cdot\bigl(-2a_\infty\tilde E_{03}\,x^4P^3\bigr)$.
+\end{lemma}
+\begin{proof}
+Both statements are polynomial identities; they are verified by exact expansion [A7, A7c, A7d].
+\end{proof}
+Let $h$ be the formal invariant curve of Lemma~\ref{lem:recursion} and define the formal series
+$\widehat\Psi(x):=1-h(-w_ox)/(w_o\psi_ox^2)$; it is a power series because $h=O(x^2)$, and
+$\widehat\Psi_0=1-c_2w_o/\psi_o=0$ by (b). Substitute $P=\widehat\Psi(x)$, $P_1=\widehat\Psi'(x)$ in
+Lemma~\ref{lem:identity}. Then $H=h(X)$ at $X=-w_ox$, and by the chain rule
+$h'(X)=(dH/dx)/(dX/dx)=-(1/w_o)\cdot w_o\psi_o\bigl(2x(1-\widehat\Psi)-x^2\widehat\Psi'\bigr)=H_1$. So the left
+side of the identity is $h'F(X,h)-\lambda h-G(X,h)$ evaluated at $X=-w_ox$, which is $0$ by \eqref{eq:IC}.
+Hence $x^2\mathcal E[\widehat\Psi]=0$, so $\mathcal E[\widehat\Psi]=0$ (as $\mu w_o\psi_o\ne0$), and by Step~2,
+$\widehat\Psi=\widetilde\Psi$. Comparing coefficients of $x^{m+2}$ in
+$w_o\psi_ox^2(1-\widetilde\Psi)=\sum_nc_n(-w_ox)^n$ gives
+$-w_o\psi_o\widetilde\Psi_m=(-1)^mc_{m+2}w_o^{\,m+2}$, the formula of (c).
+
+\paragraph{Step 4: the conjugation and the exact relation (d).}
+\emph{$\xi$ is holomorphic at $0$ and $\mathcal M(0)=1$.} $\xi\cdot(1+H_2^0)$ is a polynomial in $x$ of degree
+$3$ [A12]. So $\xi$ is a rational function whose only possible poles are the zeros of the polynomial
+$1+H_2^0$, and $1+H_2^0(0)=1$. Let $R_0\in(0,\infty]$ be the smallest modulus of a zero of $1+H_2^0$. Then
+$\xi$, $\int_0^x\xi$, $\mathcal M$ and $\mathcal N=1/\mathcal M$ are holomorphic in $|x|<R_0$,
+$\mathcal M(0)=\mathcal N(0)=1$, $\mathcal N_1=\xi(0)=-\mathcal M_1$, and by Cauchy's estimates, for every
+$R_1\in(0,R_0)$ there is $C_1$ with $|\mathcal N_j|+|\mathcal M_j|\le C_1\,R_1^{-j}$. The
+value of $\xi(0)$ is
+$a_\infty\bigl[(\tilde D_{11}+\tilde D_{30})^2+\tilde D_{02}+\tilde D_{21}-\tilde E_{11}(\tilde D_{11}+\tilde D_{30})-2\tilde E_{02}-\tilde E_{21}\bigr]+2\tilde D_{11}$
+[A13].
+
+\emph{Conjugation.} With $\widetilde\Psi=\mathcal M\cdot x\Theta$ (so
+$\widetilde\Psi'=\mathcal M(\Theta+x\Theta'-\xi x\Theta)$) and $\mathcal G$ as in \eqref{eq:Theta},
+\[
+\mathcal E[\widetilde\Psi]=-x\,(1+H_2^0)\,\mathcal M\,\bigl[x^2\Theta'+(a_\infty+(\nu_\infty+3)x)\Theta-\mathcal G\bigr]
+\]
+identically in $(x,\Theta,\Theta',\mathcal M)$ [A14]. So $\widetilde\Psi$ solves \eqref{eq:LP} formally if and
+only if $\Theta=\widetilde\Psi/(x\mathcal M)$ solves \eqref{eq:Theta} formally. Every term of $\mathcal F$ is
+a product of a factor $O(x)$ ($M_{11}$, $M_{21}$, $G_2$, or an explicit power of $x$) and at least two factors
+from $\{\widetilde\Psi,x\widetilde\Psi'\}$, each of which is $O(x)$ with $x^m$-coefficient depending on
+$\theta_j$, $j\le m-1$, only; so $\mathsf g_n$ depends only on $\theta_j$ with $j\le n-3$. The recursion below
+\eqref{eq:Theta} therefore determines $(\theta_k)$ uniquely, and $(\theta_k)$ is the sequence of Taylor
+coefficients of $\Theta=\widetilde\Psi/(x\mathcal M)$ for the $\widetilde\Psi$ of Step~2.
+
+\emph{Proof of (d).} $x\Theta=\mathcal N\widetilde\Psi$ and $\widetilde\Psi_0=0$ give
+$\theta_k=\sum_{j=0}^{k}\mathcal N_j\widetilde\Psi_{k+1-j}$. By (c), $c_n=t_nq^n\Gamma(n+\beta)$ and
+$\beta=\nu_\infty$:
+$\widetilde\Psi_m=(-1)^{m+1}t_{m+2}\,q^{m+2}\,\Gamma(m+2+\nu_\infty)\,w_o^{\,m+1}/\psi_o$. Then, by the
+definition of $\mathsf w_k$,
+\[
+(-1)^k\mathsf w_k=\sum_{j=0}^{k}\mathcal N_j\,(-1)^j\,t_{k+3-j}\,\frac{a_\infty^{\,k}\,q^{k+3-j}\,w_o^{\,k+2-j}}{\psi_o}\,\frac{\Gamma(\nu_\infty+k+3-j)}{\Gamma(\nu_\infty+k+3)},
+\]
+and $a_\infty^{\,k}q^{k+3-j}w_o^{\,k+2-j}=(a_\infty qw_o)^{k-j}\,a_\infty^{\,j}\,q^3w_o^2=a_\infty^{\,j}q^3w_o^2$ by
+(b). This is the first formula. The second follows in the same way from
+$\widetilde\Psi=\mathcal M\cdot x\Theta$: $\widetilde\Psi_{k+1}=\sum_j\mathcal M_j\theta_{k-j}$ and
+$\theta_i=\mathsf w_i\,\Gamma(\nu_\infty+i+3)/a_\infty^{\,i}$.
+
+\paragraph{Step 5: the limit lemma and (e).}
+\begin{lemma}[limit lemma]\label{lem:limit}
+Let $\varsigma\ge1$, $a>0$, let $(y_i)_{i\ge0}$ be a real sequence with $|y_i|\le Y^*$ and $y_i\to Y$, and
+let $(n_j)_{j\ge0}$ satisfy $n_0=1$ and $|n_j|\le C_*R_1^{-j}$ for some $C_*,R_1>0$. Put
+\[
+z_k:=\sum_{j=0}^{k}n_j\,(-a)^j\,y_{k-j}\,\frac{\Gamma(\varsigma+k-j)}{\Gamma(\varsigma+k)} .
+\]
+Then $z_k\to Y$, and $z_k=y_k-a\,n_1\,y_{k-1}/(\varsigma+k-1)+O(k^{-2})$.
+\end{lemma}
+\begin{proof}
+Let $m=\varsigma+k$ and $B=a/R_1$. For $1\le j\le k$,
+$\Gamma(m-j)/\Gamma(m)=\prod_{i=1}^{j}(m-i)^{-1}$, and $m-i\ge m-k=\varsigma\ge1$ for every factor. If
+$j\le m/2$ every factor is at most $2/m$, so the product is at most $(2/m)^j$. If $j>m/2$ the factors with
+$i\le\lfloor m/2\rfloor$ are at most $2/m$ and the others are at most $1$, so the product is at most
+$(2/m)^{\lfloor m/2\rfloor}\le(2/m)^{m/2-1}$ (for $m\ge2$). Hence, for $m>2B$,
+\[
+\sum_{j=1}^{k}|n_j|\,a^j\,|y_{k-j}|\,\frac{\Gamma(m-j)}{\Gamma(m)}\le Y^*C_*\Bigl[\frac{2B/m}{1-2B/m}+m\cdot\max(1,B)^m\,\Bigl(\frac2m\Bigr)^{m/2-1}\Bigr],
+\]
+and the bracket tends to $0$ as $k\to\infty$ (the second term is $(m^2/2)\,(2\max(1,B)^2/m)^{m/2}$). So
+$z_k-y_k\to0$ and $z_k\to Y$. The term $j=1$ is exactly $-a\,n_1y_{k-1}/(m-1)$; the terms with
+$2\le j\le m/2$ sum to at most $Y^*C_*(2B/m)^2/(1-2B/m)=O(k^{-2})$, and the terms with $j>m/2$ are smaller than
+any power of $1/k$.
+\end{proof}
+\emph{Proof of (e).} Take $\varsigma=\nu_\infty+3>1$. With $y_i=\Lambda t_{i+3}$ and $n_j=\mathcal N_j$, the
+first formula of (d) says $z_k=(-1)^k\mathsf w_k$; with $y_i=(-1)^i\mathsf w_i$ and $n_j=\mathcal M_j$, the
+second says $z_k=\Lambda t_{k+3}$. Lemma~\ref{lem:limit}, applied in each direction with $R_1<R_0$ as in
+Step~4, gives the equivalence, the common limit $\Lambda K$, and the first-order term with
+$n_1=\mathcal N_1=\xi(0)$, $y_{k-1}=\Lambda t_{k+2}$ and $\varsigma+k-1=\nu_\infty+k+2$. By
+Lemma~\ref{lem:norm}, $S_\infty^{(7.23)}=\lim(-1)^k\mathsf w_k$ and $S_\infty^{(\mathrm I)}$ is that limit
+divided by $a_\infty$; and $\Lambda>0$, $a_\infty>0$ by (a). \qed
+
+\begin{remark}\label{rem:bound55}
+By (c) and (b), $\widetilde\Psi_m=(-1)^{m+1}\Lambda\,a_\infty\,t_{m+2}\,\Gamma(m+\nu_\infty+2)/a_\infty^{\,m}$ for
+$m\ge1$. So the bound (5.5) of Proposition~5.1 of the source,
+$|\widetilde\Psi_k|\le c\,\Gamma(k+\nu_\infty+2)/a_\infty^{\,k}$, is exactly the statement that $(t_n)$ is
+bounded.
+\end{remark}
+
+\begin{remark}[numerical cross-check]\label{rem:numconf}
+As a numerical cross-check separate from the symbolic derivation, part~D of
+\texttt{dict\_check.py} computes, for the nine cases and in ball arithmetic at 1600 bits, the series
+$\widetilde\Psi$ both from the recursion of the source (the recursion below \eqref{eq:Theta}, then
+$\widetilde\Psi=x\mathcal M\Theta$) and from the recursion \eqref{eq:R} through
+Theorem~\ref{thm:relation}(c). The two agree for $1\le m\le450$ [D1], and both formulas of part~(d)
+hold for all $k\le450$ [D2, D2b]. With the other sign of $M_{12}$, the smallest index at which the
+difference of the two series is certified non-zero is $m=7$ [D1c], the order of the residual in
+Lemma~\ref{lem:identity}. This is a cross-check, not a second implementation of the certificate.
+\end{remark}

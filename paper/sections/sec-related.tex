@@ -1,0 +1,58 @@
+% Section: related work
+\section{Related work}\label{sec:related}
+
+The works below were found by a search of the works citing the source paper, of preprint servers and of
+public code and data repositories; some works without an accessible full text were judged by title, and the
+list is a selection, not a survey.
+
+\paragraph{The condition in later work.} Buckmaster, Cao-Labora and G\'omez-Serrano~\cite{BCG} construct
+smooth self-similar imploding solutions of the three-dimensional isentropic Euler equations for all
+adiabatic exponents, and for the diatomic value $7/5$ (which corresponds to $\ell=5>d$) they show the
+existence of a sequence of such solutions by a computer-assisted route that does not pass through the
+function $S_\infty$; that paper remarks that the condition of the source is not proved for any specific
+exponent, although it may be checked numerically.
+Shao, Wang, Wei and Zhang~\cite{SWWZ} prove blow-up for the three-dimensional compressible Navier--Stokes
+equations in the monatomic case $\ell=d=3$, the degenerate case of the source; their argument uses a
+numerical claim on a limiting constant of its own. Kim~\cite{Kim} states results near the second speed $r_+$ for
+$d-1<\ell<d$ and for speeds $r<r_+$ sufficiently close to $r_+$, constructing solutions that are smooth
+through the sonic line and have vanishing density on a sphere. In support of a non-vanishing condition used
+in that argument, the paper states the numerical claim (1.13) that its own function $S_\infty$ is positive
+for $d=2,3$ at $\ell=0.1$. These numerical evaluation points are outside the interval
+$d-1<\ell<d$. The paper states (its Lemma~1.2, attributed there to earlier work) that its function extends
+holomorphically to an open neighbourhood of $(0,d)$ in the complex plane, that for $d=2,3$, unless the
+function vanishes identically, its zeros are isolated with possible accumulation only at $0$, $d$ and
+$+\infty$, and that the lemma therefore allows the non-vanishing condition to be checked at small $\ell$.
+The relation between Kim's function and the $S_\infty^+$ of Section~\ref{sec:plus} is not established
+here. Shao, Wei and Zhang~\cite{SWZ} prove blow-up for a defocusing nonlinear wave equation,
+conditionally on a smooth self-similar imploding profile of a relativistic Euler system with quantitative
+analyticity conditions, which they verify in dimensions four and five for large odd powers. Cao-Labora,
+G\'omez-Serrano, Shi and Staffilani~\cite{CGSS} use the profiles of the source for $(d,p)=(8,3)$, the pair
+$(d,\ell)=(8,2)$ of Table~\ref{tab:results}, as the starting point of a non-radial construction. Chen,
+Shkoller and Vicol~\cite{CSV} construct a different class of smooth implosion profiles with explicit
+similarity exponents, and Cicortas, Rodnianski and Sandine~\cite{CRS} prove that the known regular
+self-similar implosion solutions of the isentropic Euler equations are unstable to shock formation. Buck,
+Carballeira, G\'omez-Serrano and Shi~\cite{BCGS} prove finite-time blow-up for the energy-supercritical
+defocusing nonlinear Schr\"odinger equation at $(d,p)\in\{(3,27),(4,9),(5,7)\}$ by a computer-assisted
+construction of profiles that are asymptotically self-similar at the scaling of that equation; they state
+that these dynamics differ from those of~\cite{MRRSnls}, which are governed at leading order by a
+self-similar compressible Euler flow.
+
+\paragraph{Large-order constants at saddle-nodes.} The growth $c_n\sim K\,q^n\,\Gamma(n+\beta)$ of the formal
+centre manifold at a saddle-node, and the role of the limit, were studied in general by Kristiansen and
+Szmolyan~\cite{KS2025} and by Kristiansen~\cite{Kristiansen2025}; the second records that the first was
+inspired by the source paper. The
+first work considers unfoldings of saddle-nodes under a hypothesis $a^0>-2$ on the formal invariant and a
+smallness condition; it shows that the sign of the limiting constant decides on which side an analytic
+weak-stable manifold exists and that a non-zero constant excludes analyticity of the centre manifold. The
+second proves, for analytic saddle-nodes in the form $\dot x=x^2$, $\dot y=-(1+ax)y+f(x,y)$, that
+$(-1)^n\phi_n/\Gamma(n+a)$ always converges, computes the limit numerically for a family of Riccati
+equations, and asks whether a vanishing limit implies convergence of the series. These results give the
+existence of the limit in a general setting. The certified results of this paper instead use explicit
+finite-computation error bounds for cubic polynomial fields and apply them to the field obtained from the
+source definitions. The condition $\nu_\infty>-2$ of Theorem~\ref{thm:relation}(e) has the same form as the
+hypothesis $a^0>-2$ of~\cite{KS2025}; the precise correspondence between the two settings was not worked
+out here.
+
+\paragraph{Tools.} Ball arithmetic is described in~\cite{Arb}. Computer-assisted proofs of this kind, in
+which a finite computation with rigorous error bounds verifies the hypotheses of an analytic theorem, are
+standard in the study of self-similar blow-up; \cite{BCG} is an example in the same setting.
